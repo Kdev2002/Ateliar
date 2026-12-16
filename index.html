@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier prototype, celadon and burgundy</title>
+<meta name="claude:search" content="A clickable prototype of an artist's portfolio and shop website called Atelier, in celadon and burgundy with a cursive logo. Browse and filter artworks, open an artwork with zoom, view-in-room and sculpture rotation, add to cart and check out, request a custom commission through a step-by-step form with a price estimate, and track a commission's progress. Like an online art gallery, e-commerce store and commission studio in one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#D7E6DC;--bg2:#FFD3DF;--wine:#6B0F1A;--wine2:#4E0B16;--ink:#3D1A22;--tx:#4A5E52;--on:#FFE6EC;--line:rgba(107,15,26,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 'Montserrat',sans-serif;overflow-x:clip;background:var(--bg)}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif;font-weight:400;color:var(--wine);line-height:1.08;margin:0}
+em{font-style:italic}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font-size:14px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--wine);color:var(--on);box-shadow:0 10px 22px -10px rgba(78,11,22,.6)}
+.btn.light{border-color:var(--on);color:var(--on)}
+.velvet{background-color:var(--wine)}
+.page{display:none;animation:in .45s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sample{font-size:12px;color:var(--tx);opacity:.85}
+</style>
+<script>try{var m=localStorage.getItem('atl-mode')||'light';document.documentElement.dataset.mode=m}catch(e){}</script>
+</head>
+<body>
+
+<style>
+:root{--st4:url(images/stroke-4.png);--st1:url(images/stroke-1.png);--st2:url(images/stroke-2.png);--st3:url(images/stroke-3.png)}
+.stroke-ui,nav.main a,.chip,.btn,.cartbtn{position:relative;isolation:isolate}
+nav.main a,.chip{border:none!important;background:transparent!important;border-radius:0!important;color:var(--ink)}
+nav.main a::before,.chip::before{content:'';position:absolute;left:-6px;right:-10px;top:calc(50% - 12px);height:24px;background:var(--st1) center/100% 100% no-repeat;z-index:-1;opacity:0;transform:scaleX(.2);transform-origin:left center;transition:transform .45s cubic-bezier(.6,.05,.3,1),opacity .3s}
+.chip::before{background-image:var(--st1)}
+nav.main a:hover::before,.chip:hover::before{opacity:.22;transform:none}
+nav.main a.on,.chip.on{color:var(--on)!important}
+nav.main a.on::before,.chip.on::before{opacity:1;transform:none}
+.btn{border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.btn.solid{color:var(--on)!important;padding:0 30px}
+.btn.solid::before{content:'';position:absolute;left:-8px;right:-16px;top:calc(50% - 16px);height:32px;background:var(--st1) center/100% 100% no-repeat;z-index:-1;transition:transform .35s}
+.btn.solid:hover::before{transform:scaleX(1.06) rotate(-1deg)}
+.btn:not(.solid){color:var(--wine)}
+.btn:not(.solid)::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:9px;background:var(--st3) center/100% 100% no-repeat;opacity:.5;transition:opacity .3s,transform .35s;transform-origin:left center}
+.btn:not(.solid):hover::after{opacity:.9;transform:scaleX(1.05)}
+.btn.light{color:var(--on)}
+.btn:hover{transform:none}
+.cartbtn{border:none!important;background:transparent}
+.cartbtn::after{content:'';position:absolute;left:8px;right:8px;bottom:2px;height:8px;background:var(--st3) center/100% 100% no-repeat;opacity:.5}
+.filters select{border-radius:0!important;border:none!important;border-bottom:1.5px solid var(--wine)!important;background:transparent!important}
+.btn[disabled]{opacity:.6}
+.hero{min-height:calc(100vh - 77px);min-height:calc(100svh - 77px);display:flex;align-items:center}
+.hero>.wrap{width:100%}
+@media(max-width:860px){.hero{min-height:calc(100svh - 64px)}}
+@media(max-height:520px) and (orientation:landscape){.hero{min-height:0}}
+.drop{display:inline-flex!important;align-items:center;gap:8px;margin-top:2px;padding:12px 18px!important;cursor:pointer}
+.drop+.thumbs{margin-top:14px}
+.thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px!important;max-width:520px}
+.thumbs img{width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;border-radius:10px!important;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.thumbs:empty{display:none!important}
+.thumbs-note{font-size:13px;color:var(--tx);margin:8px 0 0}
+#stepPanel label.f{margin-top:18px}
+#stepPanel textarea.in+label.f{margin-top:22px}
+.cartbtn{width:44px;height:44px;padding:0!important;display:grid;place-items:center;min-height:44px}
+.cartbtn::after{display:none!important}
+.cartbtn .bag{width:26px;height:26px;fill:none;stroke:var(--wine);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.cartbtn:hover .bag{transform:rotate(-6deg) scale(1.06)}
+.cartbtn b{top:2px!important;right:0!important}
+.steps.sbar{display:block;position:relative;height:34px;margin:4px 0 26px}
+.sbar span{flex:none}
+.sbar .trk,.sbar .paint{position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;background:var(--st1) center/100% 100% no-repeat}
+.sbar .trk{opacity:.14}
+.sbar .paint{transition:clip-path .8s cubic-bezier(.6,.05,.3,1)}
+.sbar .dot{position:absolute;top:50%;width:1.5px;height:22px!important;margin:-11px 0 0 -.75px;border-radius:1px;background:rgba(107,15,26,.28);transition:background .4s .3s,height .3s,margin .3s}
+.sbar .dot.on{background:rgba(255,230,236,.6)}
+.sbar .dot.cur{height:30px!important;margin-top:-15px;background:var(--wine)}
+.sbar .dot b{display:none}
+.sbar .dot{display:none!important}
+.back{display:inline-flex!important;align-items:center;gap:12px;font:italic 19px 'Playfair Display',serif!important;color:var(--wine)!important;text-decoration:none!important;padding:6px 0}
+.back i{display:block;width:44px;height:10px;background:var(--st3) center/100% 100% no-repeat;transform:scaleX(-1);transition:width .35s cubic-bezier(.6,.05,.3,1)}
+.back:hover i{width:72px}
+header a.logo.write{animation:lw 1.5s cubic-bezier(.45,.05,.35,1) both}
+header a.logo.write .by{animation:lb .9s ease 1.1s both}
+@keyframes lw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+@keyframes lb{from{opacity:0;letter-spacing:1px}to{opacity:1;letter-spacing:3px}}
+.path{background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;transform:none!important}
+.paths{padding:0 24px 32px!important}
+.path h3{transition:font-style .2s,letter-spacing .3s}
+.path:hover h3{font-style:italic}
+.cta .btn.solid::before{transform:scaleX(-1) rotate(5deg);left:-16px;right:-8px}
+.cta .btn.solid:hover::before{transform:scaleX(-1.06) rotate(7deg)}
+.cta .btn:not(.solid)::after{display:none}
+.cta .btn:not(.solid)::before{content:'';position:absolute;left:-8px;right:-16px;top:calc(50% - 16px);height:32px;background:var(--st1) center/100% 100% no-repeat;z-index:-1;opacity:.38;transform:rotate(5deg);transition:opacity .3s,transform .35s}
+.cta .btn:not(.solid):hover::before{opacity:.55;transform:scaleX(1.06) rotate(7deg)}
+.cta .btn{padding:0 6px!important}
+.cta .btn.solid,.cta .btn:not(.solid){color:var(--wine)!important}
+.cta .btn.solid{font-weight:600}
+.cta .btn::before{display:none!important}
+.cta .btn::after{content:''!important;display:block!important;position:absolute;left:38%;right:-14px;bottom:5px;height:10px;background:var(--st3) center/100% 100% no-repeat;transform-origin:left center;transition:transform .35s,opacity .3s}
+.cta .btn.solid::after{opacity:.95;height:12px;left:38%;right:-118px;z-index:-1}
+.cta .btn:not(.solid)::after{display:none!important}
+.cta .btn:hover::after{transform:scaleX(1.12);opacity:1}
+.cta{gap:28px!important}
+</style>
+<style>
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .8s ease,visibility .8s;cursor:pointer}
+#intro.out{opacity:0;visibility:hidden}
+#intro .box{text-align:center;width:min(640px,90vw)}
+#intro svg{width:100%;height:auto;overflow:visible}
+#intro text{font-family:'Pinyon Script',cursive;font-size:150px;fill:var(--wine);fill-opacity:0;stroke:var(--wine);stroke-width:1.1;stroke-dasharray:1800;stroke-dashoffset:1800}
+#intro .rev{transform:scaleX(0);transform-box:fill-box;transform-origin:left center}
+#intro.go text{animation:draw 2.4s cubic-bezier(.45,.05,.35,1) forwards,ink .9s ease 1.9s forwards}
+#intro.go .rev{animation:rev 2.2s cubic-bezier(.45,.05,.35,1) forwards}
+#intro .by{font:500 13px 'Montserrat',sans-serif;letter-spacing:3px;color:var(--tx);opacity:0;margin-top:6px;transform:translateY(8px)}
+#intro.go .by{animation:by 1s ease 2.5s forwards}
+#intro .line{height:1px;width:0;background:var(--wine);margin:18px auto 0;opacity:.5}
+#intro.go .line{animation:ln 1s ease 2.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill-opacity:1;stroke-width:0}}
+@keyframes rev{to{transform:scaleX(1)}}
+@keyframes by{to{opacity:1;letter-spacing:6px;transform:none}}
+@keyframes ln{to{width:120px}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" aria-hidden="true"><div class="box">
+<svg viewBox="0 0 640 220"><defs><clipPath id="wr"><rect class="rev" x="0" y="0" width="640" height="220"/></clipPath></defs>
+<text x="320" y="150" text-anchor="middle" clip-path="url(#wr)">Atelier</text></svg>
+<div class="by">ART BY RAVI MENON</div><div class="line"></div>
+</div></div>
+<script>
+{const el=document.getElementById('intro');let tm=0;
+const end=()=>{clearTimeout(tm);el.classList.add('out');el.style.pointerEvents='none'};
+const start=()=>{el.classList.remove('out','go');el.style.pointerEvents='';void el.offsetWidth;el.classList.add('go');clearTimeout(tm);tm=setTimeout(end,4200)};
+el.addEventListener('click',end);
+window.playIntro=start;
+try{Promise.race([document.fonts.load('150px "Pinyon Script"'),new Promise(r=>setTimeout(r,1500))]).then(start)}catch(e){start()}
+document.addEventListener('click',e=>{const a=e.target.closest('header a.logo');if(!a)return;a.classList.remove('write');void a.offsetWidth;a.classList.add('write')})}
+</script>
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(215,230,220,0.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;flex-wrap:wrap}
+.logo{font-family:'Pinyon Script',cursive;font-size:44px;color:var(--wine);text-decoration:none;line-height:1}
+.by{display:block;font:500 9px 'Montserrat';letter-spacing:3px;color:var(--tx);margin-top:-2px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:999px}
+nav.main a.on{background:var(--wine);color:var(--on)}
+.cartbtn{position:relative;border:1.5px solid var(--wine);background:none;color:var(--wine);border-radius:999px;min-height:44px;padding:0 16px;font-size:14px}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--wine);color:var(--on);font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center}
+.cartbtn.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#home">Atelier<span class="by">ART BY RAVI MENON</span></a>
+<nav class="main" id="nav">
+<a href="#works">Works</a><a href="#commission">Commission</a><a href="#track">Track order</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<div class="hright"><button class="modebtn" id="modeBtn" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button class="cartbtn" id="cartBtn" aria-label="Open cart"><svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.3c4.6-.4 9.2-.3 13.7.1-.3 4.1-.7 8.2-1.3 12.2-3.8.2-7.5.2-11.2-.1-.5-4-.9-8.1-1.2-12.2z"/><path d="M9.2 8.1c-.2-2.6 1-4.2 2.9-4.2s3 1.7 2.8 4.3"/></svg><b id="cartCount">0</b></button><button class="menubtn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<style>
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:72px;position:relative;z-index:1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:32px}}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--x,70%) var(--y,40%),rgba(255,255,255,.55),transparent 60%);transition:background .1s}
+.kick{font-size:12px;letter-spacing:2px;color:var(--tx);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,5.4vw,66px)}
+.hero p.lead{font-size:17px;color:var(--tx);max-width:44ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.frame{padding:22px;border-radius:18px;box-shadow:0 30px 60px -24px rgba(78,11,22,.6);transform:rotate(1.5deg)}
+.mat{background:none;padding:0;border-radius:3px;overflow:hidden;box-shadow:0 16px 28px -12px rgba(40,5,10,.5)}
+.art{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:2px}
+.art i{position:absolute;display:block}
+#heroArt img{object-position:50% 0}
+.frame figcaption{color:var(--on);font-size:14px;margin-top:14px}
+.frame figcaption em{font-family:'Playfair Display';font-size:20px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 0 64px}
+@media(max-width:820px){.paths{grid-template-columns:1fr}}
+.path{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.path:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(78,11,22,.5)}
+.path h3{font-size:26px;margin-bottom:8px}
+.path p{margin:0;color:var(--tx);font-size:14px}
+.band{padding:56px 0;color:var(--on)}
+.band h2{color:var(--on);font-size:clamp(30px,3.6vw,42px)}
+.bandhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.bandhead a{color:var(--on);font-size:14px}
+</style>
+<section class="page" id="p-home">
+<div class="hero" id="hero"><div class="spot"></div><div class="wrap">
+<div>
+<p class="kick">ORIGINAL PAINTINGS AND SCULPTURE</p>
+<h1>Art made by hand, <em>for your space</em></h1>
+<p class="lead">Browse finished works, buy originals, or commission a piece made just for you, from sketch to your wall.</p>
+<div class="herocta" id="heroCta" style="margin-top:22px;display:flex;justify-content:center;width:fit-content;max-width:100%"><a class="btn" href="#works" style="font-size:clamp(15px,1.15vw,18px)">Explore works</a></div>
+</div>
+<figure class="frame velvet" style="margin:0"><div class="mat"><div class="art" id="heroArt" style="aspect-ratio:1400/824"></div></div><figcaption><em>Red sky</em> · oil on canvas · 60 × 35 cm</figcaption></figure>
+</div></div>
+<style>
+.cflow{position:relative}
+.cflow .pin{position:sticky;top:77px;height:calc(100vh - 77px);height:calc(100svh - 77px);display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);overflow:hidden;max-width:1600px;margin:0 auto}
+.cflow .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(22px,5vh,56px) 0 clamp(18px,4vh,44px) clamp(24px,6vw,120px);min-height:0}
+.cflow .cframe{position:relative;overflow:hidden;height:min(calc(100% - 50px),540px);aspect-ratio:1/1;max-width:100%;flex:none;border-radius:16px;background:#EFE8DC;box-shadow:0 30px 60px -32px rgba(40,5,10,.5)}
+.cflow .ly{position:absolute;inset:0;visibility:hidden}
+.cflow .ly.vis{visibility:visible}
+.cflow .ly.wipe{animation:wipe .95s cubic-bezier(.65,.05,.3,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cflow .ly.wipe.rev{animation-name:wipeback}
+@keyframes wipeback{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.cflow .studio{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#F7F2E9,#E5DACA 78%)}
+.cflow .studio::after{content:'';position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#DCD0BC,#D1C4AD)}
+.cflow .shade{position:absolute;left:20%;right:20%;bottom:6.5%;height:5%;border-radius:50%;background:radial-gradient(rgba(70,40,20,.34),transparent 70%)}
+.cflow .fig{position:absolute;left:7%;top:5%;width:86%;height:90%;object-fit:contain;-webkit-mask:url(images/buddha-mask.png) center/contain no-repeat;mask:url(images/buddha-mask.png) center/contain no-repeat}
+.cflow .homeimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cflow .paper{position:absolute;inset:0;background:#F4EEE2 repeating-linear-gradient(transparent 0 37px,rgba(107,15,26,.07) 37px 38px);display:grid;place-items:center;padding:0 12%}
+.cflow .paper p{font:400 clamp(28px,min(3vw,5.4vh),48px)/1.45 'Pinyon Script',cursive;color:#5A2A30;text-align:center}
+.cflow .paper span{display:block;margin-top:14px;font:400 italic 17px 'Playfair Display',serif;color:#7a5a5e}
+.cflow .ly.s3.wipe .fig{animation:molten 2.8s ease-out .3s backwards}
+.cflow .ly.s4 .gloss{position:absolute;left:7%;top:5%;width:86%;height:90%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 48%,transparent 60%);transform:translateX(-120%);-webkit-mask:url(images/buddha-mask.png) center/contain no-repeat;mask:url(images/buddha-mask.png) center/contain no-repeat}
+.cflow .ly.s4.wipe .gloss{animation:gl 1.6s ease 1s}
+.cflow .ly.s5.wipe .homeimg{animation:settle 1.6s ease-out}
+@keyframes settle{from{transform:scale(1.06)}to{transform:none}}
+@keyframes molten{0%{filter:brightness(2.4) saturate(2.3) hue-rotate(-25deg) contrast(.85)}40%{filter:brightness(1.7) saturate(1.8) hue-rotate(-12deg)}100%{filter:none}}
+@keyframes gl{to{transform:translateX(120%)}}
+.cflow .sweep{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(107,15,26,.12),0 0 18px rgba(255,255,255,.7);opacity:0;z-index:50;pointer-events:none}
+.cflow .sweep.go{animation:sweep .95s cubic-bezier(.65,.05,.3,1)}
+@keyframes sweep{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.cflow .sweep.go.rev{animation-name:sweepback}
+@keyframes sweepback{0%{left:100%;opacity:1}92%{opacity:1}100%{left:0;opacity:0}}
+.cflow .pill{margin-top:clamp(10px,2vh,18px);font:400 italic clamp(14px,2vh,17px) 'Playfair Display',serif;color:var(--tx);text-align:center;transition:opacity .3s}
+.cflow .side{display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,4vh,48px) clamp(28px,6vw,120px) clamp(18px,4vh,48px) clamp(28px,5vw,90px)}
+.cflow .desc{margin:clamp(12px,2.4vh,24px) 0 0;font-size:clamp(13px,1.9vh,15px);line-height:1.7;color:var(--tx);max-width:440px;min-height:3.4em}
+.cflow .cfoot{margin-top:clamp(10px,2vh,20px)}
+.cflow .side{justify-content:center;align-items:flex-start}
+.cflow .cstory{width:100%;max-width:620px}
+.cflow .ttl{font-size:clamp(40px,5.4vw,66px);margin:0 0 clamp(4px,1.2vh,12px)}
+@media(min-width:1600px){.cflow .ttl{font-size:72px}}
+.cflow .cstep{margin-top:clamp(22px,5vh,52px)}
+.cflow .cbig{font:400 clamp(38px,min(3.4vw,6.4vh),60px)/1.3 'Pinyon Script',cursive;color:var(--ink);margin:0;padding:0 .2em 0 .04em;white-space:nowrap}
+.cflow .cbig.in{animation:write .85s cubic-bezier(.6,.05,.3,1) both}
+.cflow .cbig.in.rev{animation-name:writeback}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes writeback{from{clip-path:inset(-20% 0 -20% 100%)}to{clip-path:inset(-20% 0 -20% 0)}}
+.cflow .csub{font:500 11px 'Montserrat',sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:var(--wine);margin:0;transition:opacity .4s}
+.cflow .cprog{position:relative;height:10px;margin:0 0 clamp(6px,1.4vh,14px);max-width:360px}
+.cflow .cprog .trk,.cflow .cprog .bar{position:absolute;inset:0;background:var(--st1) center/100% 100% no-repeat}
+.cflow .cprog .trk{opacity:.14}
+.cflow .cprog .bar{clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.6,.05,.3,1)}
+html[data-mode=dark] .cflow .cprog span{filter:brightness(2)}
+@media(max-width:860px){.cflow .pin{position:static;height:auto;grid-template-columns:1fr}.cflow .ph{padding:28px 20px 0}.cflow .cframe{height:auto;width:100%;max-width:480px}.cflow .side{padding:28px 20px 48px}.cflow .cbig{font-size:clamp(34px,10vw,48px)}}
+@media (prefers-reduced-motion:reduce){.cflow *{animation:none!important;transition:none!important}}
+</style>
+<section class="cflow"><div class="pin">
+<div class="ph"><div class="cframe" id="flowBox">
+<div class="ly s0"><div class="paper"><p>“A seated Buddha in gold and green, calm and quiet, for our meditation corner.”<span>Anjali, Kochi</span></p></div></div>
+<div class="ly s1"><div class="studio"></div><div class="shade"></div><img class="fig" src="images/buddha-sketch.jpg" alt="Pencil sketch of the seated Buddha"></div>
+<div class="ly s2"><div class="studio"></div><div class="shade"></div><img class="fig" src="images/buddha-clay.jpg" alt="Clay model of the seated Buddha"></div>
+<div class="ly s3"><div class="studio"></div><div class="shade"></div><img class="fig" src="images/buddha-cast.jpg" alt="Bronze casting of the seated Buddha"></div>
+<div class="ly s4"><div class="studio"></div><div class="shade"></div><img class="fig" src="images/buddha.jpg" alt="Seated Buddha painted gold and green"><div class="gloss"></div></div>
+<div class="ly s5"><img class="homeimg" src="images/buddha.jpg" alt="Finished Buddha sculpture in a home"></div>
+<div class="sweep" id="flowSweep"></div>
+</div>
+<p class="pill" id="flowCap">Keep scrolling</p>
+</div>
+<div class="side"><div class="cstory">
+<p class="kick">HOW A COMMISSION COMES TO LIFE</p>
+<h2 class="ttl">From your idea to <em>your home</em></h2>
+<div class="cstep">
+<div class="cprog" aria-hidden="true"><span class="trk"></span><span class="bar" id="flowBar"></span></div>
+<p class="cbig" id="flowBig" aria-live="polite">Your idea</p>
+<p class="csub" id="flowSub">You describe it</p>
+</div>
+<p class="desc" id="flowDesc"></p>
+<div class="cfoot"><a class="btn" href="#commission">Start a commission</a></div>
+</div></div>
+</div></section>
+<div class="band velvet"><div class="wrap">
+<div class="bandhead"><h2>Available now</h2><a href="#works">View all works</a></div>
+<div class="grid" id="homeGrid"></div>
+</div></div>
+</section>
+
+<!-- WORKS -->
+<style>
+.pagehead{padding:48px 0 24px}
+.pagehead h1{font-size:clamp(36px,4.4vw,54px)}
+.pagehead p{color:var(--tx);margin:10px 0 0;max-width:60ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 28px}
+.chip{border:1.5px solid var(--wine);background:transparent;color:var(--wine);border-radius:999px;min-height:42px;padding:0 16px;font-size:14px}
+.chip.on{background:var(--wine);color:var(--on)}
+.filters select{min-height:42px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);padding:0 14px;font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.card{text-decoration:none;color:inherit;display:block;perspective:800px}
+.card .tilt{transition:transform .25s ease,box-shadow .25s;transform-style:preserve-3d}
+.card .mat{transition:box-shadow .25s}
+.card:hover .mat{box-shadow:0 26px 40px -16px rgba(40,5,10,.6)}
+.card h3{font-size:20px;margin:12px 0 2px;font-style:italic}
+.card .meta{font-size:13px;color:var(--tx)}
+.band .card h3,.band .card .meta{color:var(--on)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 9px;border-radius:999px;background:var(--wine);color:var(--on);margin-left:6px;vertical-align:2px}
+.tag.sold{background:transparent;border:1px solid currentColor;color:var(--tx)}
+.band .tag{background:var(--on);color:var(--wine)}
+#p-works{transition:background-color .6s}
+.empty{padding:40px;text-align:center;color:var(--tx)}
+</style>
+<section class="page" id="p-works"><div class="wrap">
+<div class="pagehead"><h1>Works</h1><p><span class="hov">Hover over a piece to feel it tilt toward you. Open any work for the details.</span><span class="tap">Tap any work to see it up close, view it in a room, or add it to your cart.</span></p></div>
+<div class="filters" id="filters">
+<button class="chip on" data-c="all">All</button><button class="chip" data-c="painting">Paintings</button><button class="chip" data-c="sculpture">Sculptures</button><button class="chip" data-c="print">Prints</button><button class="chip" data-c="avail">Available only</button>
+<select id="sort" aria-label="Sort works"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+</div>
+<div class="grid" id="worksGrid"></div>
+<div style="height:72px"></div>
+</div></section>
+
+<!-- ARTWORK -->
+<style>
+.detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;padding:40px 0 72px;align-items:start}
+@media(max-width:860px){.detail{grid-template-columns:1fr;gap:28px}}
+.back{display:inline-block;margin:24px 0 0;color:var(--wine);font-size:14px}
+.stage{border-radius:18px;padding:28px;box-shadow:0 30px 60px -24px rgba(78,11,22,.6)}
+.views{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.zoom{cursor:zoom-in}
+.zoom .inner{position:absolute;inset:0;transition:transform .2s ease}
+.room{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#EDE5D8 center/cover no-repeat}
+.room .rart{position:absolute;left:50%;top:29%;transform:translate(-50%,-50%);box-shadow:0 14px 24px -10px rgba(0,0,0,.45)}
+.room .sofa{position:absolute;left:18%;right:18%;bottom:14%;height:20%;background:#7A2E3A;border-radius:16px 16px 6px 6px}
+.room .sofa::before{content:'';position:absolute;left:-5%;right:-5%;bottom:-12%;height:55%;background:#8E3A46;border-radius:12px}
+.room .scale{position:absolute;right:4%;bottom:4%;font-size:12px;color:#5a3a30;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:6px}
+.rot{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 30%,#fff,#CCDFD3 70%);cursor:grab;user-select:none;touch-action:none;position:relative}
+.rot .fig{width:34%;height:58%;border-radius:50% 50% 34% 34%;transition:transform .05s}
+.rot .ped{position:absolute;bottom:12%;width:46%;height:10%;background:#3A3A3A;border-radius:3px}
+.rot .shadow{position:absolute;bottom:9%;width:56%;height:5%;background:radial-gradient(rgba(0,0,0,.35),transparent 70%)}
+.rot .hint{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--tx)}
+.info h1{font-size:clamp(34px,4vw,48px);font-style:italic}
+.info .price{font-family:'Playfair Display';font-size:32px;color:var(--wine);margin:18px 0 6px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;margin:20px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs dt{color:var(--tx)}.specs dd{margin:0}
+.story{font-family:'Playfair Display';font-style:italic;font-size:18px;color:var(--ink);border-left:2px solid var(--wine);padding-left:16px;margin:0 0 24px}
+.fly{position:fixed;z-index:50;pointer-events:none;border-radius:4px;transition:all .8s cubic-bezier(.6,-.1,.3,1)}
+</style>
+<section class="page" id="p-art"><div class="wrap"><a class="back" href="#works"><i aria-hidden="true"></i>Back to works</a><div class="detail" id="detail"></div></div></section>
+
+<!-- COMMISSION -->
+<style>
+.wiz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;padding-bottom:72px;align-items:start}
+@media(max-width:860px){.wiz{grid-template-columns:1fr}}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps span{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps span.on{background:var(--wine)}
+.panel{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:18px;padding:28px}
+.panel h2{font-size:30px;margin-bottom:6px}
+.panel .q{color:var(--tx);margin:0 0 20px;font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;min-height:64px;transition:border-color .2s,transform .2s}
+.opt:hover{transform:translateY(-2px)}
+.opt.on{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine)}
+.opt b{display:block;font-weight:500}.opt small{color:var(--tx);font-size:12px}
+.opt .mini{height:70px;border-radius:6px;margin-bottom:8px;overflow:hidden;position:relative}
+label.f{display:block;font-size:13px;color:var(--tx);margin:14px 0 6px}
+input.in,textarea.in,select.in{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;font-size:16px}
+textarea.in{min-height:110px;resize:vertical}
+.err{color:#B00020;font-size:13px;margin-top:10px;min-height:1em}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.est{position:sticky;top:100px;border-radius:18px;padding:26px;color:var(--on)}
+.est h3{color:var(--on);font-size:24px;margin-bottom:12px}
+.est .big{font-family:'Playfair Display';font-size:36px;line-height:1.1;margin:6px 0}
+.est dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:16px 0 0}
+.est dt{opacity:.75}.est dd{margin:0}
+.avail{display:inline-block;margin-top:16px;font-size:12px;background:var(--on);color:var(--wine);padding:4px 10px;border-radius:999px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--wine)}
+.drop{border:1.5px dashed var(--wine);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--wine);background:#fff}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+</style>
+<section class="page" id="p-commission"><div class="wrap">
+<div class="pagehead"><h1>Commission <em>a piece</em></h1><p>Six short steps. You'll see an estimate as you go, and the artist replies with a final quote within 2 days.</p></div>
+<div class="wiz">
+<div><div class="steps" id="stepBar"></div><div class="panel" id="stepPanel"></div></div>
+<aside class="est velvet" id="estimate"></aside>
+</div>
+</div></section>
+
+<!-- TRACK -->
+<style>
+.trackform{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.trackform input{flex:1;min-width:200px}
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.stage-i{position:relative;padding:0 0 26px}
+.stage-i::before{content:'';position:absolute;left:-29px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.stage-i.done::before{background:var(--wine);border-color:var(--wine)}
+.stage-i.now::before{background:var(--on);border-color:var(--wine);box-shadow:0 0 0 5px rgba(107,15,26,.15)}
+.stage-i h3{font-size:22px}
+.stage-i p{margin:4px 0 0;color:var(--tx);font-size:14px}
+.stage-i.todo h3{color:var(--tx);opacity:.6}
+.photo{margin-top:10px;width:180px;max-width:100%;aspect-ratio:4/3;border-radius:8px;position:relative;overflow:hidden;background:#fff;box-shadow:0 10px 20px -12px rgba(0,0,0,.4)}
+.reqcard{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:28px}
+.reqcard dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0 0;font-size:14px}
+.reqcard dt{color:var(--tx);font-size:12px}.reqcard dd{margin:0}
+</style>
+<section class="page" id="p-track"><div class="wrap" style="max-width:860px">
+<div class="pagehead"><h1>Track your <em>order</em></h1><p>Enter your order code (ORD-…) or commission code (ATL-…) to see where your piece is.</p></div>
+<form class="trackform" id="trackForm"><input class="in" id="trackId" placeholder="ATL-2041" aria-label="Request ID"><button class="btn solid">Track</button></form>
+<div id="trackOut"></div>
+<div style="height:72px"></div>
+</div></section>
+
+<!-- ABOUT -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center;padding:24px 0 56px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.portrait{aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden}
+.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:72px}
+@media(max-width:820px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.process div{border-top:2px solid var(--wine);padding-top:14px}
+.process h3{font-size:22px}.process p{font-size:14px;color:var(--tx);margin:6px 0 0}
+</style>
+<section class="page" id="p-about"><div class="wrap">
+<div class="pagehead"><h1>About <em>the artist</em></h1></div>
+<div class="about">
+<div class="portrait" style="box-shadow:0 30px 60px -24px rgba(78,11,22,.5)"><img src="images/artist.jpg" alt="The artist in his studio" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div>
+<p class="serif" style="font-size:28px;font-style:italic;line-height:1.3">Paintings and sculpture about light, water and quiet places.</p>
+<p style="color:var(--tx)">Ravi works in oil, acrylic and bronze from a small studio. Each piece starts as a pencil sketch in a notebook and takes between two weeks and three months to finish. Originals are signed and come with a certificate of authenticity.</p>
+
+<div class="cta" style="margin-top:18px"><a class="btn solid" href="#commission">Commission a piece</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+</div>
+<div style="height:56px"></div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact"><div class="wrap" style="max-width:720px">
+<div class="pagehead"><h1>Get <em>in touch</em></h1><p>Questions about a piece, shipping or a collaboration. Replies within 2 days.</p></div>
+<form class="panel" id="contactForm" novalidate>
+<label class="f" for="cn">Name</label><input class="in" id="cn" placeholder="Anjali Rao">
+<label class="f" for="ce">Email</label><input class="in" id="ce" type="email" placeholder="anjali@email.com">
+<label class="f" for="cm">Message</label><textarea class="in" id="cm" placeholder="I'd love to know if Night port can ship to Pune."></textarea>
+<div class="err" id="cErr"></div>
+<button class="btn solid">Send message</button>
+</form>
+<div style="height:72px"></div>
+</div></section>
+</main>
+
+<style>
+footer{color:var(--on);padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--on);font-size:40px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--on);font-size:14px}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(40,5,10,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(40,5,10,.4)}
+.drawer.on{transform:none}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;background:none;backdrop-filter:none}
+.drawer h2{font-size:30px}
+.x{border:0;background:none;font-size:26px;color:var(--wine);width:44px;height:44px}
+.items{flex:1;overflow-y:auto;padding:0 22px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .art{aspect-ratio:1}
+.item b{font-family:'Playfair Display';font-style:italic;font-weight:400;font-size:18px;color:var(--wine)}
+.item small{display:block;color:var(--tx);font-size:12px}
+.item button{border:0;background:none;color:var(--tx);font-size:13px;text-decoration:underline;min-height:44px}
+.foot{padding:20px 22px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.tot.big{font-family:'Playfair Display';font-size:24px;color:var(--wine)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--wine2);color:var(--on);padding:12px 20px;border-radius:999px;font-size:14px;z-index:60;transition:transform .35s}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<footer class="velvet"><div class="wrap">
+<a class="logo" href="#home">Atelier</a>
+<nav><a href="#works">Works</a><a href="#commission">Commission</a><a href="#track">Track order</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<span style="font-size:13px;opacity:.8">Originals ship insured across India</span>
+</div></footer>
+
+<style>
+.hright{display:flex;align-items:center;gap:8px}
+.menubtn{display:none;width:44px;height:44px;border:0;background:none;position:relative;padding:0}
+.menubtn i{position:absolute;left:11px;right:11px;height:2px;background:var(--wine);border-radius:2px;transition:transform .3s,opacity .3s}
+.menubtn i:nth-child(1){top:15px}.menubtn i:nth-child(2){top:21px}.menubtn i:nth-child(3){top:27px}
+header.open .menubtn i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+header.open .menubtn i:nth-child(2){opacity:0}
+header.open .menubtn i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.tap{display:none}
+@media (hover:none){.hov{display:none}.tap{display:inline}nav.main a:hover::before,.chip:hover::before{opacity:0!important}nav.main a.on::before,.chip.on::before{opacity:1!important}}
+@media(max-width:860px){
+ header .wrap{flex-wrap:nowrap;min-height:64px;position:relative}
+ .logo{font-size:36px}
+ .menubtn{display:block}
+ header nav.main{z-index:60;display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--bg);padding:10px 20px 22px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.25)}
+ header.open nav.main{display:flex!important;animation:in .3s ease}
+ header nav.main a{font-size:20px;padding:10px 8px;font-family:'Playfair Display',serif}
+ header nav.main a::before{left:-4px;right:-14px;top:calc(50% - 14px);height:28px}
+ .tlabel{padding:6px!important;gap:0!important}
+ .tlabel>span:last-child{display:none}
+ .est{position:static!important}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px 10px;margin:0 -8px 18px;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters .chip{flex:none}
+ .filters select{margin-left:12px;flex:none}
+ .hero .wrap{padding-top:28px;padding-bottom:48px}
+ .pagehead{padding:32px 0 18px}
+ .stage{padding:16px!important}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:420px){
+ .logo{font-size:32px}.by{font-size:8px;letter-spacing:2px}
+ .cta .btn{font-size:13px}
+ .cta .btn.solid::after{right:-96px}
+ .grid{gap:12px}
+ .card h3{font-size:17px}
+ .panel{padding:20px}
+ .opts{grid-template-columns:1fr 1fr}
+}
+@media(max-height:520px) and (orientation:landscape){
+ header{position:relative;z-index:40}
+ header .wrap{min-height:56px}
+ .logo{font-size:32px}.by{font-size:8px;letter-spacing:2.5px}
+ .hero .wrap{padding-top:16px;padding-bottom:28px;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px}
+ .hero h1{font-size:34px}.hero p.lead{margin:10px 0 16px;font-size:15px}
+ .pagehead{padding:18px 0 12px}
+ .detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px 0 40px}
+ .tlabel{display:none!important}
+ #intro .box{width:min(420px,60vw)}
+}
+@media(min-width:1600px){.wrap{max-width:1440px}.hero h1{font-size:72px}}
+.stage .mat{margin:0 auto}
+</style>
+<style>
+.modebtn{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--wine);padding:0;border-radius:50%;transition:background .3s}
+.modebtn:hover{background:rgba(107,15,26,.08)}
+.modebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1;transition:opacity .35s,transform .5s}
+.modebtn .sun{opacity:0;transform:rotate(-90deg) scale(.6)}
+.modebtn.isdark .moon{opacity:0;transform:rotate(90deg) scale(.6)}
+.modebtn.isdark .sun{opacity:1;transform:none}
+html[data-mode=dark]{color-scheme:dark;--bg:#18211D;--ink:#EDE6E3;--tx:#AFC0B6;--wine:#EFB3BD;--wine2:#4E0B16;--on:#FFE6EC;--onb:#FFE6EC;--line:rgba(239,179,189,.18);--head:rgba(24,33,29,.9);--wall:#24302A}
+html[data-mode=dark] body{transition:background-color .4s}
+html[data-mode=dark] header{background:var(--head)!important;border-bottom-color:var(--line)}
+.velvet,.stage{background-color:#6B0F1A!important}
+html[data-mode=dark] .panel,html[data-mode=dark] .reqcard{background:rgba(255,255,255,.04)!important}
+html[data-mode=dark] .opt,html[data-mode=dark] input.in,html[data-mode=dark] textarea.in,html[data-mode=dark] select.in,html[data-mode=dark] .drop{background:#1F2A25!important;color:var(--ink)}
+html[data-mode=dark] .opt.on{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine)}
+html[data-mode=dark] .spot{background:radial-gradient(420px circle at var(--x,70%) var(--y,40%),rgba(255,255,255,.07),transparent 60%)}
+html[data-mode=dark] .btn::after,html[data-mode=dark] .cartbtn::after,html[data-mode=dark] .back i,html[data-mode=dark] .sbar .trk,html[data-mode=dark] .sbar .paint{filter:brightness(2.1) saturate(.9)}
+html[data-mode=dark] nav.main a::before,html[data-mode=dark] .chip::before{filter:brightness(1.35)}
+html[data-mode=dark] .modebtn:hover{background:rgba(255,255,255,.07)}
+html[data-mode=dark] .tlabel{background:#24302A!important;color:#EDE6E3!important}
+html[data-mode=dark] .tlabel b{color:#fff}
+html[data-mode=dark] .filters select option{background:#18211D}
+html[data-mode=dark] .room .scale{color:#3a2a22}
+html[data-mode=dark] .tag.sold{color:var(--tx)}
+html[data-mode=dark] .velvet,html[data-mode=dark] .stage,html[data-mode=dark] .frame{box-shadow:0 30px 60px -24px rgba(0,0,0,.8)!important}
+@media (prefers-reduced-motion:reduce){.modebtn svg{transition:none}}
+</style>
+<style>
+.psheet{position:fixed;inset:0;z-index:70;background:rgba(30,10,14,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.psheet.on{display:flex;animation:in .3s ease}
+.pbox{position:relative;width:min(440px,100%);max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:20px;padding:28px 26px 20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.pbox h2{font-size:32px}
+.pclose{position:absolute;top:12px;right:12px}
+.pamt{font-family:'Playfair Display',serif;font-size:40px;color:var(--wine);margin:6px 0 14px}
+.ptabs{display:flex;gap:6px;margin-bottom:16px}
+.ppane{min-height:150px}
+.pupi{display:flex;gap:18px;align-items:center}
+.qr{width:132px;height:132px;flex:none;background:#fff;padding:8px;border-radius:12px;box-shadow:0 8px 20px -10px rgba(0,0,0,.3)}
+.pt{font-weight:600;margin:0 0 6px}.pm{font-size:14px;color:var(--tx);margin:4px 0}
+.cc{position:relative;aspect-ratio:1.6;border-radius:16px;padding:18px;color:#FFE6EC;background:linear-gradient(135deg,#8E2A36,#4A0812);box-shadow:0 18px 30px -16px rgba(74,8,18,.7);display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:10px;overflow:hidden}
+.cc::after{content:'';position:absolute;inset:0;background:var(--st1) 140% -20%/90% 60% no-repeat;opacity:.25;filter:brightness(2.2)}
+.chip-ic{position:absolute;top:18px;left:18px;width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#E9C27B,#B38A3E)}
+.ccn{font:500 19px 'Montserrat';letter-spacing:2px;margin-bottom:10px}
+.ccx{display:flex;justify-content:space-between;font-size:13px;letter-spacing:1px}.ccx small{opacity:.75;letter-spacing:2px}
+.pnb select{width:100%}
+.ccv{position:relative;height:178px;margin:0 0 14px;perspective:900px}
+.ccv>div{position:absolute;inset:0;border-radius:14px;padding:18px 20px;color:#FFE6EC;background:linear-gradient(135deg,#8E2A36,#4A0812);box-shadow:0 18px 30px -16px rgba(40,5,10,.6);backface-visibility:hidden;transition:transform .6s cubic-bezier(.6,.05,.3,1)}
+.ccv .ccb{transform:rotateY(180deg);padding:0}
+.ccv.flip .ccf{transform:rotateY(-180deg)}.ccv.flip .ccb{transform:rotateY(0)}
+.ccf .chip-ic{position:absolute;left:20px;top:22px}
+.cbrand{position:absolute;right:20px;top:18px;font:600 italic 15px 'Montserrat';letter-spacing:1px}
+.cnum{position:absolute;left:20px;right:20px;top:76px;font:500 21px 'Montserrat';letter-spacing:2.5px;white-space:nowrap}
+.cname{position:absolute;left:20px;bottom:18px;font:500 12px 'Montserrat';letter-spacing:2px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cexp{position:absolute;right:20px;bottom:15px;text-align:right;font:500 13px 'Montserrat'}.cexp small{display:block;font-size:8px;letter-spacing:1.5px;opacity:.7}
+.cstrip{position:absolute;left:0;right:0;top:26px;height:38px;background:#1d0307}
+.ccvv{position:absolute;right:20px;top:84px;background:#FFE6EC;color:#3D1A22;border-radius:4px;padding:4px 12px;min-width:70px;text-align:right}.ccvv small{display:block;font-size:8px;letter-spacing:1.5px}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard2 .f{margin-top:10px}
+.perr{color:#B3261E;font-size:13px;min-height:1.2em;margin:8px 0 0}
+html[data-mode=dark] .perr{color:#F2B8B5}
+.ptest{font-size:12px;color:var(--tx);margin:4px 0 0;line-height:1.5}
+.otp{display:flex;gap:8px;margin:16px 0 4px}
+.otp input{width:44px;height:52px;text-align:center;font:500 22px 'Montserrat';border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.55);color:var(--ink)}
+.otp input:focus{outline:none;border-color:var(--wine)}
+.banks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bank{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:rgba(255,255,255,.4);cursor:pointer;text-align:left;font:500 13px 'Montserrat';color:var(--ink)}
+.bank i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#6B0F1A;color:#FFE6EC;font:600 normal 11px 'Montserrat'}
+.bank.on{border-color:var(--wine);background:rgba(107,15,26,.08)}
+.bankcard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;padding:16px;border:1.5px dashed var(--line);border-radius:12px}
+.bankcard small{display:block;font-size:11px;letter-spacing:1px;color:var(--tx)}.bankcard b{font:500 14px 'Montserrat';color:var(--ink)}
+.bankbtns{display:flex;gap:14px;align-items:center}
+.pfail{width:64px;height:64px;display:block;margin:0 auto 14px}
+.apprw{display:grid;gap:8px;margin-bottom:10px}
+.appr{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:rgba(255,255,255,.45);cursor:pointer;text-align:left;color:var(--ink);transition:border-color .2s,background .2s}
+.appr:hover{border-color:var(--wine);background:rgba(107,15,26,.06)}
+.appr b{display:block;font:500 14px 'Montserrat'}.appr small{font-size:12px;color:var(--tx)}
+.ap-ic{flex:none;width:30px;height:40px;border:2px solid var(--wine);border-radius:7px;position:relative}
+.ap-ic::after{content:'';position:absolute;left:50%;bottom:3px;width:6px;height:2px;margin-left:-3px;background:var(--wine);border-radius:2px}
+.otp-ic{width:40px;height:30px;border-radius:6px}.otp-ic::after{content:'•••';background:none;width:auto;height:auto;left:0;right:0;margin:0;bottom:auto;top:3px;text-align:center;color:var(--wine);font:700 14px/1 'Montserrat';letter-spacing:1px}
+.plink{background:none;border:0;padding:6px 0;color:var(--tx);font:500 13px 'Montserrat';text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.plink:hover{color:var(--wine)}
+.phonewait{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:14px 0 8px}
+.ph-ic{width:46px;height:74px;border:2.5px solid var(--wine);border-radius:10px;position:relative;margin-bottom:6px}
+.ph-ic span{position:absolute;inset:-10px;border-radius:16px;border:2px solid var(--wine);opacity:0;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+.ptimer{font-size:13px;color:var(--tx);margin:2px 0 0}
+.notif{margin:12px 0 6px;padding:12px 14px;border-radius:14px;background:#fff;color:#2B1C20;box-shadow:0 16px 30px -16px rgba(0,0,0,.45);transform:translateY(10px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.notif.in{transform:none;opacity:1;pointer-events:auto}
+.n-h{display:flex;align-items:center;gap:8px;font:600 12px 'Montserrat';margin:0}.n-h i{width:22px;height:22px;border-radius:6px;background:#6B0F1A;color:#fff;display:grid;place-items:center;font:600 normal 8px 'Montserrat'}.n-h small{margin-left:auto;font-weight:400;color:#888}
+.n-b{font-size:13px;margin:6px 0 10px}
+.n-a{display:flex;gap:8px}.n-a button{flex:1;padding:8px;border-radius:9px;border:0;font:600 13px 'Montserrat';cursor:pointer;background:#F1ECEC;color:#2B1C20}.n-a button:first-child{background:#6B0F1A;color:#fff}
+html[data-mode=dark] .appr{background:rgba(255,255,255,.06)}
+.pfail circle{fill:none;stroke:#B3261E;stroke-width:2}.pfail path{fill:none;stroke:#B3261E;stroke-width:3;stroke-linecap:round}
+html[data-mode=dark] .bank,html[data-mode=dark] .otp input{background:rgba(255,255,255,.06)}
+.ppay{width:100%;margin-top:18px}
+.pnote{text-align:center;font-size:11px;color:var(--tx);opacity:.75;margin:12px 0 0;letter-spacing:.5px}
+.pproc{text-align:center;padding:30px 0 20px}
+.pstroke{height:22px;margin:0 auto 22px;width:80%;position:relative}
+.pstroke i{position:absolute;inset:0;background:var(--st1) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);animation:pst 1.9s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes pst{to{clip-path:inset(0 0 0 0)}}
+.pok{width:64px;height:64px;margin:0 auto 14px;display:block;fill:none;stroke:var(--wine);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pok circle{stroke-dasharray:151;stroke-dashoffset:151;animation:dr .6s ease forwards}
+.pok path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .4s ease .5s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+html[data-mode=dark] .pbox{background:#1E2A25}
+html[data-mode=dark] .pstroke i{filter:brightness(1.6)}
+@media(max-width:420px){.pupi{flex-direction:column;text-align:center}}
+</style>
+<div class="psheet" id="paySheet" role="dialog" aria-modal="true" aria-label="Payment"><div class="pbox" id="payBox"></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<header><h2>Your <em>cart</em></h2><button class="x" id="closeCart" aria-label="Close cart">×</button></header>
+<div class="items" id="items"></div>
+<div class="foot" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const noise=(a,r,g,b)=>"url(\"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 "+r+" 0 0 0 0 "+g+" 0 0 0 0 "+b+" 0 0 0 "+a+" 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>")+"\")";
+const setPageBg=()=>{const d=document.documentElement.dataset.mode==='dark';document.body.style.backgroundImage=d?noise(.14,1,1,1)+',linear-gradient(170deg,#1E2A25,#18211D 45%,#121915)':noise(.18,.3,.35,.3)+',linear-gradient(170deg,#ECF4EE,#D7E6DC 45%,#BFD6C7)'};setPageBg();
+{const mb=$('modeBtn');const apply=m=>{document.documentElement.dataset.mode=m;mb.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');mb.classList.toggle('isdark',m==='dark');setPageBg()};
+let m=null;try{m=localStorage.getItem('atl-mode')}catch(e){}
+if(m!=='dark')m='light';apply(m);
+mb.onclick=()=>{const n=document.documentElement.dataset.mode==='dark'?'light':'dark';apply(n);try{localStorage.setItem('atl-mode',n)}catch(e){}}}
+document.body.style.backgroundAttachment='fixed';
+const velvet=noise(.3,1,.85,.9)+',linear-gradient(140deg,#8E2A36 0%,#6B0F1A 55%,#4A0812 100%)';
+document.querySelectorAll('.velvet').forEach(e=>e.style.backgroundImage=velvet);
+
+const ET='images/red-sky.jpg';
+const WAVE='images/great-wave.jpg';
+const PEA='images/peacock-courtyard.jpg';
+const GAN='images/ganesha.jpg';
+const ROOT='images/rooted.jpg';
+const MEA='images/meadow.jpg';
+const PATH='images/sunlit-path.jpg';
+const QR='images/quiet-room.jpg';
+const COR='images/coral-reef.jpg';
+const RAIN='images/monsoon-evening.jpg';
+const ROOM='images/room.jpg';
+let W=[
+{id:'red-sky',t:'Red sky',c:'painting',m:'Oil on canvas',w:60,h:35,p:68000,s:'avail',bg:'#7A1E22',wash:'#F6E1DC',img:ET,sh:[],st:'The last minutes of a summer sunset, the whole sky burning red and orange above a dark line of trees.'},
+{id:'meadow',t:'Meadow',c:'painting',m:'Oil on canvas',w:40,h:50,p:18000,s:'avail',bg:'#C9B26A',wash:'#F5EEDC',img:MEA,sh:[],st:'Wildflowers at sunset, the last warm light settling over the hills.'},
+{id:'peacock-courtyard',t:'Peacock courtyard',c:'painting',m:'Oil on canvas',w:75,h:55,p:38000,s:'avail',bg:'#7A4A2A',wash:'#F2E6DA',img:PEA,sh:[],st:'A peacock in full display beneath a carved archway, the old walls glowing in late afternoon light.'},
+{id:'ganesha',t:'Ganesha',c:'sculpture',m:'Hand-carved white marble',w:60,h:75,p:85000,s:'avail',bg:'#D9D3CA',wash:'#F1EEE9',img:GAN,sh:[],st:'A serene Ganesha carved in white marble, made to bring calm and a quiet blessing to a living space.'},
+{id:'sunlit-path',t:'Sunlit path',c:'painting',m:'Oil on canvas',w:60,h:63,p:26000,s:'avail',bg:'#C98A2A',wash:'#FBF0D9',img:PATH,sh:[],st:'Morning sun breaking through the trees onto a forest path lined with wildflowers.'},
+{id:'quiet-room',t:'Quiet room',c:'painting',m:'Oil on linen',w:80,h:97,p:56000,s:'sold',bg:'#6A5A3A',wash:'#F3EBDD',img:QR,sh:[],st:'An afternoon of reading in a room of books, autumn light pouring through the tall window. Now in a private collection in Bengaluru.'},
+{id:'great-wave',t:'The Great Wave',c:'print',m:'Giclée print of Hokusai\'s 1831 woodblock',w:42,h:30,p:4500,s:'avail',bg:'#2E4A7A',wash:'#E6ECF2',img:WAVE,sh:[],st:'A museum-quality print of Katsushika Hokusai\'s famous woodblock, one of the most loved images in art history.'},
+{id:'rooted',t:'Rooted',c:'sculpture',m:'Charred teak wall sculpture',w:150,h:180,p:145000,s:'avail',bg:'#9A938A',wash:'#EEECE8',img:ROOT,sh:[],st:'An upturned tree root, charred and polished, mounted to grow across the wall like a living drawing.'},
+{id:'monsoon',t:'Monsoon evening',c:'painting',m:'Acrylic on canvas',w:50,h:60,p:29000,s:'avail',bg:'#3E6E7A',wash:'#E2EEF0',img:RAIN,sh:[],st:'Rain on a tree-lined street at dusk, the lamps just switching on and their light stretching across the wet road.'},
+{id:'coral-reef',t:'Coral reef',c:'painting',m:'Acrylic impasto on canvas',w:50,h:70,p:32000,s:'avail',bg:'#1D5FA8',wash:'#E3EEF8',img:COR,sh:[],st:'Thick, textured paint builds a reef alive with coral, fish and light filtering down from the surface.'}
+];
+const artHTML=(a,inner)=>{if(a.img){const im='<img src="'+a.img+'" alt="'+esc(a.t)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';return inner?'<div class="inner" style="background:'+a.bg+'">'+im+'</div>':im}const s=a.sh.map(x=>'<i style="width:'+x[0]+';height:'+x[1]+';'+(x[2]!=='auto'?'top:'+x[2]+';':'')+(x[3]!=='auto'?'left:'+x[3]+';':'')+'background:'+x[4]+';border-radius:'+x[5]+';'+(x[6]?'bottom:'+x[6]+';':'')+(x[7]?'right:'+x[7]+';':'')+(x[8]?'bottom:'+x[8]+';':'')+'"></i>').join('');return inner?'<div class="inner" style="background:'+a.bg+'">'+s+'</div>':s};
+const byId=id=>W.find(w=>w.id===id);
+/* backend */
+const CFG=window.ATELIER_CONFIG||{};
+let sb=null;try{if(CFG.supabaseUrl&&(CFG.supabaseKey||CFG.supabaseAnonKey)&&window.supabase)sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey||CFG.supabaseAnonKey)}catch(e){console.warn('Supabase not available',e)}
+const LIVE=!!sb;
+const fromRow=r=>({id:r.slug,t:r.title,c:r.category,m:r.medium||'',w:r.width_cm||50,h:r.height_cm||50,p:r.price,s:r.status==='sold'?'sold':'avail',bg:r.bg_color||'#cccccc',img:r.image_url,sh:[],st:r.story||''});
+async function loadArtworks(){if(!LIVE)return;const{data,error}=await sb.from('artworks').select('*').eq('published',true).order('sort_order',{ascending:true});
+if(error){console.warn('Could not load artworks, using built-in ones',error);return}
+if(data&&data.length){W=data.map(fromRow);STYLES=W.filter(w=>w.c!=='print').slice(0,6);cart=cart.filter(byId);save();renderHome();renderCart();route()}}
+
+let cart=[];try{cart=JSON.parse(localStorage.getItem('atl-cart')||'[]').filter(byId)}catch(e){}
+let reqs={};try{reqs=JSON.parse(localStorage.getItem('atl-reqs')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('atl-cart',JSON.stringify(cart));localStorage.setItem('atl-reqs',JSON.stringify(reqs))}catch(e){}};
+
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+function card(a){return '<a class="card" href="#art-'+a.id+'" data-wash="'+a.wash+'"><div class="tilt"><div class="mat"><div class="art" style="background:'+a.bg+'">'+artHTML(a)+'</div></div></div><h3>'+esc(a.t)+(a.s==='sold'?'<span class="tag sold">Sold</span>':'')+'</h3><div class="meta">'+esc(a.m.split(',')[0])+' · '+(a.s==='sold'?'Private collection':inr(a.p))+'</div></a>'}
+function bindTilt(root){root.querySelectorAll('.card').forEach(c=>{const t=c.querySelector('.tilt');c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)'});c.addEventListener('mouseleave',()=>t.style.transform='');})}
+
+function renderHome(){const f=W[0];$('heroArt').style.background=f.bg;$('heroArt').innerHTML=artHTML(f);
+const cap=document.querySelector('.frame figcaption');if(cap)cap.innerHTML='<em>'+esc(f.t)+'</em> · '+esc((f.m||'').toLowerCase())+' · '+f.w+' × '+f.h+' cm';
+$('homeGrid').innerHTML=W.filter(w=>w.s==='avail'&&w.c!=='print').slice(1,5).map(card).join('');bindTilt($('homeGrid'))}
+renderHome();
+$('hero').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--x',(e.clientX-r.left)+'px');e.currentTarget.style.setProperty('--y',(e.clientY-r.top)+'px')});
+
+let flt='all',srt='new';
+function renderWorks(){let l=W.filter(w=>flt==='all'||(flt==='avail'?w.s==='avail':w.c===flt));if(srt==='lo')l=[...l].sort((a,b)=>a.p-b.p);if(srt==='hi')l=[...l].sort((a,b)=>b.p-a.p);
+$('worksGrid').innerHTML=l.length?l.map(card).join(''):'<p class="empty">No works match this filter.</p>';bindTilt($('worksGrid'));
+document.querySelectorAll('#filters .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===flt))}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.c;renderWorks()});
+$('sort').addEventListener('change',e=>{srt=e.target.value;renderWorks()});
+
+
+let view='zoom',angle=0;
+function renderArt(id){const a=byId(id);if(!a){location.hash='works';return}
+const inCart=cart.includes(a.id),scul=a.c==='sculpture';
+const viewsBtns=['zoom'].concat(scul&&!a.img?['rotate']:[]).concat(['room']);
+if(!viewsBtns.includes(view))view='zoom';
+let stageInner='';
+if(view==='zoom')stageInner='<div class="mat" style="max-width:calc(72vh * '+(a.w/a.h).toFixed(3)+')"><div class="art zoom" id="zoomArt" style="aspect-ratio:'+a.w+'/'+a.h+'">'+artHTML(a,1)+'</div></div><p style="color:var(--on);font-size:13px;margin:12px 0 0;opacity:.85">Hover or touch to zoom into the surface.</p>';
+if(view==='room'){const wpc=Math.min(a.w*.75,52*a.w/a.h,82);stageInner='<div class="room" style="background-image:url('+ROOM+')"><div class="rart" style="width:'+wpc+'%"><div class="art" style="aspect-ratio:'+a.w+'/'+a.h+';background:'+a.bg+'">'+artHTML(a)+'</div></div>'+'<span class="scale">'+a.w+' × '+a.h+' cm · preview size, not exact scale</span></div>'}
+if(view==='rotate')stageInner='<div class="rot" id="rot"><span class="hint">Drag to rotate</span><div class="shadow"></div><div class="fig" id="fig"></div><div class="ped"></div></div><input type="range" min="0" max="359" value="'+angle+'" id="angleR" aria-label="Rotate sculpture" style="margin-top:14px">';
+$('detail').innerHTML='<div><div class="stage velvet" style="background-image:'+velvet+'">'+stageInner+'</div><div class="views">'+viewsBtns.map(v=>'<button class="chip'+(v===view?' on':'')+'" data-v="'+v+'">'+({zoom:'Zoom',room:'View in your room',rotate:'Rotate 360°'})[v]+'</button>').join('')+'</div></div>'+
+'<div class="info"><p class="kick">'+({painting:'PAINTING',sculpture:'SCULPTURE',print:'SIGNED PRINT'})[a.c]+'</p><h1>'+esc(a.t)+'</h1><div class="price">'+(a.s==='sold'?'Sold':inr(a.p))+'</div><p style="color:var(--tx);font-size:14px;margin:0">'+(a.s==='sold'?'In a private collection.':'One available · ships insured in 5 to 7 days')+'</p>'+
+'<dl class="specs"><dt>Medium</dt><dd>'+esc(a.m)+'</dd><dt>Size</dt><dd>'+a.w+' × '+a.h+' cm</dd><dt>Comes with</dt><dd>Certificate of authenticity'+(a.c==='painting'?', ready to hang':'')+'</dd></dl>'+
+'<p class="cstory">"'+esc(a.st)+'"</p><div class="cta">'+(a.s==='sold'?'':'<button class="btn solid" id="addBtn"'+(inCart?' disabled':'')+'>'+(inCart?'In your cart':'Add to cart')+'</button>')+'<a class="btn" href="#commission" data-like="'+a.id+'">'+(a.s==='sold'?'Commission something similar':'Want one like this? Commission it')+'</a></div></div>';
+document.querySelectorAll('#detail [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;renderArt(id)});
+const z=$('zoomArt');if(z){const inner=z.querySelector('.inner');const mv=(cx,cy)=>{const r=z.getBoundingClientRect();inner.style.transformOrigin=((cx-r.left)/r.width*100)+'% '+((cy-r.top)/r.height*100)+'%';inner.style.transform='scale(2.4)'};z.addEventListener('mousemove',e=>mv(e.clientX,e.clientY));z.addEventListener('mouseleave',()=>inner.style.transform='');z.addEventListener('touchmove',e=>{e.preventDefault();mv(e.touches[0].clientX,e.touches[0].clientY)},{passive:false});z.addEventListener('touchend',()=>inner.style.transform='')}
+const rot=$('rot');if(rot){const fig=$('fig'),setA=d=>{angle=(d%360+360)%360;const r=angle*Math.PI/180,sx=.62+.38*Math.abs(Math.cos(r)),hl=50+40*Math.sin(r);fig.style.transform='scaleX('+sx+')';fig.style.background='radial-gradient(ellipse at '+hl+'% 30%,'+'#fff3'+' 0%,transparent 40%),linear-gradient(90deg,'+a.fig+'cc,'+a.fig+' '+hl+'%,#000a)';$('angleR').value=Math.round(angle)};setA(angle);
+let drag=null;rot.addEventListener('pointerdown',e=>{drag=e.clientX;rot.setPointerCapture(e.pointerId)});rot.addEventListener('pointermove',e=>{if(drag===null)return;setA(angle+(e.clientX-drag)*.8);drag=e.clientX});rot.addEventListener('pointerup',()=>drag=null);$('angleR').addEventListener('input',e=>setA(+e.target.value))}
+const add=$('addBtn');if(add)add.onclick=()=>{cart.push(a.id);save();flyToCart(document.querySelector('#detail .art'));add.textContent='In your cart';add.disabled=true;renderCart()};
+const like=document.querySelector('[data-like]');if(like)like.onclick=()=>{C.like=a.id;C.type=a.c==='sculpture'?'sculpture':'painting'};
+}
+function flyToCart(el){if(!el)return;const r=el.getBoundingClientRect(),t=$('cartBtn').getBoundingClientRect(),f=el.cloneNode(true);f.classList.add('fly');Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(f);requestAnimationFrame(()=>Object.assign(f.style,{left:t.left+t.width/2-15+'px',top:t.top+t.height/2-15+'px',width:'30px',height:'30px',opacity:'.4'}));setTimeout(()=>{f.remove();$('cartBtn').classList.add('bump');setTimeout(()=>$('cartBtn').classList.remove('bump'),500)},800)}
+
+/* centre the hero button under the word "just" in the paragraph above */
+{const c=$('heroCta'),p=c&&c.previousElementSibling;if(c&&p){const fit=()=>{const t=p.firstChild,i=t&&t.textContent.indexOf('just');if(i<0||i==null)return;const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+4);const q=r.getBoundingClientRect(),x=(q.left+q.right)/2-p.getBoundingClientRect().left;if(x>0)c.style.width=Math.round(x*2)+'px'};addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);setTimeout(fit,300);setTimeout(fit,2500)}}
+/* commission flow: a line sweeps each new stage across the photo as you scroll */
+{const box=$('flowBox');if(box){const steps=[['Your idea','You describe it','You tell Ravi what you imagine: size, colours and where it will live.','Keep scrolling'],['Sketch','Drawn and approved','Pencil studies until the pose feels right. Nothing is shaped until you approve.','Pencil on paper first'],['Clay model','Shaped by hand','The figure is built up in clay, base to crown, every fold by hand.','Built up in clay, base to crown'],['Casting','Poured in bronze','A mould is taken from the clay and molten bronze poured in, then left to cool.','Molten bronze, slowly cooling'],['Hand finish','Painted gold and green','Painted, gilded and polished by hand, one layer at a time.','Colour and polish, by hand'],['In your home','Delivered and placed','Packed, insured and delivered to your door, ready for its corner.','Ready for your corner']];
+const big=$('flowBig'),sub=$('flowSub'),bar=$('flowBar'),lys=[...box.querySelectorAll('.ly')],sw=$('flowSweep'),cap=$('flowCap'),desc=$('flowDesc'),sec=box.closest('section'),pin=sec.querySelector('.pin');
+let cur=-1,z=1,tm=0;
+const show=i=>{if(i===cur)return;const first=cur<0,back=i<cur;cur=i;big.textContent=steps[i][0];sub.textContent=steps[i][1];desc.textContent=steps[i][2];cap.textContent=steps[i][3];bar.style.clipPath='inset(0 '+(100-(i+1)*100/6)+'% 0 0)';
+ big.classList.remove('in','rev');void big.offsetWidth;if(!first){big.classList.add('in');big.classList.toggle('rev',back)}
+ const L=lys[i];z++;L.style.zIndex=z;L.classList.remove('wipe','rev');void L.offsetWidth;L.classList.add('vis');
+ if(!first){L.classList.add('wipe');L.classList.toggle('rev',back);sw.classList.remove('go','rev');void sw.offsetWidth;sw.classList.toggle('rev',back);sw.classList.add('go')}
+ clearTimeout(tm);tm=setTimeout(()=>lys.forEach((l,k)=>{if(k!==cur)l.classList.remove('vis','wipe','rev')}),first?0:1000)};
+let pinned=false,lastH=-1;
+const layout=()=>{lastH=pin.offsetHeight;pinned=innerWidth>860;sec.style.height=pinned?(pin.offsetHeight+Math.max(720,innerHeight*1.15))+'px':''};layout();addEventListener('resize',layout);
+const prog=()=>{const vh=innerHeight;if(pinned){const r=sec.getBoundingClientRect();return Math.max(0,Math.min(.999,(77-r.top)/(r.height-pin.offsetHeight)))}const r=box.getBoundingClientRect(),st=vh*.75,en=st-Math.max(760,r.height*2);return Math.max(0,Math.min(.999,(st-r.top)/(st-en)))};
+let raf=0;const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!$('p-home').classList.contains('on'))return;if(pin.offsetHeight!==lastH)layout();show(Math.floor(prog()*6))})};
+addEventListener('scroll',onScroll,{passive:true});
+show(0);onScroll()}}
+/* concept payment sheet */
+const BANKS=['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Kotak Mahindra Bank','Federal Bank'];
+function openPay(total,code,email,onPaid){
+let m='upi',nbSel=0;const phone=(($('coP')||{}).value||'').replace(/\D/g,'').slice(-4)||'3210';const qr=(()=>{let h=0;for(const ch of code)h=(h*31+ch.charCodeAt(0))>>>0;let r='';const N=21;const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296};
+const fin=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="none" stroke="#2B1C20" stroke-width="1"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#2B1C20"/>';
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(rnd()>.52)r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+return '<svg viewBox="-1 -1 23 23" class="qr" aria-label="Payment QR code" role="img"><g fill="#2B1C20">'+r+'</g>'+fin(0,0)+fin(14,0)+fin(0,14)+'</svg>'})();
+const ps=$('paySheet'),box=$('payBox');
+const pane=()=>({upi:'<div class="pupi">'+qr+'<div><p class="pt">Scan with any UPI app</p><p class="pm">Pay '+inr(total)+' to <b>atelier@upi</b></p><p class="pm">The page confirms automatically once paid, or tap below.</p></div></div>',
+card:'<div class="pcard2"><div class="ccv" id="ccv"><div class="ccf"><span class="chip-ic"></span><span class="cbrand" id="cvBrand">VISA</span><span class="cnum" id="cvNum">4111 1111 1111 1111</span><span class="cname" id="cvName">ANJALI NAIR</span><span class="cexp"><small>VALID THRU</small><b id="cvExp">12/29</b></span></div><div class="ccb"><span class="cstrip"></span><span class="ccvv"><small>CVV</small><b id="cvCvv">•••</b></span></div></div>'+
+'<label class="f" for="cNum">Card number</label><input class="in" id="cNum" inputmode="numeric" autocomplete="off" maxlength="19" value="4111 1111 1111 1111">'+
+'<div class="crow"><div><label class="f" for="cExp">Expiry</label><input class="in" id="cExp" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" value="12/29"></div><div><label class="f" for="cCvv">CVV</label><input class="in" id="cCvv" type="password" inputmode="numeric" autocomplete="off" maxlength="3" value="123"></div></div>'+
+'<label class="f" for="cName">Name on card</label><input class="in" id="cName" autocomplete="off" value="Anjali Nair">'+
+'<p class="perr" id="cErr"></p><p class="ptest">Test cards only: 4111 1111 1111 1111 or 5555 5555 5555 4444. Real card numbers are refused and never stored.</p></div>',
+nb:'<div class="pnb2"><p class="f" style="margin-top:0">Choose your bank</p><div class="banks">'+BANKS.map((n,i)=>'<button class="bank'+(i===nbSel?' on':'')+'" data-bank="'+i+'"><i>'+n.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,3)+'</i><span>'+n+'</span></button>').join('')+'</div><p class="ptest">You will be asked to approve the payment on the next screen.</p></div>'})[m];
+const draw=()=>{box.innerHTML='<button class="x pclose" aria-label="Close payment">×</button><p class="kick" style="margin:0 0 4px">ORDER '+esc(code)+'</p><h2>Complete <em>payment</em></h2><div class="pamt">'+inr(total)+'</div>'+
+'<div class="ptabs">'+[['upi','UPI'],['card','Card'],['nb','Netbanking']].map(([k,l])=>'<button class="chip'+(m===k?' on':'')+'" data-pm="'+k+'">'+l+'</button>').join('')+'</div><div class="ppane">'+pane()+'</div>'+
+'<button class="btn solid ppay" id="payGo">'+(m==='upi'?'I have paid':'Pay '+inr(total))+'</button><p class="pnote">Concept checkout · no money is taken</p>';
+box.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{m=b.dataset.pm;draw()});box.querySelector('.pclose').onclick=close;$('payGo').onclick=go;if(m==='card')bindCard();if(m==='nb')box.querySelectorAll('[data-bank]').forEach(b=>b.onclick=()=>{nbSel=+b.dataset.bank;box.querySelectorAll('[data-bank]').forEach(x=>x.classList.toggle('on',x===b))})};
+const TEST=['4111111111111111','5555555555554444','4242424242424242'];
+const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return s%10===0};
+const bindCard=()=>{const N=$('cNum'),E=$('cExp'),C=$('cCvv'),A=$('cName'),err=$('cErr'),cv=$('ccv');
+ const upd=()=>{const d=N.value.replace(/\D/g,'');$('cvNum').textContent=(d.padEnd(16,'•').match(/.{1,4}/g)||[]).join(' ');$('cvBrand').textContent=/^5[1-5]/.test(d)?'MASTERCARD':/^(60|65|81|82)/.test(d)?'RUPAY':'VISA';$('cvExp').textContent=E.value||'MM/YY';$('cvName').textContent=(A.value||'YOUR NAME').toUpperCase();$('cvCvv').textContent='•'.repeat(C.value.length)||'•••'};
+ N.oninput=()=>{let d=N.value.replace(/\D/g,'').slice(0,16);if(d.length===16&&!TEST.includes(d)){N.value='';err.textContent='That looks like a real card. This concept only accepts the test cards below, so it was cleared.';upd();return}err.textContent='';N.value=d.replace(/(.{4})/g,'$1 ').trim();upd()};
+ E.oninput=()=>{let d=E.value.replace(/\D/g,'').slice(0,4);E.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;upd()};
+ C.oninput=()=>{C.value=C.value.replace(/\D/g,'').slice(0,3);upd()};A.oninput=upd;
+ C.onfocus=()=>cv.classList.add('flip');C.onblur=()=>cv.classList.remove('flip');upd()};
+const go=()=>{if(m==='upi')return pay();
+ if(m==='card'){const d=$('cNum').value.replace(/\D/g,''),e=$('cExp').value,c=$('cCvv').value,err=$('cErr');const mm=+e.slice(0,2),yy=+e.slice(3);
+  if(!TEST.includes(d)||!luhn(d))return err.textContent='Enter one of the test card numbers shown below.';
+  if(!/^\d\d\/\d\d$/.test(e)||mm<1||mm>12||yy<26)return err.textContent='Enter a valid expiry date (MM/YY).';
+  if(c.length!==3)return err.textContent='Enter the 3-digit CVV.';
+  if(!$('cName').value.trim())return err.textContent='Enter the name on the card.';
+  return otp()}
+ bank()};
+const otp=(via)=>{box.innerHTML='<button class="x pclose" aria-label="Close payment">×</button><p class="kick" style="margin:0 0 4px">'+(via?esc(via.toUpperCase())+' · ':'VERIFY · ')+esc(code)+'</p><h2>Enter <em>OTP</em></h2><p class="pm">'+(via?esc(via)+' sent a 6-digit code':'A 6-digit code was sent')+' to your phone ending '+esc(phone)+'.</p><div class="otp">'+'<input inputmode="numeric" maxlength="1" autocomplete="off">'.repeat(6)+'</div><p class="perr" id="oErr"></p><p class="ptest">Test OTP: 123456</p><button class="btn solid ppay" id="oGo">Verify and pay '+inr(total)+'</button><p class="pnote">Concept checkout · no money is taken</p>';
+ box.querySelector('.pclose').onclick=close;const ins=[...box.querySelectorAll('.otp input')];ins.forEach((el,i)=>{el.oninput=()=>{el.value=el.value.replace(/\D/g,'');if(el.value&&ins[i+1])ins[i+1].focus()};el.onkeydown=e=>{if(e.key==='Backspace'&&!el.value&&ins[i-1])ins[i-1].focus()}});ins[0].focus();
+ $('oGo').onclick=()=>{const v=ins.map(x=>x.value).join('');if(v!=='123456'){$('oErr').textContent='That code is not right. Use the test OTP 123456.';return}pay()}};
+const bank=()=>{const bn=BANKS[nbSel];box.innerHTML='<div class="pproc"><div class="pstroke"><i></i></div><h2>Connecting to <em>'+esc(bn)+'</em></h2><p class="pm">Opening your bank to approve the payment.</p></div>';
+ setTimeout(()=>{box.innerHTML='<button class="x pclose" aria-label="Close payment">×</button><p class="kick" style="margin:0 0 4px">TEST BANK PAGE</p><h2>Approve <em>payment</em></h2><div class="bankcard"><div><small>Paying</small><b>Atelier · Ravi Menon</b></div><div><small>Amount</small><b>'+inr(total)+'</b></div><div><small>Bank</small><b>'+esc(bn)+'</b></div><div><small>Order</small><b>'+esc(code)+'</b></div></div><p class="f" style="margin:0 0 8px">How would you like to approve?</p><div class="apprw"><button class="appr" id="bApp"><i class="ap-ic"></i><span><b>Approve in bank app</b><small>Get a request on your phone</small></span></button><button class="appr" id="bOtp"><i class="ap-ic otp-ic"></i><span><b>Use OTP</b><small>Get a 6-digit code by SMS</small></span></button></div><button class="plink" id="bNo">Decline this payment</button><p class="pnote">This step stands in for your bank\'s own page · no money is taken</p>';
+  box.querySelector('.pclose').onclick=close;$('bOtp').onclick=()=>otp(bn);$('bApp').onclick=()=>appApprove(bn);$('bNo').onclick=fail},1300)};
+const appApprove=bn=>{let t=120,iv;const stop=()=>clearInterval(iv);
+ box.innerHTML='<button class="x pclose" aria-label="Close payment">×</button><p class="kick" style="margin:0 0 4px">'+esc(bn.toUpperCase())+' · '+esc(code)+'</p><h2>Approve in your <em>bank app</em></h2><div class="phonewait"><div class="ph-ic"><span></span></div><p class="pm">Open the '+esc(bn)+' app on your phone ending '+esc(phone)+' and approve the request for <b>'+inr(total)+'</b>.</p><p class="ptimer">Request expires in <b id="apT">2:00</b></p></div><div class="notif" id="apN"><p class="n-h"><i>'+bn.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,3)+'</i>'+esc(bn)+' <small>now</small></p><p class="n-b">Approve payment of '+inr(total)+' to Atelier · Ravi Menon?</p><div class="n-a"><button id="apOk">Approve</button><button id="apNo">Decline</button></div></div><button class="plink" id="apOtp">Use OTP instead</button><p class="pnote">The phone notification is simulated · no money is taken</p>';
+ box.querySelector('.pclose').onclick=()=>{stop();close()};
+ iv=setInterval(()=>{t--;const e=$('apT');if(!e)return stop();e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){stop();fail()}},1000);
+ setTimeout(()=>{const n=$('apN');if(n)n.classList.add('in')},1800);
+ $('apOk').onclick=()=>{stop();pay()};$('apNo').onclick=()=>{stop();fail()};$('apOtp').onclick=()=>{stop();otp(bn)}};
+const fail=()=>{box.innerHTML='<div class="pproc"><svg class="pfail" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M18 18l16 16M34 18L18 34"/></svg><h2>Payment <em>declined</em></h2><p class="pm">No money was taken. You can try again or choose another way to pay.</p><button class="btn solid" id="fRetry" style="margin-top:18px">Try again</button></div>';$('fRetry').onclick=()=>{draw()}};
+const close=()=>{ps.classList.remove('on');document.removeEventListener('keydown',esc_)};const esc_=e=>{if(e.key==='Escape')close()};
+const pay=()=>{box.innerHTML='<div class="pproc"><div class="pstroke"><i></i></div><h2>Confirming <em>payment</em></h2><p class="pm">Please keep this window open.</p></div>';
+setTimeout(()=>{box.innerHTML='<div class="pproc"><svg class="pok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><h2>Payment <em>successful</em></h2><p class="pm">'+inr(total)+' · '+esc(code)+'</p></div>';setTimeout(()=>{close();onPaid()},1400)},2100)};
+draw();ps.classList.add('on');document.addEventListener('keydown',esc_)}
+/* cart */
+let checkout=false;
+function renderCart(){$('cartCount').textContent=cart.length;
+if(!cart.length){$('items').innerHTML='<p class="empty">Your cart is empty.<br><a href="#works" class="btn" style="margin-top:16px" id="browseLink">Browse works</a></p>';$('cartFoot').innerHTML='';const bl=$('browseLink');if(bl)bl.onclick=closeCart;return}
+const sub=cart.reduce((s,id)=>s+byId(id).p,0),ship=sub>=20000?0:500;
+$('items').innerHTML=cart.map(id=>{const a=byId(id);return '<div class="item"><div class="art" style="background:'+a.bg+'">'+artHTML(a)+'</div><div><b>'+esc(a.t)+'</b><small>'+a.w+' × '+a.h+' cm · '+inr(a.p)+'</small></div><button data-rm="'+a.id+'">Remove</button></div>'}).join('')+
+(checkout?'<form id="coForm" novalidate style="padding:16px 0"><label class="f" for="coN">Full name</label><input class="in" id="coN" placeholder="Anjali Rao"><label class="f" for="coE">Email</label><input class="in" id="coE" type="email" placeholder="anjali@email.com"><label class="f" for="coP">Phone</label><input class="in" id="coP" inputmode="tel" placeholder="98765 43210"><label class="f" for="coA">Delivery address</label><textarea class="in" id="coA" placeholder="Flat 4B, Lake View Apartments, Kochi 682020"></textarea><div class="err" id="coErr"></div></form>':'');
+$('cartFoot').innerHTML='<div class="tot"><span>Subtotal</span><span>'+inr(sub)+'</span></div><div class="tot"><span>Insured shipping</span><span>'+(ship?inr(ship):'Free')+'</span></div><div class="tot big"><span>Total</span><span>'+inr(sub+ship)+'</span></div>'+(checkout?'<button class="btn solid" style="width:100%;margin-top:12px" id="placeBtn">'+(LIVE&&CFG.payments?'Pay '+inr(sub+ship):'Place order')+'</button>'+(LIVE&&CFG.payments?'<p class="sample" style="margin:8px 0 0">Test mode: Razorpay opens, but no real money is charged.</p>':''):'<button class="btn solid" style="width:100%;margin-top:12px" id="coBtn">Checkout</button>');
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x!==b.dataset.rm);save();renderCart();route()});
+const cb=$('coBtn');if(cb)cb.onclick=()=>{checkout=true;renderCart()};
+const pb=$('placeBtn');if(pb)pb.onclick=async()=>{const n=$('coN').value.trim(),em=$('coE').value.trim(),p=$('coP').value.replace(/\D/g,''),ad=$('coA').value.trim();const er=!n?'Enter your name.':!/^\S+@\S+\.\S+$/.test(em)?'Enter a valid email.':p.length<10?'Enter a 10-digit phone number.':ad.length<10?'Enter your full delivery address.':'';$('coErr').textContent=er;if(er)return;
+const done=(code,paid)=>{$('items').innerHTML='<div style="padding:30px 0;text-align:center"><h2 style="font-size:32px">Thank you, '+esc(n.split(' ')[0])+'</h2><p style="color:var(--tx)">Order <b>'+esc(code)+'</b> is '+(paid?'paid and confirmed':'placed')+'. '+(paid?'The artist will pack your piece and send tracking details.':'The artist will contact you about payment and delivery.')+'</p><p style="color:var(--tx);font-size:14px">Track it any time with this code on the Track order page.</p></div>';$('cartFoot').innerHTML='';cart=[];checkout=false;save();$('cartCount').textContent=0};
+if(!LIVE){const code='ORD-'+Math.random().toString(36).slice(2,8).toUpperCase(),tot=sub+ship,items=cart.map(id=>byId(id).t);
+openPay(tot,code,em,()=>{reqs[code]={kind:'order',id:code,items,amount:tot,name:n,at:Date.now(),status:'paid'};save();done(code,true);
+const p=$('items').querySelector('p');if(p)p.insertAdjacentHTML('afterend','<p style="color:var(--tx);font-size:14px">A receipt is on its way to '+esc(em)+'.</p>')});return}
+pb.disabled=true;pb.textContent='Placing order…';
+try{const{data,error}=await sb.rpc('create_order',{p_items:cart,p_name:n,p_email:em,p_phone:p,p_address:ad});if(error)throw error;
+const code=data.code;
+if(!CFG.payments){done(code,false);return}
+pb.textContent='Opening payment…';
+const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const o=await r.json();if(!r.ok)throw new Error(o.error||'Could not start payment');
+if(!window.Razorpay)throw new Error('Payment window did not load. Check your connection and try again.');
+const rz=new Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.razorpayOrderId,name:'Atelier',description:'Order '+code,prefill:{name:n,email:em,contact:p},theme:{color:'#6B0F1A'},
+handler:async resp=>{try{const v=await fetch('/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,...resp})});const vj=await v.json();if(!v.ok)throw new Error(vj.error||'Payment could not be verified');done(code,true)}catch(e){$('coErr').textContent=e.message+' Your order '+code+' is saved as unpaid.';pb.disabled=false;pb.textContent='Try payment again'}},
+modal:{ondismiss:()=>{$('coErr').textContent='Payment cancelled. Your order '+code+' is saved; you can try again.';pb.disabled=false;pb.textContent='Try payment again'}}});
+rz.on('payment.failed',resp=>{$('coErr').textContent='Payment failed: '+(resp.error&&resp.error.description||'please try again.')});
+rz.open()}catch(e){console.error(e);$('coErr').textContent=e.message||'Something went wrong. Please try again.';pb.disabled=false;pb.textContent='Place order'}};
+}
+const openCart=()=>{$('drawer').classList.add('on');$('scrim').classList.add('on')};
+const closeCart=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');if(!cart.length)renderCart()};
+$('cartBtn').onclick=()=>{renderCart();openCart()};$('closeCart').onclick=closeCart;$('scrim').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+
+/* commission */
+const TYPES=[['painting','Painting','Oil or acrylic on canvas',25000],['portrait','Portrait','People or pets, from photos',30000],['sculpture','Sculpture','Bronze, ceramic or wood',45000],['mural','Wall mural','Painted on site',60000]];
+let STYLES=W.filter(w=>w.c!=='print').slice(0,6);
+const SIZES=[['s','Small','30 × 40 cm',1],['m','Medium','60 × 75 cm',1.6],['l','Large','90 × 120 cm',2.4],['xl','Statement','120 × 150 cm+',3.4]];
+const C={step:0,type:null,like:null,size:null,idea:'',files:[],budget:50000,date:'',name:'',email:'',phone:''};
+const STEPS=['What would you like?','Pick a style you like','Choose a size','Describe your idea','Budget and timing','Your details'];
+function estimate(){const t=TYPES.find(x=>x[0]===C.type),s=SIZES.find(x=>x[0]===C.size);if(!t)return null;let lo=t[3]*(s?s[3]:1),wk=Math.round(3*(s?s[3]:1));let rush=false;if(C.date){const d=(new Date(C.date)-new Date())/864e5/7;if(d<wk){rush=true;lo*=1.25}}return{lo,hi:lo*1.35,wk,rush}}
+function renderEst(){const e=estimate(),t=TYPES.find(x=>x[0]===C.type),s=SIZES.find(x=>x[0]===C.size),lk=byId(C.like);
+$('estimate').innerHTML='<h3>Your estimate</h3>'+(e?'<div class="big">'+inr(e.lo)+' – '+inr(e.hi)+'</div><div style="font-size:14px;opacity:.85">About '+e.wk+' to '+(e.wk+2)+' weeks'+(e.rush?' · includes 25% rush fee':'')+'</div>':'<p style="opacity:.85;font-size:14px;margin:0">Choose what you would like and your estimate appears here.</p>')+
+'<dl><dt>Type</dt><dd>'+(t?t[1]:'—')+'</dd><dt>Style like</dt><dd>'+(lk?esc(lk.t):'—')+'</dd><dt>Size</dt><dd>'+(s?s[1]+', '+s[2]:'—')+'</dd><dt>Budget</dt><dd>'+inr(C.budget)+'</dd><dt>Needed by</dt><dd>'+(C.date||'Flexible')+'</dd></dl>'+(e&&C.budget<e.lo?'<p style="font-size:13px;margin:14px 0 0;opacity:.9">Your budget is below the estimate. The artist can suggest a smaller size or a sketch study.</p>':'')+'<span class="avail">Accepting 3 more commissions this month</span>'}
+function renderStep(){const s=C.step;{const sb=$('stepBar');const pos=i=>3+i*94/5;
+if(!sb.querySelector('.paint')){sb.className='steps sbar';sb.innerHTML='<div class="trk"></div><div class="paint"></div>'+STEPS.map((t,i)=>'<span class="dot" style="left:'+pos(i)+'%" title="'+t+'"><b>'+(i+1)+'</b></span>').join('')}
+sb.querySelector('.paint').style.clipPath='inset(0 '+(100-pos(s)-2.5)+'% 0 0)';
+sb.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('on',i<=s);d.classList.toggle('cur',i===s)})}let h='<p class="kick">STEP '+(s+1)+' OF 6</p><h2>'+STEPS[s]+'</h2>';
+if(s===0)h+='<p class="q">Choose one.</p><div class="opts">'+TYPES.map(t=>'<button class="opt'+(C.type===t[0]?' on':'')+'" data-k="type" data-val="'+t[0]+'"><b>'+t[1]+'</b><small>'+t[2]+' · from '+inr(t[3])+'</small></button>').join('')+'</div>';
+if(s===1)h+='<p class="q">Pick a finished work whose style is closest to what you want. Optional.</p><div class="opts">'+STYLES.map(a=>'<button class="opt'+(C.like===a.id?' on':'')+'" data-k="like" data-val="'+a.id+'"><div class="mini" style="background:'+a.bg+'">'+artHTML(a)+'</div><b>'+esc(a.t)+'</b></button>').join('')+'</div>';
+if(s===2)h+='<p class="q">Sizes are shown as they would look against a wall.</p><div class="opts">'+SIZES.map((z,i)=>'<button class="opt'+(C.size===z[0]?' on':'')+'" data-k="size" data-val="'+z[0]+'"><div class="mini" style="background:#CCDFD3;display:flex;align-items:center;justify-content:center"><span style="display:block;background:var(--wine);width:'+(18+i*14)+'%;aspect-ratio:4/5;border:3px solid #fff"></span></div><b>'+z[1]+'</b><small>'+z[2]+'</small></button>').join('')+'</div>';
+if(s===3)h+='<label class="f" for="idea">Subject, colours, mood, where it will hang</label><textarea class="in" id="idea" placeholder="A seascape at sunset for our living room, warm golds and deep blue, calm mood.">'+esc(C.idea)+'</textarea><label class="f">Reference photos (optional)</label><label class="drop">Choose photos<input type="file" id="files" accept="image/*" multiple hidden></label><div class="thumbs" id="thumbs"></div><p class="thumbs-note" id="thumbsNote"></p>';
+if(s===4)h+='<label class="f" for="bud">Budget: <b id="budV">'+inr(C.budget)+'</b></label><input type="range" id="bud" min="10000" max="250000" step="5000" value="'+C.budget+'"><label class="f" for="date">Needed by (optional)</label><input class="in" type="date" id="date" value="'+C.date+'">';
+if(s===5)h+='<label class="f" for="nm">Name</label><input class="in" id="nm" value="'+esc(C.name)+'" placeholder="Anjali Rao"><label class="f" for="em">Email</label><input class="in" id="em" type="email" value="'+esc(C.email)+'" placeholder="anjali@email.com"><label class="f" for="ph">Phone</label><input class="in" id="ph" inputmode="tel" value="'+esc(C.phone)+'" placeholder="98765 43210">';
+h+='<div class="err" id="wErr"></div><div class="navbtns">'+(s?'<button class="btn" id="prev">Back</button>':'<span></span>')+'<button class="btn solid" id="next">'+(s===5?'Send request':'Continue')+'</button></div>';
+$('stepPanel').innerHTML=h;
+$('stepPanel').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{C[b.dataset.k]=b.dataset.val;$('wErr').textContent='';renderStep();renderEst()});
+const bind=(id,k,ev='input')=>{const el=$(id);if(el)el.addEventListener(ev,e=>{C[k]=e.target.value;$('wErr').textContent='';renderEst()})};
+bind('idea','idea');bind('date','date');bind('nm','name');bind('em','email');bind('ph','phone');
+const bud=$('bud');if(bud)bud.addEventListener('input',e=>{C.budget=+e.target.value;$('budV').textContent=inr(C.budget);renderEst()});
+const fl=$('files');if(fl){const show=()=>{$('thumbs').innerHTML='';C.files.forEach(u=>{const i=document.createElement('img');i.src=u;i.alt='Reference photo';$('thumbs').appendChild(i)});const nt=$('thumbsNote');if(nt)nt.textContent=C.files.length?C.files.length+(C.files.length>1?' photos':' photo')+' added. Choose again to replace them (up to 6).':''};show();fl.addEventListener('change',e=>{C.fileObjs=[...e.target.files].slice(0,6);C.files=C.fileObjs.map(f=>URL.createObjectURL(f));show()})}
+const pv=$('prev');if(pv)pv.onclick=()=>{C.step--;renderStep()};
+$('next').onclick=async()=>{const er=s===0&&!C.type?'Choose what you would like first.':s===2&&!C.size?'Choose a size.':s===3&&C.idea.trim().length<15?'Describe your idea in a sentence or two.':s===5&&!C.name.trim()?'Enter your name.':s===5&&!/^\S+@\S+\.\S+$/.test(C.email)?'Enter a valid email.':s===5&&C.phone.replace(/\D/g,'').length<10?'Enter a 10-digit phone number.':'';
+$('wErr').textContent=er;if(er)return;if(s<5){C.step++;renderStep();return}
+const e=estimate();let id;const nb=$('next');nb.disabled=true;nb.textContent='Sending…';
+if(LIVE){try{const paths=[];for(const f of (C.fileObjs||[])){const path='refs/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+f.name.replace(/[^a-zA-Z0-9.]/g,'_');const up=await sb.storage.from('references').upload(path,f);if(!up.error)paths.push(path)}
+const{data,error}=await sb.rpc('submit_commission',{p_type:C.type,p_style:C.like,p_size:C.size,p_idea:C.idea,p_budget:C.budget,p_needed_by:C.date||null,p_est_low:Math.round(e.lo),p_est_high:Math.round(e.hi),p_name:C.name,p_email:C.email,p_phone:C.phone,p_refs:paths});if(error)throw error;id=data}catch(err){console.error(err);$('wErr').textContent='Could not send your request. Please try again.';nb.disabled=false;nb.textContent='Send request';return}}
+else{await new Promise(r=>setTimeout(r,1100));id='ATL-'+Math.random().toString(36).slice(2,7).toUpperCase();reqs[id]={id,type:C.type,size:C.size,like:C.like,budget:C.budget,est:[e.lo,e.hi],name:C.name,at:Date.now(),stage:0};save()}
+$('stepPanel').innerHTML='<p class="kick">REQUEST SENT</p><h2>Thank you, '+esc(C.name.split(' ')[0])+'</h2><p style="color:var(--tx)">Your request ID is <b>'+id+'</b>. The artist will reply with a final quote within 2 days.</p><div class="cta" style="margin-top:18px"><a class="btn solid" href="#track" id="goTrack">Track this request</a><button class="btn" id="newReq">Start another</button></div>';
+$('goTrack').onclick=()=>{$('trackId').value=id;setTimeout(showTrack,0)};$('newReq').onclick=()=>{Object.assign(C,{step:0,type:null,like:null,size:null,idea:'',files:[],fileObjs:[],budget:50000,date:''});renderStep();renderEst()}};
+}
+
+/* tracker */
+const STAGES=[['Request received','The artist is reviewing your idea.'],['Quote accepted','Final price and timeline agreed.'],['Sketch approved','You approved the composition.'],['In progress','Paint is going on canvas.'],['Finishing','Varnish, signature and certificate.'],['Shipped','On its way, insured.']];
+const DEMO={id:'ATL-2041',type:'painting',size:'m',like:'red-sky',budget:45000,est:[40000,54000],name:'Sample client',stage:3};
+const OSTAGES=[['Order placed','We have your order.'],['Payment received','Payment confirmed.'],['Packed','Wrapped and crated for safe travel.'],['Shipped','On its way, insured.'],['Delivered','Enjoy your new piece.']];
+const OIDX={pending:0,paid:1,packed:2,shipped:3,delivered:4};
+const fmtD=t=>new Date(t).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+function orderView(d,at){const st=d.status==='cancelled'?-1:(OIDX[d.status]??0);const eta=[0,0,1,2,6];
+return '<div class="reqcard"><p class="kick" style="margin:0">ORDER '+esc(d.code)+'</p><h2 style="font-size:28px">'+(d.items||[]).map(esc).join(', ')+'</h2><dl><div><dt>Total</dt><dd>'+inr(d.amount)+'</dd></div><div><dt>For</dt><dd>'+esc(d.first_name)+'</dd></div>'+(at?'<div><dt>Arrives by</dt><dd>'+fmtD(at+6*864e5)+'</dd></div>':'<div><dt>Status</dt><dd>'+esc(d.status)+'</dd></div>')+'</dl></div>'+(st<0?'<p class="err">This order was cancelled.</p>':'<div class="timeline">'+OSTAGES.map((s,i)=>'<div class="stage-i '+(i<st?'done':i===st?'now':'todo')+'"><h3>'+s[0]+'</h3><p>'+(i<=st?s[1]:(at?'Expected '+fmtD(at+eta[i]*864e5):'Coming up'))+'</p></div>').join('')+'</div>')}
+async function showTrack(){const id=$('trackId').value.trim().toUpperCase()||'ATL-2041';let r=reqs[id]||(id==='ATL-2041'?DEMO:null);
+if(r&&r.kind==='order'){$('trackOut').innerHTML=orderView({code:r.id,items:r.items,amount:r.amount,first_name:(r.name||'').split(' ')[0],status:r.status},r.at);return}
+if(!r&&LIVE){$('trackOut').innerHTML='<p style="color:var(--tx)">Looking up '+esc(id)+'…</p>';const{data,error}=await sb.rpc('track',{p_code:id});if(!error&&data){
+if(data.kind==='order'){$('trackOut').innerHTML=orderView(data);return}
+r={id:data.code,type:data.type,size:data.size,like:data.style_slug,est:[data.est_low,data.est_high],name:data.first_name,stage:data.stage,note:data.artist_note}}}
+if(!r){$('trackOut').innerHTML='<p class="err">No order or request found with ID '+esc(id)+'. Try ATL-2041 to see a sample.</p>';return}
+const t=TYPES.find(x=>x[0]===r.type),z=SIZES.find(x=>x[0]===r.size),lk=byId(r.like);
+$('trackOut').innerHTML='<div class="reqcard"><p class="kick" style="margin:0">REQUEST '+esc(r.id)+(r===DEMO?' · SAMPLE':'')+'</p><h2 style="font-size:28px">'+(t?t[1]:'Commission')+(lk?' in the style of <em>'+esc(lk.t)+'</em>':'')+'</h2><dl><div><dt>Size</dt><dd>'+(z?z[1]+', '+z[2]:'—')+'</dd></div><div><dt>Estimate</dt><dd>'+inr(r.est[0])+' – '+inr(r.est[1])+'</dd></div><div><dt>For</dt><dd>'+esc(r.name)+'</dd></div></dl>'+(r.note?'<p class="cstory" style="margin:16px 0 0">"'+esc(r.note)+'"</p>':'')+'</div><div class="timeline">'+
+STAGES.map((s,i)=>'<div class="stage-i '+(i<r.stage?'done':i===r.stage?'now':'todo')+'"><h3>'+s[0]+'</h3><p>'+(i<=r.stage?s[1]:'Coming up')+'</p>'+(i<r.stage&&i>=2&&lk?'<div class="photo" style="background:'+lk.bg+';filter:'+(i===2?'grayscale(1) contrast(.6) brightness(1.3)':'none')+'">'+artHTML(lk)+'</div>':'')+'</div>').join('')+'</div>'}
+$('trackForm').addEventListener('submit',e=>{e.preventDefault();showTrack()});
+
+/* contact */
+$('contactForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('cn').value.trim(),em=$('ce').value.trim(),m=$('cm').value.trim();const er=!n?'Enter your name.':!/^\S+@\S+\.\S+$/.test(em)?'Enter a valid email.':m.length<5?'Write a short message.':'';$('cErr').textContent=er;if(er)return;
+const b0=$('contactForm').querySelector('button');if(!LIVE){b0.disabled=true;b0.textContent='Sending…';await new Promise(r=>setTimeout(r,1000))}
+if(LIVE){const b=$('contactForm').querySelector('button');b.disabled=true;b.textContent='Sending…';const{error}=await sb.from('messages').insert({name:n,email:em,message:m});if(error){console.error(error);$('cErr').textContent='Could not send your message. Please try again.';b.disabled=false;b.textContent='Send message';return}}
+const ref='MSG-'+Math.random().toString(36).slice(2,7).toUpperCase();$('contactForm').innerHTML='<h2 style="font-size:30px">Message <em>sent</em></h2><p style="color:var(--tx)">Thanks, '+esc(n.split(' ')[0])+'. The artist replies to '+esc(em)+' within 2 days.</p><p style="color:var(--tx);font-size:14px">Reference '+ref+'</p><blockquote class="cstory" style="margin-top:18px">'+esc(m)+'</blockquote>'});
+/* menu */
+const hdr=document.querySelector('header');
+$('menuBtn').onclick=()=>{const o=hdr.classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}));
+/* routing */
+function route(){const h=location.hash.slice(1)||'home';let p=h.startsWith('art-')?'art':h;if(!$('p-'+p))p='home';
+document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(p==='art'?'works':p)));
+if(p==='works')renderWorks();if(p==='art')renderArt(h.slice(4));if(p==='commission'){renderStep();renderEst()}if(p==='track'&&!$('trackOut').innerHTML)showTrack();
+window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#art-'))view='zoom';route()});
+renderCart();route();loadArtworks();
+}
+</script>
+</body>
+</html>
