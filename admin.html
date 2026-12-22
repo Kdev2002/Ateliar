@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atelier admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital@0;1&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#D7E6DC;--card:rgba(255,255,255,.55);--ink:#2B1C20;--tx:#55665C;--wine:#6B0F1A;--on:#FFE9EE;--line:rgba(107,15,26,.14);--ok:#2E6B3A;--warn:#8A5A06;--st1:url(stroke-1.png);--velvet:linear-gradient(140deg,#8E2A36 0%,#6B0F1A 55%,#4A0812 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 'Montserrat',sans-serif;background:radial-gradient(ellipse at 12% 0%,#E6F0E9 0%,transparent 55%),linear-gradient(170deg,#DCE9E0,#C7DBCF)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;color:var(--wine);margin:0}
+h1 em,h2 em{font-style:italic}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kick{font:500 11px 'Montserrat';letter-spacing:3px;text-transform:uppercase;color:var(--tx);margin:0 0 6px}
+header{background:rgba(220,233,224,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.logo{font-family:'Pinyon Script',cursive;font-size:40px;color:var(--wine);text-decoration:none;line-height:1;display:flex;flex-direction:column}
+.logo small{font:500 9px 'Montserrat';letter-spacing:3px;color:var(--tx);margin:-2px 0 0 2px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{position:relative;border:0;background:none;padding:10px 16px;font-size:14px;color:var(--ink);isolation:isolate}
+nav button::before{content:'';position:absolute;left:2px;right:-6px;top:calc(50% - 15px);height:30px;background:var(--st1) center/100% 100% no-repeat;z-index:-1;opacity:0;transform:scaleX(.2);transform-origin:left center;transition:transform .45s cubic-bezier(.6,.05,.3,1),opacity .3s}
+nav button.on{color:var(--on)}
+nav button.on::before{opacity:1;transform:none}
+nav button:hover:not(.on){color:var(--wine)}
+nav button b{font-weight:600;font-size:10px;background:var(--wine);color:#fff;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+nav button.on b{background:#fff;color:var(--wine)}
+.btn{position:relative;border:1.5px solid rgba(107,15,26,.35);background:rgba(255,255,255,.35);color:var(--wine);border-radius:999px;min-height:40px;padding:0 18px;font-size:14px;font-weight:500;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--wine);background:rgba(255,255,255,.6)}
+.btn.solid{background:var(--velvet);border-color:transparent;color:var(--on);box-shadow:0 10px 22px -12px rgba(78,11,22,.7)}
+.btn.solid:hover{filter:brightness(1.08)}
+.btn.sm{min-height:32px;padding:0 14px;font-size:13px}
+.btn.danger{border-color:rgba(161,38,42,.4);color:#A1262A}
+.btn[disabled]{opacity:.5;cursor:default}
+main{padding:34px 0 70px}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.bar h1{font-size:44px;line-height:1.1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -32px rgba(40,5,10,.45)}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px}
+.row img{width:68px;height:68px;object-fit:cover;border-radius:10px;background:#cfd9d2;box-shadow:0 8px 18px -12px rgba(40,5,10,.6)}
+.row .t{font:400 21px 'Playfair Display',serif;color:var(--wine)}
+.row .m{font-size:13px;color:var(--tx)}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;font:500 11px 'Montserrat';letter-spacing:.3px;padding:3px 10px;border-radius:999px;background:rgba(107,15,26,.1);color:var(--wine);margin-left:8px;vertical-align:3px}
+.pill.ok{background:#DDEEDC;color:#24572E}
+.pill.warn{background:#F6E3C2;color:#7A4A06}
+.pill.mute{background:#F2D9D6;color:#8A1C14}
+.row img[src=""]{visibility:hidden}
+.live{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ok);display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:12px}
+.live::before{content:'';width:8px;height:8px;border-radius:50%;background:#3C9A52;box-shadow:0 0 0 0 rgba(60,154,82,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(60,154,82,0)}100%{box-shadow:0 0 0 0 rgba(60,154,82,0)}}
+.tbl tr.fresh td{animation:fresh 4.5s ease-out}
+@keyframes fresh{0%,35%{background:rgba(107,15,26,.13)}100%{background:transparent}}
+.work.fresh{animation:freshc 4.5s ease-out}
+@keyframes freshc{0%,35%{box-shadow:0 0 0 3px var(--wine),0 18px 40px -28px rgba(40,5,10,.6)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.live::before,.tbl tr.fresh td,.work.fresh{animation:none}}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.work{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.work:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(40,5,10,.6)}
+.work .pic{aspect-ratio:4/5;overflow:hidden}
+.work .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.work .pic img[src=""]{visibility:hidden}
+.work .wb{padding:14px 16px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.work h3{font-size:22px;font-style:italic;line-height:1.2}
+.work .desc{font-size:13px;line-height:1.5;color:var(--tx);margin:0;max-width:34ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.work .wm{font-size:13px;color:var(--tx)}.work .wm b{color:var(--wine);font-weight:600}
+.work .ws{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--tx);border-top:1px solid var(--line);padding-top:10px;margin-top:4px;width:100%}
+.work .ws .pill{margin:0}
+.work .ws span:last-child{flex-basis:100%}
+.work .btn{margin-top:auto}
+.work .ctrl{display:grid;grid-template-columns:1fr 90px;gap:8px;width:100%;margin-top:6px;text-align:left}
+.work .ctrl #sNote{grid-column:1/-1}.work .ctrl .btn{grid-column:1/-1;margin:0}.work .ctrl .err{grid-column:1/-1;margin:0}
+@media(max-width:560px){.works{grid-template-columns:1fr 1fr;gap:12px}.work h3{font-size:18px}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{padding:18px 20px}
+.kpi:first-child{background:var(--velvet);border-color:transparent;color:var(--on)}
+.kpi:first-child small,.kpi:first-child b{color:var(--on)}
+.kpi small{display:block;font:500 11px 'Montserrat';letter-spacing:2px;text-transform:uppercase;color:var(--tx)}
+.kpi b{display:block;font:400 32px 'Playfair Display',serif;color:var(--ink);margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font:500 11px 'Montserrat';letter-spacing:1.5px;text-transform:uppercase;color:var(--tx);padding:12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.up{color:var(--ok);font-weight:600}.tbl td.down{color:#8A1C14;font-weight:600}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.bar h1{font-size:34px}}
+.item{padding:18px 20px}
+.item .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.item .code{font:400 italic 20px 'Playfair Display',serif;color:var(--wine)}
+.item dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 20px;margin:14px 0;font-size:14px}
+.item dt{color:var(--tx);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.item dd{margin:2px 0 0;overflow-wrap:anywhere}
+.item .ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.row .ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+select,input.in,textarea.in{min-height:40px;border:1.5px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);padding:8px 12px;font-size:15px}
+select:focus,input.in:focus,textarea.in:focus{outline:none;border-color:var(--wine)}
+textarea.in{min-height:90px;width:100%;resize:vertical}
+.refs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.refs img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.empty{padding:46px;text-align:center;color:var(--tx);font:400 italic 18px 'Playfair Display',serif}
+.err{color:#A1262A;font-size:14px;min-height:1em;margin:8px 0}
+.note{font-size:13px;color:var(--tx)}
+/* login */
+.login{max-width:420px;margin:11vh auto;padding:38px 34px 32px;background:rgba(255,255,255,.6)}
+.login h1{font-family:'Pinyon Script',cursive;font-size:64px;text-align:center;line-height:1}
+.login p{text-align:center;color:var(--tx);margin:6px 0 22px}
+.login .btn.solid{width:100%;min-height:46px;margin-top:8px}
+label.f{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--tx);margin:14px 0 6px}
+.login input{width:100%}
+/* dialog */
+.scrim{position:fixed;inset:0;background:rgba(30,10,14,.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;z-index:20}
+.scrim.on{display:flex}
+.dlg{width:min(640px,100%);padding:26px;background:#EEF4EF}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid2 .full{grid-column:1/-1}
+.dlg input.in,.dlg select{width:100%}
+.preview{width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#f3f3f3;margin-top:8px;display:none}
+.dlg .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,100px);background:var(--velvet);color:var(--on);padding:12px 20px;border-radius:999px;font-size:14px;transition:transform .3s;z-index:30;box-shadow:0 14px 30px -14px rgba(40,5,10,.7)}
+.toast.on{transform:translate(-50%,0)}
+.setup{max-width:620px;margin:10vh auto;padding:28px}
+.setup code{background:#f4eef0;padding:2px 6px;border-radius:5px;font-size:13px}
+@media(max-width:480px){.login{margin:8vh 16px;padding:30px 22px 26px}}
+@media(max-width:640px){.row{grid-template-columns:52px minmax(0,1fr)}.row img{width:52px;height:52px}.row .acts{grid-column:1/-1;justify-content:flex-start}.grid2{grid-template-columns:1fr}header .wrap{padding-top:8px;padding-bottom:8px}nav{overflow-x:auto;flex-wrap:nowrap;width:100%}nav button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="scrim" id="scrim"><form class="card dlg" id="dlg" novalidate></form></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const when=d=>new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const CFG=window.ATELIER_CONFIG||{};
+const app=$('app');
+
+const LIVE_DB=!!(CFG.supabaseUrl&&(CFG.supabaseKey||CFG.supabaseAnonKey)&&window.supabase);
+/* Concept mode: the same admin works on the shop's browser data (stock, orders, log, reviews), behind a login. */
+function localDB(){
+  const DEMO={email:'admin@atelier.demo',pass:'atelier-demo'};
+  const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const signed=()=>{try{return sessionStorage.getItem('atl-admin')==='1'}catch(e){return false}};
+  const iso=t=>new Date(t||Date.now()).toISOString();
+  const inv=()=>{const v=get('atl-inv',{stock:{},log:[],reviews:[]});v.log=v.log||[];v.reviews=v.reviews||[];v.stock=v.stock||{};return v};
+  const BUILTIN=[['red-sky','Red sky','painting','Oil on canvas',68000,'#7A1E22','red-sky.jpg'],['meadow','Meadow','painting','Oil on canvas',18000,'#C9B26A','meadow.jpg'],['peacock-courtyard','Peacock courtyard','painting','Oil on canvas',38000,'#7A4A2A','peacock-courtyard.jpg'],['ganesha','Ganesha','sculpture','Hand-carved white marble',85000,'#D9D3CA','ganesha.jpg'],['sunlit-path','Sunlit path','painting','Oil on canvas',26000,'#C98A2A','sunlit-path.jpg'],['quiet-room','Quiet room','painting','Oil on linen',56000,'#6A5A3A','quiet-room.jpg'],['great-wave','The Great Wave','print','Giclée print of Hokusai\'s 1831 woodblock',4500,'#2E4A7A','great-wave.jpg'],['rooted','Rooted','sculpture','Charred teak wall sculpture',145000,'#9A938A','rooted.jpg'],['monsoon','Monsoon evening','painting','Acrylic on canvas',29000,'#3E6E7A','monsoon-evening.jpg'],['coral-reef','Coral reef','painting','Acrylic impasto on canvas',32000,'#1D5FA8','coral-reef.jpg']].map(a=>({id:a[0],t:a[1],c:a[2],m:a[3],p:a[4],bg:a[5],img:a[6]}));
+  const IMG=Object.fromEntries(BUILTIN.map(a=>[a.id,a.img])),DESC={'red-sky':'The last minutes of a summer sunset, the whole sky burning red and orange above a dark line of trees.','meadow':'Wildflowers at sunset, the last warm light settling over the hills.','peacock-courtyard':'A peacock in full display beneath a carved archway, the old walls glowing in late afternoon light.','ganesha':'A serene Ganesha carved in white marble, made to bring calm and a quiet blessing to a living space.','sunlit-path':'Morning sun breaking through the trees onto a forest path lined with wildflowers.','quiet-room':'An afternoon of reading in a room of books, autumn light pouring through the tall window.','great-wave':'A museum-quality print of Katsushika Hokusai\'s famous woodblock, one of the most loved images in art history.','rooted':'An upturned tree root, charred and polished, mounted to grow across the wall like a living drawing.','monsoon':'Rain on a tree-lined street at dusk, the lamps just switching on and their light stretching across the wet road.','coral-reef':'Thick, textured paint builds a reef alive with coral, fish and light filtering down from the surface.'};
+  /* the shop shares its product list; the admin keeps its own pictures so it works however it is opened */
+  const cat=()=>{const c=get('atl-catalog',null);return (c&&c.length?c:BUILTIN).map(a=>({...a,img:IMG[a.id]||a.img||''}))};
+  (()=>{const I=inv();let ch=false;cat().forEach(a=>{if(I.stock[a.id]==null){I.stock[a.id]=25;I.log.unshift({t:Date.now(),id:a.id,ch:25,after:25,r:'init',ref:'',note:'Opening stock',by:'system'});ch=true}});if(ch)put('atl-inv',I)})();
+  const titleOf=id=>(cat().find(a=>a.id===id)||{}).t||id;
+  function rows(t){const I=inv(),R=get('atl-reqs',{});
+    if(t==='artworks')return cat().map((a,i)=>({id:a.id,slug:a.id,title:a.t,category:a.c,medium:a.m,price:a.p,stock:I.stock[a.id]??0,status:(I.stock[a.id]??0)>0?'available':'sold',published:true,image_url:a.img||'',story:a.st||DESC[a.id]||'',bg_color:a.bg,sort_order:i}));
+    if(t==='orders')return Object.values(R).filter(r=>r&&r.kind==='order').sort((a,b)=>b.at-a.at).map(o=>({id:o.id,code:o.id,customer_name:o.name||'',email:o.email||'',phone:o.phone||'',address:o.address||'',items:(o.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),amount:o.amount,status:o.status,created_at:iso(o.at)}));
+    if(t==='stock_movements')return I.log.map((l,i)=>({id:I.log.length-i,artwork_id:l.id,change:l.ch,stock_after:l.after,reason:l.r,reference:l.ref||null,note:l.note||null,created_by:l.by||'',created_at:iso(l.t),artworks:{slug:l.id,title:titleOf(l.id)}}));
+    if(t==='reviews')return I.reviews.slice().sort((a,b)=>b.t-a.t).map(v=>({id:v.rid,rating:v.rating,body:v.text,name:v.name,hidden:!!v.hidden,created_at:iso(v.t),artworks:{title:titleOf(v.id)},orders:{code:v.order}}));
+    if(t==='commissions')return Object.values(R).filter(r=>r&&r.kind!=='order'&&r.type).sort((a,b)=>b.at-a.at).map(c=>({id:c.id,code:c.id,type:c.type,style_slug:c.like||'',size:c.size,idea:c.idea||'',budget:c.budget,est_low:(c.est||[])[0],est_high:(c.est||[])[1],name:c.name||'',email:c.email||'',phone:c.phone||'',needed_by:null,reference_paths:[],stage:c.stage||0,artist_note:c.note||'',created_at:iso(c.at)}));
+    return []}
+  function move(id,ch,r,ref,note,by){const I=inv(),before=I.stock[id]??0,after=Math.max(0,before+ch);I.stock[id]=after;I.log.unshift({t:Date.now(),id,ch:after-before,after,r,ref:ref||'',note:note||'',by:by||DEMO.email});if(I.log.length>1000)I.log.length=1000;put('atl-inv',I);return after}
+  function from(t){const q={_u:null,_id:null,select(){return q},order(){return q},limit(){return q},eq(c,v){q._id=v;return q},
+    update(v){q._u=v;return q},insert(){q._bad=1;return q},delete(){q._bad=1;return q},
+    then(res,rej){let out={data:rows(t),error:null};
+      if(!signed())out={data:[],error:{message:'Sign in first'}};
+      else if(q._bad)out={data:null,error:{message:'In concept mode, artworks are edited in the site code.'}};
+      else if(q._u){const v=q._u,id=q._id;
+        if(t==='reviews'){const I=inv(),r=I.reviews.find(x=>x.rid===id);if(r){if('hidden' in v)r.hidden=!!v.hidden;put('atl-inv',I)}}
+        if(t==='commissions'){const R=get('atl-reqs',{}),c=R[id];if(c){if('stage' in v)c.stage=v.stage;if('artist_note' in v)c.note=v.artist_note;put('atl-reqs',R)}}
+        out={data:null,error:null}}
+      return Promise.resolve(out).then(res,rej)}};return q}
+  async function rpc(fn,a){if(fn==='is_admin')return{data:signed(),error:null};
+    if(!signed())return{data:null,error:{message:'Not allowed'}};
+    if(fn==='adjust_stock'){const I=inv(),cur=I.stock[a.p_slug];if(cur==null)return{data:null,error:{message:'Artwork not found'}};
+      if(!['restock','adjust','damaged','returned'].includes(a.p_reason))return{data:null,error:{message:'Unknown reason'}};
+      if(!a.p_change)return{data:null,error:{message:'Nothing to change'}};
+      if(cur+a.p_change<0)return{data:null,error:{message:'Only '+cur+' in stock'}};
+      return{data:move(a.p_slug,a.p_change,a.p_reason,'',a.p_note||'',DEMO.email),error:null}}
+    if(fn==='set_order_status'){const R=get('atl-reqs',{}),o=R[a.p_code];if(!o)return{data:null,error:{message:'Order not found'}};
+      if(o.status==='cancelled')return{data:null,error:{message:'This order is already cancelled'}};
+      if(o.status===a.p_status)return{data:o.status,error:null};
+      if(a.p_status==='cancelled')(o.lines||[]).forEach(l=>move(l.id,l.q,'cancel',o.id,'Returned to stock',DEMO.email));
+      o.status=a.p_status;(o.hist=o.hist||[]).push({s:a.p_status,t:Date.now()});put('atl-reqs',R);return{data:a.p_status,error:null}}
+    return{data:null,error:{message:'Not available in concept mode'}}}
+  return{from,rpc,auth:{getSession:async()=>({data:{session:signed()?{user:{email:DEMO.email}}:null}}),
+    signInWithPassword:async({email,password})=>{if((email||'').toLowerCase()===DEMO.email&&password===DEMO.pass){try{sessionStorage.setItem('atl-admin','1')}catch(e){}return{error:null}}return{error:{message:'Those details are not right.'}}},
+    signOut:async()=>{try{sessionStorage.removeItem('atl-admin')}catch(e){}return{error:null}},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
+    storage:{from:()=>({createSignedUrls:async()=>({data:[]}),upload:async()=>({error:{message:'Not available in concept mode'}}),getPublicUrl:()=>({data:{publicUrl:''}})})}}
+}
+{
+const sb=LIVE_DB?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey||CFG.supabaseAnonKey):localDB();
+const STAGES=['Request received','Quote accepted','Sketch approved','In progress','Finishing','Shipped'];
+const OSTAT=['pending','paid','packed','shipped','delivered','cancelled'];
+const TYPES={painting:'Painting',portrait:'Portrait',sculpture:'Sculpture',mural:'Wall mural'};
+const SIZES={s:'Small, 30 × 40 cm',m:'Medium, 60 × 75 cm',l:'Large, 90 × 120 cm',xl:'Statement, 120 × 150 cm+'};
+let tab='inventory',data={artworks:[],orders:[],commissions:[],messages:[],moves:[],reviews:[]};
+const REASONS={init:'Opening stock',sale:'Sale',restock:'Restock',adjust:'Adjustment',cancel:'Order cancelled',damaged:'Damaged',returned:'Returned'};
+let LOW=5,edit=null,logF='all';
+
+function showLogin(msg){
+  app.innerHTML='<form class="card login" id="lf" novalidate><h1>Atelier</h1><p class="kick" style="text-align:center;margin:10px 0 2px">STUDIO ADMIN</p><p>Sign in to manage stock, orders and reviews</p>'+(LIVE_DB?'':'<p class="note" style="margin-top:-6px">Concept mode · stock, orders and reviews are kept in this browser.</p>')+'<label class="f" for="le">Email</label><input class="in" id="le" type="email" autocomplete="username"><label class="f" for="lp">Password</label><input class="in" id="lp" type="password" autocomplete="current-password"><div class="err" id="lerr">'+esc(msg||'')+'</div><button class="btn solid" style="width:100%">Sign in</button></form>';
+  $('lf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Signing in…';
+    const{error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});
+    if(error){$('lerr').textContent=error.message;b.disabled=false;b.textContent='Sign in';return}start()};
+}
+
+async function start(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session)return showLogin();
+  const{data:ok}=await sb.rpc('is_admin');
+  if(!ok){await sb.auth.signOut();return showLogin('This account is not an admin. Add its email to the admins table (README step 3).')}
+  app.innerHTML='<header><div class="wrap"><a class="logo" href="/" target="_blank" rel="noopener">Atelier<small>STUDIO ADMIN</small></a><nav id="tabs"></nav><span class="live" title="New orders and stock changes appear here on their own">Live</span><button class="btn sm" id="out">Sign out</button></div></header><main class="wrap" id="main"></main>';
+  $('out').onclick=async()=>{await sb.auth.signOut();showLogin()};
+  await loadAll();render();
+}
+
+let fresh=new Set(),freshArt=new Set(),busy=false;
+async function refresh(){if(busy||!$('main'))return;busy=true;try{
+  const om=new Set(data.moves.map(m=>m.id)),oo=new Set(data.orders.map(o=>o.id)),or=new Set(data.reviews.map(r=>r.id));await loadAll();
+  const nm=data.moves.filter(m=>!om.has(m.id)),no=data.orders.filter(o=>!oo.has(o.id)),nr=data.reviews.filter(r=>!or.has(r.id));
+  fresh=new Set(nm.map(m=>m.id));freshArt=new Set(nm.map(m=>m.artwork_id));
+  if(no.length){const o=no[0];toast('New order '+o.code+' · '+(o.items||[]).map(i=>(i.title||i.slug)+' ×'+(i.qty||1)).join(', '))}
+  else if(nr.length)toast('New review for '+(nr[0].artworks?nr[0].artworks.title:'a piece'));
+  else if(nm.length)toast('Stock log updated');
+  const typing=document.querySelector('.scrim.on')||(document.activeElement&&document.activeElement.closest('.ctrl,.dlg'));
+  if(!typing)render();setTimeout(()=>{fresh=new Set();freshArt=new Set()},4500);
+}finally{busy=false}}
+addEventListener('storage',e=>{if(!LIVE_DB&&['atl-inv','atl-reqs'].includes(e.key))refresh()});
+setInterval(()=>{if(LIVE_DB&&!document.hidden)refresh()},15000);
+addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+async function loadAll(){
+  const q=t=>sb.from(t).select('*').order(t==='artworks'?'sort_order':'created_at',{ascending:t==='artworks'});
+  const r=await Promise.all(['artworks','orders','commissions','messages'].map(q));
+  ['artworks','orders','commissions','messages'].forEach((k,i)=>{if(r[i].error)toast('Could not load '+k);data[k]=r[i].data||[]});
+  const [mv,rv]=await Promise.all([sb.from('stock_movements').select('*,artworks(slug,title)').order('id',{ascending:false}).limit(500),sb.from('reviews').select('*,artworks(title),orders(code)').order('created_at',{ascending:false})]);
+  data.moves=mv.data||[];data.reviews=rv.data||[];if(mv.error)toast('Could not load the stock log. Run the latest schema.sql.');
+}
+
+function renderTabs(){
+  const n={inventory:data.artworks.filter(w=>(w.stock??0)<=LOW).length,orders:data.orders.filter(o=>o.status==='paid').length,commissions:data.commissions.filter(c=>c.stage===0).length,messages:data.messages.filter(m=>!m.read).length};
+  $('tabs').innerHTML=[['inventory','Inventory'],['orders','Orders'],['log','Stock log'],['reviews','Reviews'],['artworks','Artworks'],['commissions','Commissions'],['messages','Messages']].filter(t=>LIVE_DB||!['artworks','messages'].includes(t[0])).map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+l+(n[k]?'<b>'+n[k]+'</b>':'')+'</button>').join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+}
+
+function render(){renderTabs();({inventory:rInventory,log:rLog,reviews:rReviews,artworks:rArtworks,orders:rOrders,commissions:rCommissions,messages:rMessages})[tab]()}
+
+/* ---------- inventory ---------- */
+const soldOf=id=>data.moves.filter(m=>m.artwork_id===id&&(m.reason==='sale'||m.reason==='cancel')).reduce((s,m)=>s-m.change,0);
+const stockPill=w=>(w.stock??0)<=0?'<span class="pill mute">Sold out</span>':(w.stock<=LOW?'<span class="pill warn">'+w.stock+' left</span>':'<span class="pill ok">'+w.stock+' in stock</span>');
+function rInventory(){const a=data.artworks;const units=a.reduce((s,w)=>s+(w.stock||0),0),val=a.reduce((s,w)=>s+(w.stock||0)*w.price,0),act=data.orders.filter(o=>o.status!=='cancelled');
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Studio</p><h1>Inventory <em>&amp; stock</em></h1></div><span class="note">Every change is written to the stock log with your email.</span></div>'+
+  '<div class="kpis"><div class="card kpi"><small>Units in stock</small><b>'+units+'</b></div><div class="card kpi"><small>Stock value</small><b>'+inr(val)+'</b></div><div class="card kpi"><small>Revenue</small><b>'+inr(act.reduce((s,o)=>s+o.amount,0))+'</b></div><div class="card kpi"><small>Low or sold out</small><b>'+a.filter(w=>(w.stock||0)<=LOW).length+'</b></div></div>'+
+  '<div class="works">'+a.map(w=>'<div class="card work'+(edit===w.slug?' open':'')+(freshArt.has(w.id)?' fresh':'')+'"><div class="pic" style="background:'+esc(w.bg_color||'#cfd9d2')+'"><img src="'+esc(w.image_url)+'" alt=""></div>'+'<div class="wb"><h3>'+esc(w.title)+'</h3><div class="wm">'+esc((w.medium||'').split(',')[0])+' · <b>'+inr(w.price)+'</b></div>'+'<div class="ws">'+stockPill(w).replace('margin-left','x')+'<span>sold '+soldOf(w.id)+'</span><span>value '+inr((w.stock||0)*w.price)+'</span></div>'+'<button class="btn sm" data-st="'+w.slug+'">'+(edit===w.slug?'Close':'Update stock')+'</button>'+(edit===w.slug?'<div class="ctrl"><select id="sMode"><option value="restock">Restock (add)</option><option value="returned">Customer return (add)</option><option value="damaged">Damaged (remove)</option><option value="adjust">Count correction (set to)</option></select><input class="in" id="sN" type="number" min="0" value="10"><input class="in" id="sNote" placeholder="Note, e.g. batch or invoice"><button class="btn sm solid" id="sGo">Save</button><span class="err" id="sErr"></span></div>':'')+'</div></div>').join('')+'</div>';
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{edit=edit===b.dataset.st?null:b.dataset.st;rInventory()});
+  const g=$('sGo');if(g)g.onclick=async()=>{const w=a.find(x=>x.slug===edit),mode=$('sMode').value,n=parseInt($('sN').value);
+    if(!Number.isFinite(n)||n<0)return $('sErr').textContent='Enter 0 or more.';
+    const ch=mode==='adjust'?n-(w.stock||0):mode==='damaged'?-n:n;if(!ch)return $('sErr').textContent='Nothing to change.';
+    g.disabled=true;const{data:after,error}=await sb.rpc('adjust_stock',{p_slug:w.slug,p_change:ch,p_reason:mode,p_note:$('sNote').value.trim()||null});
+    if(error){$('sErr').textContent=error.message;g.disabled=false;return}edit=null;toast(w.title+': stock is now '+after);await loadAll();render()};
+}
+function rLog(){const m=data.moves.filter(x=>logF==='all'||x.reason===logF);
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Every change, recorded</p><h1>Stock <em>log</em></h1></div><div class="ctrl" style="margin:0"><select id="lf2"><option value="all">All reasons</option>'+Object.entries(REASONS).map(([k,v])=>'<option value="'+k+'"'+(logF===k?' selected':'')+'>'+v+'</option>').join('')+'</select><button class="btn sm" id="csv">Download CSV</button></div></div>'+
+  (m.length?'<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>When</th><th>Product</th><th>Change</th><th>After</th><th>Reason</th><th>Reference</th><th>Note</th><th>By</th></tr></thead><tbody>'+m.map(x=>'<tr'+(fresh.has(x.id)?' class="fresh"':'')+'><td>'+when(x.created_at)+'</td><td>'+esc(x.artworks?x.artworks.title:'')+'</td><td class="'+(x.change>=0?'up':'down')+'">'+(x.change>0?'+':'')+x.change+'</td><td>'+x.stock_after+'</td><td>'+esc(REASONS[x.reason]||x.reason)+'</td><td>'+esc(x.reference||'—')+'</td><td>'+esc(x.note||'')+'</td><td>'+esc(x.created_by)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="card empty">No stock changes yet.</div>');
+  $('lf2').onchange=e=>{logF=e.target.value;rLog()};
+  $('csv').onclick=()=>{const rows=[['When','Product','Change','After','Reason','Reference','Note','By']].concat(m.map(x=>[x.created_at,x.artworks?x.artworks.title:'',x.change,x.stock_after,REASONS[x.reason]||x.reason,x.reference||'',x.note||'',x.created_by]));const t=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));l.download='atelier-stock-log.csv';document.body.appendChild(l);l.click();l.remove()};
+}
+function rReviews(){const r=data.reviews;
+  $('main').innerHTML='<div class="bar"><div><p class="kick">From customers</p><h1>Reviews</h1></div><span class="note">Only customers with a delivered order can review. Hide anything inappropriate.</span></div>'+
+  (r.length?'<div class="list">'+r.map(x=>'<div class="card item"><div class="head"><div><b>'+'★'.repeat(x.rating)+'☆'.repeat(5-x.rating)+'</b> '+esc(x.artworks?x.artworks.title:'')+(x.hidden?'<span class="pill mute">Hidden</span>':'')+'</div><span class="note">'+when(x.created_at)+'</span></div><p style="margin:8px 0">'+esc(x.body)+'</p><div class="ctrl"><span class="note">'+esc(x.name)+' · '+esc(x.orders?x.orders.code:'')+'</span><button class="btn sm" data-hide="'+x.id+'" data-h="'+(x.hidden?0:1)+'">'+(x.hidden?'Show':'Hide')+'</button></div></div>').join('')+'</div>':'<div class="card empty">No reviews yet.</div>');
+  document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>upd('reviews',b.dataset.hide,{hidden:b.dataset.h==='1'}));
+}
+
+/* ---------- artworks ---------- */
+function rArtworks(){
+  const a=data.artworks;
+  $('main').innerHTML='<div class="bar"><h1>Artworks</h1><button class="btn solid" id="add">Add artwork</button></div>'+
+  (a.length?'<div class="list">'+a.map(w=>'<div class="card row"><img src="'+esc(w.image_url)+'" alt=""><div><div class="t">'+esc(w.title)+stockPill(w)+(w.published?'':'<span class="pill warn">Hidden</span>')+'</div><div class="m">'+esc(w.category)+' · '+esc(w.medium||'')+' · '+(w.width_cm||'?')+' × '+(w.height_cm||'?')+' cm · '+inr(w.price)+'</div></div><div class="acts"><button class="btn sm" data-ed="'+w.id+'">Edit</button><button class="btn sm" data-pub="'+w.id+'">'+(w.published?'Hide':'Show')+'</button></div></div>').join('')+'</div>':'<div class="card empty">No artworks yet. Add your first one.</div>');
+  $('add').onclick=()=>editArtwork(null);
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editArtwork(a.find(x=>x.id===b.dataset.ed)));
+  document.querySelectorAll('[data-pub]').forEach(b=>b.onclick=()=>{const w=a.find(x=>x.id===b.dataset.pub);upd('artworks',w.id,{published:!w.published})});
+}
+
+const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+
+function editArtwork(w){
+  const isNew=!w;w=w||{category:'painting',status:'available',published:true,bg_color:'#cccccc',sort_order:(data.artworks.length+1)};
+  const f=$('dlg');
+  f.innerHTML='<h2 style="font-size:28px;margin-bottom:6px">'+(isNew?'Add artwork':'Edit artwork')+'</h2><div class="grid2">'+
+  '<div class="full"><label class="f" for="aT">Title</label><input class="in" id="aT" value="'+esc(w.title)+'" placeholder="Evening light"></div>'+
+  '<div><label class="f" for="aC">Type</label><select id="aC">'+['painting','sculpture','print'].map(c=>'<option'+(w.category===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+  '<div><label class="f" for="aM">Medium</label><input class="in" id="aM" value="'+esc(w.medium)+'" placeholder="Oil on canvas"></div>'+
+  '<div><label class="f" for="aW">Width (cm)</label><input class="in" id="aW" type="number" min="1" value="'+esc(w.width_cm)+'"></div>'+
+  '<div><label class="f" for="aH">Height (cm)</label><input class="in" id="aH" type="number" min="1" value="'+esc(w.height_cm)+'"></div>'+
+  '<div><label class="f" for="aP">Price (₹)</label><input class="in" id="aP" type="number" min="0" value="'+esc(w.price)+'"></div>'+
+  ''+
+  '<div class="full"><label class="f" for="aD">Story (one or two lines)</label><textarea class="in" id="aD">'+esc(w.story)+'</textarea></div>'+
+  '<div class="full"><label class="f" for="aI">Photo</label><input type="file" id="aI" accept="image/jpeg,image/png,image/webp"><img class="preview" id="aPrev" alt="Preview"'+(w.image_url?' src="'+esc(w.image_url)+'" style="display:block"':'')+'></div>'+
+  '<div><label class="f" for="aO">Order on site (1 = first)</label><input class="in" id="aO" type="number" value="'+esc(w.sort_order)+'"></div>'+
+  '<div><label class="f" for="aB">Background colour</label><input class="in" id="aB" type="color" value="'+esc(w.bg_color||'#cccccc')+'" style="padding:4px;height:40px"></div>'+
+  '<div class="full"><label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="aV"'+(w.published?' checked':'')+'> Show on the website</label></div>'+
+  '</div><div class="err" id="aErr"></div><div class="foot">'+(isNew?'':'<button type="button" class="btn danger" id="aDel" style="margin-right:auto">Delete</button>')+'<button type="button" class="btn" id="aCancel">Cancel</button><button class="btn solid" id="aSave">Save</button></div>';
+  $('scrim').classList.add('on');
+  let file=null;
+  $('aI').onchange=e=>{file=e.target.files[0];if(file){const p=$('aPrev');p.src=URL.createObjectURL(file);p.style.display='block'}};
+  $('aCancel').onclick=close;
+  if(!isNew)$('aDel').onclick=async()=>{if(!confirmDel('Delete "'+w.title+'"? This cannot be undone.'))return;const{error}=await sb.from('artworks').delete().eq('id',w.id);if(error)return $('aErr').textContent=error.message;close();toast('Deleted');await loadAll();render()};
+  f.onsubmit=async e=>{e.preventDefault();
+    const v={title:$('aT').value.trim(),category:$('aC').value,medium:$('aM').value.trim(),width_cm:+$('aW').value||null,height_cm:+$('aH').value||null,price:+$('aP').value,story:$('aD').value.trim(),sort_order:+$('aO').value||0,bg_color:$('aB').value,published:$('aV').checked};
+    const er=!v.title?'Add a title.':!(v.price>=0)||$('aP').value===''?'Add a price.':(!file&&!w.image_url)?'Add a photo.':'';
+    if(er)return $('aErr').textContent=er;
+    const b=$('aSave');b.disabled=true;b.textContent='Saving…';
+    try{
+      if(file){if(file.size>5*1024*1024)throw new Error('Photo is larger than 5 MB. Please use a smaller one.');
+        const path=Date.now()+'-'+slugify(v.title)+'.'+(file.name.split('.').pop()||'jpg').toLowerCase();
+        const up=await sb.storage.from('artworks').upload(path,file,{cacheControl:'31536000'});if(up.error)throw up.error;
+        v.image_url=sb.storage.from('artworks').getPublicUrl(path).data.publicUrl}
+      if(isNew){v.slug=slugify(v.title)+'-'+Math.random().toString(36).slice(2,6);v.stock=0;v.status='sold';const{error}=await sb.from('artworks').insert(v);if(error)throw error;const{error:e2}=await sb.rpc('adjust_stock',{p_slug:v.slug,p_change:25,p_reason:'restock',p_note:'Opening stock'});if(e2)throw e2}
+      else{const{error}=await sb.from('artworks').update(v).eq('id',w.id);if(error)throw error}
+      close();toast('Saved');await loadAll();render();
+    }catch(err){$('aErr').textContent=err.message||'Could not save';b.disabled=false;b.textContent='Save'}
+  };
+}
+function close(){$('scrim').classList.remove('on')}
+$('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// A two-click confirm instead of a browser popup.
+let pending=null;function confirmDel(msg){if(pending===msg){pending=null;return true}pending=msg;toast('Click again to confirm');setTimeout(()=>{if(pending===msg)pending=null},3000);return false}
+
+async function upd(table,id,v){const{error}=await sb.from(table).update(v).eq('id',id);if(error){toast(error.message);return}toast('Updated');await loadAll();render()}
+
+/* ---------- orders ---------- */
+function rOrders(){
+  const o=data.orders;const cls={pending:'warn',paid:'ok',packed:'',shipped:'',delivered:'ok',cancelled:'mute'};
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Shop</p><h1>Orders</h1></div><span class="note">Paid orders are waiting for you to pack.</span></div>'+
+  (o.length?'<div class="list">'+o.map(x=>'<div class="card item"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+cls[x.status]+'">'+esc(x.status)+'</span></div><span class="note">'+when(x.created_at)+'</span></div>'+
+  '<dl><div><dt>Customer</dt><dd>'+esc(x.customer_name)+'</dd></div><div><dt>Phone</dt><dd>'+esc(x.phone)+'</dd></div><div><dt>Email</dt><dd>'+esc(x.email)+'</dd></div><div><dt>Total</dt><dd>'+inr(x.amount)+'</dd></div><div style="grid-column:1/-1"><dt>Items</dt><dd>'+(x.items||[]).map(i=>esc(i.title)+' × '+(i.qty||1)+' ('+inr(i.price)+' each)').join(', ')+'</dd></div><div style="grid-column:1/-1"><dt>Deliver to</dt><dd>'+esc(x.address)+'</dd></div>'+(x.razorpay_payment_id?'<div><dt>Payment ID (test)</dt><dd>'+esc(x.razorpay_payment_id)+'</dd></div>':'')+'</dl>'+
+  '<div class="ctrl"><label class="note" for="os'+x.id+'">Status</label>'+(x.status==='cancelled'?'<span class="note">Cancelled, items returned to stock</span>':'<select id="os'+x.id+'" data-os="'+esc(x.code)+'">'+OSTAT.map(s=>'<option'+(x.status===s?' selected':'')+'>'+s+'</option>').join('')+'</select>')+'</div></div>').join('')+'</div>':'<div class="card empty">No orders yet. When someone checks out, it appears here.</div>');
+  document.querySelectorAll('[data-os]').forEach(s=>s.onchange=async()=>{if(s.value==='cancelled'&&!confirmDel('Cancel '+s.dataset.os+'? Items go back into stock.')){render();return}const{error}=await sb.rpc('set_order_status',{p_code:s.dataset.os,p_status:s.value});if(error){toast(error.message);render();return}toast(s.dataset.os+' is now '+s.value);await loadAll();render()});
+}
+
+/* ---------- commissions ---------- */
+function rCommissions(){
+  const c=data.commissions;
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Made to order</p><h1>Commissions</h1></div><span class="note">Moving a stage updates what the customer sees on Track order.</span></div>'+
+  (c.length?'<div class="list">'+c.map(x=>'<div class="card item"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+(x.stage===0?'warn':x.stage===5?'ok':'')+'">'+esc(STAGES[x.stage])+'</span></div><span class="note">'+when(x.created_at)+'</span></div>'+
+  '<dl><div><dt>From</dt><dd>'+esc(x.name)+'</dd></div><div><dt>Email</dt><dd>'+esc(x.email)+'</dd></div><div><dt>Phone</dt><dd>'+esc(x.phone)+'</dd></div><div><dt>Type</dt><dd>'+esc(TYPES[x.type]||x.type)+'</dd></div><div><dt>Size</dt><dd>'+esc(SIZES[x.size]||x.size)+'</dd></div><div><dt>Style like</dt><dd>'+esc(x.style_slug||'—')+'</dd></div><div><dt>Budget</dt><dd>'+inr(x.budget)+'</dd></div><div><dt>Estimate shown</dt><dd>'+inr(x.est_low)+' – '+inr(x.est_high)+'</dd></div><div><dt>Needed by</dt><dd>'+esc(x.needed_by||'Flexible')+'</dd></div><div style="grid-column:1/-1"><dt>Idea</dt><dd>'+esc(x.idea)+'</dd></div>'+((x.reference_paths||[]).length?'<div style="grid-column:1/-1"><dt>Reference photos</dt><dd class="refs" data-refs="'+x.id+'">Loading…</dd></div>':'')+'</dl>'+
+  '<div class="ctrl"><label class="note" for="cs'+x.id+'">Stage</label><select id="cs'+x.id+'" data-cs="'+x.id+'">'+STAGES.map((s,i)=>'<option value="'+i+'"'+(x.stage===i?' selected':'')+'>'+s+'</option>').join('')+'</select><input class="in" style="flex:1;min-width:200px" id="cn'+x.id+'" value="'+esc(x.artist_note)+'" placeholder="Note the customer will see, e.g. Sketch is ready for your approval"><button class="btn sm" data-cn="'+x.id+'">Save note</button></div></div>').join('')+'</div>':'<div class="card empty">No commission requests yet.</div>');
+  document.querySelectorAll('[data-cs]').forEach(s=>s.onchange=()=>upd('commissions',s.dataset.cs,{stage:+s.value}));
+  document.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>upd('commissions',b.dataset.cn,{artist_note:$('cn'+b.dataset.cn).value.trim()}));
+  document.querySelectorAll('[data-refs]').forEach(async el=>{const x=c.find(k=>k.id===el.dataset.refs);const{data:urls,error}=await sb.storage.from('references').createSignedUrls(x.reference_paths,3600);
+    el.innerHTML=error?'Could not load photos':urls.filter(u=>u.signedUrl).map(u=>'<a href="'+esc(u.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(u.signedUrl)+'" alt="Reference photo"></a>').join('')});
+}
+
+/* ---------- messages ---------- */
+function rMessages(){
+  const m=data.messages;
+  $('main').innerHTML='<div class="bar"><h1>Messages</h1></div>'+
+  (m.length?'<div class="list">'+m.map(x=>'<div class="card item" style="'+(x.read?'opacity:.7':'')+'"><div class="head"><div><b>'+esc(x.name)+'</b> <span class="note">· '+esc(x.email)+'</span>'+(x.read?'':'<span class="pill warn">New</span>')+'</div><span class="note">'+when(x.created_at)+'</span></div><p style="white-space:pre-wrap;margin:10px 0 12px">'+esc(x.message)+'</p><div class="ctrl"><a class="btn sm" href="mailto:'+esc(x.email)+'" style="display:inline-flex;align-items:center;text-decoration:none">Reply by email</a><button class="btn sm" data-rd="'+x.id+'">'+(x.read?'Mark unread':'Mark read')+'</button><button class="btn sm danger" data-del="'+x.id+'">Delete</button></div></div>').join('')+'</div>':'<div class="card empty">No messages yet.</div>');
+  document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const x=m.find(k=>k.id===b.dataset.rd);upd('messages',x.id,{read:!x.read})});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirmDel('del'+b.dataset.del))return;const{error}=await sb.from('messages').delete().eq('id',b.dataset.del);if(error)return toast(error.message);toast('Deleted');await loadAll();render()});
+}
+
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')showLogin()});
+start();
+}
+}
+</script>
+</body>
+</html>
