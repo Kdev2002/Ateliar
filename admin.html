@@ -16,7 +16,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.kick{font:500 11px 'Montserrat';letter-spacing:3px;text-transform:uppercase;color:var(--tx);margin:0 0 6px}
+.kick{font:500 11px 'Montserrat';letter-spacing:3px;text-transform:uppercase;color:var(--tx);margin:0 0 10px}
 header{background:rgba(220,233,224,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
 .logo{font-family:'Pinyon Script',cursive;font-size:40px;color:var(--wine);text-decoration:none;line-height:1;display:flex;flex-direction:column}
@@ -36,8 +36,9 @@ nav button.on b{background:#fff;color:var(--wine)}
 .btn.sm{min-height:32px;padding:0 14px;font-size:13px}
 .btn.danger{border-color:rgba(161,38,42,.4);color:#A1262A}
 .btn[disabled]{opacity:.5;cursor:default}
-main{padding:34px 0 70px}
-.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+main.wrap{padding-top:26px;padding-bottom:80px}
+@media(max-width:640px){main.wrap{padding-top:16px}}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:30px;flex-wrap:wrap}
 .bar h1{font-size:44px;line-height:1.1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -32px rgba(40,5,10,.45)}
 .list{display:grid;gap:12px}
@@ -51,6 +52,47 @@ main{padding:34px 0 70px}
 .pill.warn{background:#F6E3C2;color:#7A4A06}
 .pill.mute{background:#F2D9D6;color:#8A1C14}
 .row img[src=""]{visibility:hidden}
+.sbar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chips{display:inline-flex;background:rgba(255,255,255,.4);border:1px solid var(--line);border-radius:999px;padding:3px}
+.chip{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--ink)}
+.chip.on{background:var(--velvet);color:var(--on)}
+.sbar select{min-height:38px}
+.kpi b.bs{font-size:22px;font-style:italic;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart{padding:18px 20px 12px;margin-bottom:18px}
+.overall{padding:18px 20px;margin-bottom:18px}
+.overall .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.overall h2{font-size:24px}
+.og{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ln span{font-size:14px}.ln small{display:block;font-size:12px;color:var(--tx)}
+.ln b{font:400 20px 'Playfair Display',serif;white-space:nowrap}
+.ln.tot{border-bottom:1.5px solid var(--wine);border-top:1.5px solid var(--wine);margin:2px 0}.ln.tot span{font-weight:600;color:var(--wine)}.ln.tot b{font-size:26px;color:var(--wine)}
+.ln.mute{border-bottom:0;opacity:.75}
+.split .sp{margin:12px 0}.sl{display:flex;justify-content:space-between;font-size:14px;gap:8px}.sl span:last-child{font-weight:500}
+.sbg{height:10px;border-radius:5px;background:rgba(107,15,26,.08);margin:6px 0 2px}.sbg i{display:block;height:100%;border-radius:5px;background:var(--velvet)}
+.split small{font-size:12px;color:var(--tx)}
+@media(max-width:760px){.og{grid-template-columns:1fr;gap:10px}.overall h2{font-size:20px}}
+.chart .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chart h2{font-size:24px}
+.trend{width:100%;height:auto;display:block;overflow:visible}
+.trend .b{fill:#7E1B27}.trend g:hover .b{fill:#A32A3A}.trend .z{fill:none}
+.trend .ax{stroke:rgba(107,15,26,.25)}.trend text{font:12px 'Montserrat';fill:#55665C}
+.plist{padding:6px 18px}
+.ph,.pr{display:grid;grid-template-columns:48px minmax(140px,1.2fr) minmax(160px,2fr) 120px 56px;gap:16px;align-items:center}
+.ph{font:500 11px 'Montserrat';letter-spacing:1.5px;text-transform:uppercase;color:var(--tx);padding:12px 0;border-bottom:1px solid var(--line)}
+.ph span:last-child,.pr .oc{text-align:right}
+.pr{padding:12px 0;border-bottom:1px solid var(--line)}.pr:last-child{border-bottom:0}
+.pr img{width:48px;height:48px;object-fit:cover;border-radius:8px}.pr img[src=""]{visibility:hidden}
+.pr .t{font:400 italic 19px 'Playfair Display',serif;color:var(--wine);line-height:1.2}.pr .m{font-size:12px;color:var(--tx)}
+.track{display:flex;align-items:center;gap:10px;min-width:0}
+.tw{flex:1;min-width:0}
+.tw i{display:block;height:14px;border-radius:7px;background:var(--velvet);transition:width .5s;min-width:4px}
+.tw i[style^="width:0"]{background:rgba(107,15,26,.18)}
+.track span{font-size:13px;font-weight:500;white-space:nowrap;min-width:84px}
+.tw:has(i[style^="width:0"])+span{color:var(--tx);font-weight:400}
+.xl{display:flex;justify-content:space-between;font-size:12px;color:var(--tx);margin-top:4px}
+.spark{width:120px;height:32px}.spark polyline{fill:none;stroke:#7E1B27;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.oc{font:400 20px 'Playfair Display',serif}
+@media(max-width:760px){.ph{display:none}.pr{grid-template-columns:44px 1fr auto;gap:6px 12px}.pr .oc{grid-row:1;grid-column:3}.pr .track{grid-column:1/-1}.chart h2{font-size:20px}.pr .spark{display:none}.pr .oc::after{content:' ' attr(data-n);font:12px 'Montserrat';color:var(--tx)}}
 .live{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ok);display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:12px}
 .live::before{content:'';width:8px;height:8px;border-radius:50%;background:#3C9A52;box-shadow:0 0 0 0 rgba(60,154,82,.5);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(60,154,82,0)}100%{box-shadow:0 0 0 0 rgba(60,154,82,0)}}
@@ -125,7 +167,7 @@ label.f{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase
 .setup{max-width:620px;margin:10vh auto;padding:28px}
 .setup code{background:#f4eef0;padding:2px 6px;border-radius:5px;font-size:13px}
 @media(max-width:480px){.login{margin:8vh 16px;padding:30px 22px 26px}}
-@media(max-width:640px){.row{grid-template-columns:52px minmax(0,1fr)}.row img{width:52px;height:52px}.row .acts{grid-column:1/-1;justify-content:flex-start}.grid2{grid-template-columns:1fr}header .wrap{padding-top:8px;padding-bottom:8px}nav{overflow-x:auto;flex-wrap:nowrap;width:100%}nav button{white-space:nowrap}}
+@media(max-width:640px){.row{grid-template-columns:52px minmax(0,1fr)}.row img{width:52px;height:52px}.row .acts{grid-column:1/-1;justify-content:flex-start}.grid2{grid-template-columns:1fr}header .wrap{padding-top:8px;padding-bottom:8px}nav{overflow-x:auto;flex-wrap:nowrap;width:100%}nav button{white-space:nowrap;flex:none}}
 </style>
 </head>
 <body>
@@ -155,14 +197,15 @@ function localDB(){
   const iso=t=>new Date(t||Date.now()).toISOString();
   const inv=()=>{const v=get('atl-inv',{stock:{},log:[],reviews:[]});v.log=v.log||[];v.reviews=v.reviews||[];v.stock=v.stock||{};return v};
   const BUILTIN=[['red-sky','Red sky','painting','Oil on canvas',68000,'#7A1E22','red-sky.jpg'],['meadow','Meadow','painting','Oil on canvas',18000,'#C9B26A','meadow.jpg'],['peacock-courtyard','Peacock courtyard','painting','Oil on canvas',38000,'#7A4A2A','peacock-courtyard.jpg'],['ganesha','Ganesha','sculpture','Hand-carved white marble',85000,'#D9D3CA','ganesha.jpg'],['sunlit-path','Sunlit path','painting','Oil on canvas',26000,'#C98A2A','sunlit-path.jpg'],['quiet-room','Quiet room','painting','Oil on linen',56000,'#6A5A3A','quiet-room.jpg'],['great-wave','The Great Wave','print','Giclée print of Hokusai\'s 1831 woodblock',4500,'#2E4A7A','great-wave.jpg'],['rooted','Rooted','sculpture','Charred teak wall sculpture',145000,'#9A938A','rooted.jpg'],['monsoon','Monsoon evening','painting','Acrylic on canvas',29000,'#3E6E7A','monsoon-evening.jpg'],['coral-reef','Coral reef','painting','Acrylic impasto on canvas',32000,'#1D5FA8','coral-reef.jpg']].map(a=>({id:a[0],t:a[1],c:a[2],m:a[3],p:a[4],bg:a[5],img:a[6]}));
+  const ADDED={'red-sky':'2026-12-01','meadow':'2026-11-18','peacock-courtyard':'2026-11-02','ganesha':'2026-10-15','sunlit-path':'2026-09-28','quiet-room':'2026-09-05','great-wave':'2026-08-12','rooted':'2026-07-20','monsoon':'2026-06-30','coral-reef':'2026-06-10'};
   const IMG=Object.fromEntries(BUILTIN.map(a=>[a.id,a.img])),DESC={'red-sky':'The last minutes of a summer sunset, the whole sky burning red and orange above a dark line of trees.','meadow':'Wildflowers at sunset, the last warm light settling over the hills.','peacock-courtyard':'A peacock in full display beneath a carved archway, the old walls glowing in late afternoon light.','ganesha':'A serene Ganesha carved in white marble, made to bring calm and a quiet blessing to a living space.','sunlit-path':'Morning sun breaking through the trees onto a forest path lined with wildflowers.','quiet-room':'An afternoon of reading in a room of books, autumn light pouring through the tall window.','great-wave':'A museum-quality print of Katsushika Hokusai\'s famous woodblock, one of the most loved images in art history.','rooted':'An upturned tree root, charred and polished, mounted to grow across the wall like a living drawing.','monsoon':'Rain on a tree-lined street at dusk, the lamps just switching on and their light stretching across the wet road.','coral-reef':'Thick, textured paint builds a reef alive with coral, fish and light filtering down from the surface.'};
   /* the shop shares its product list; the admin keeps its own pictures so it works however it is opened */
   const cat=()=>{const c=get('atl-catalog',null);return (c&&c.length?c:BUILTIN).map(a=>({...a,img:IMG[a.id]||a.img||''}))};
   (()=>{const I=inv();let ch=false;cat().forEach(a=>{if(I.stock[a.id]==null){I.stock[a.id]=25;I.log.unshift({t:Date.now(),id:a.id,ch:25,after:25,r:'init',ref:'',note:'Opening stock',by:'system'});ch=true}});if(ch)put('atl-inv',I)})();
   const titleOf=id=>(cat().find(a=>a.id===id)||{}).t||id;
   function rows(t){const I=inv(),R=get('atl-reqs',{});
-    if(t==='artworks')return cat().map((a,i)=>({id:a.id,slug:a.id,title:a.t,category:a.c,medium:a.m,price:a.p,stock:I.stock[a.id]??0,status:(I.stock[a.id]??0)>0?'available':'sold',published:true,image_url:a.img||'',story:a.st||DESC[a.id]||'',bg_color:a.bg,sort_order:i}));
-    if(t==='orders')return Object.values(R).filter(r=>r&&r.kind==='order').sort((a,b)=>b.at-a.at).map(o=>({id:o.id,code:o.id,customer_name:o.name||'',email:o.email||'',phone:o.phone||'',address:o.address||'',items:(o.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),amount:o.amount,status:o.status,created_at:iso(o.at)}));
+    if(t==='artworks')return cat().map((a,i)=>({id:a.id,slug:a.id,title:a.t,category:a.c,medium:a.m,price:a.p,stock:I.stock[a.id]??0,status:(I.stock[a.id]??0)>0?'available':'sold',published:true,image_url:a.img||'',story:a.st||DESC[a.id]||'',bg_color:a.bg,sort_order:i,created_at:(ADDED[a.id]||'2026-12-15')+'T10:00:00+05:30'}));
+    if(t==='orders')return Object.values(R).filter(r=>r&&r.kind==='order').sort((a,b)=>b.at-a.at).map(o=>({id:o.id,code:o.id,customer_name:o.name||'',email:o.email||'',phone:o.phone||'',address:o.address||'',items:(o.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),amount:o.amount,shipping:o.ship||0,status:o.status,created_at:iso(o.at)}));
     if(t==='stock_movements')return I.log.map((l,i)=>({id:I.log.length-i,artwork_id:l.id,change:l.ch,stock_after:l.after,reason:l.r,reference:l.ref||null,note:l.note||null,created_by:l.by||'',created_at:iso(l.t),artworks:{slug:l.id,title:titleOf(l.id)}}));
     if(t==='reviews')return I.reviews.slice().sort((a,b)=>b.t-a.t).map(v=>({id:v.rid,rating:v.rating,body:v.text,name:v.name,hidden:!!v.hidden,created_at:iso(v.t),artworks:{title:titleOf(v.id)},orders:{code:v.order}}));
     if(t==='commissions')return Object.values(R).filter(r=>r&&r.kind!=='order'&&r.type).sort((a,b)=>b.at-a.at).map(c=>({id:c.id,code:c.id,type:c.type,style_slug:c.like||'',size:c.size,idea:c.idea||'',budget:c.budget,est_low:(c.est||[])[0],est_high:(c.est||[])[1],name:c.name||'',email:c.email||'',phone:c.phone||'',needed_by:null,reference_paths:[],stage:c.stage||0,artist_note:c.note||'',created_at:iso(c.at)}));
@@ -247,11 +290,11 @@ async function loadAll(){
 
 function renderTabs(){
   const n={inventory:data.artworks.filter(w=>(w.stock??0)<=LOW).length,orders:data.orders.filter(o=>o.status==='paid').length,commissions:data.commissions.filter(c=>c.stage===0).length,messages:data.messages.filter(m=>!m.read).length};
-  $('tabs').innerHTML=[['inventory','Inventory'],['orders','Orders'],['log','Stock log'],['reviews','Reviews'],['artworks','Artworks'],['commissions','Commissions'],['messages','Messages']].filter(t=>LIVE_DB||!['artworks','messages'].includes(t[0])).map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+l+(n[k]?'<b>'+n[k]+'</b>':'')+'</button>').join('');
-  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  $('tabs').innerHTML=[['inventory','Inventory'],['sales','Sales'],['orders','Orders'],['log','Stock log'],['reviews','Reviews'],['artworks','Artworks'],['commissions','Commissions'],['messages','Messages']].filter(t=>LIVE_DB||!['artworks','messages'].includes(t[0])).map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+l+(n[k]?'<b>'+n[k]+'</b>':'')+'</button>').join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
 }
 
-function render(){renderTabs();({inventory:rInventory,log:rLog,reviews:rReviews,artworks:rArtworks,orders:rOrders,commissions:rCommissions,messages:rMessages})[tab]()}
+function render(){renderTabs();({inventory:rInventory,sales:rSales,log:rLog,reviews:rReviews,artworks:rArtworks,orders:rOrders,commissions:rCommissions,messages:rMessages})[tab]()}
 
 /* ---------- inventory ---------- */
 const soldOf=id=>data.moves.filter(m=>m.artwork_id===id&&(m.reason==='sale'||m.reason==='cancel')).reduce((s,m)=>s-m.change,0);
@@ -266,6 +309,63 @@ function rInventory(){const a=data.artworks;const units=a.reduce((s,w)=>s+(w.sto
     const ch=mode==='adjust'?n-(w.stock||0):mode==='damaged'?-n:n;if(!ch)return $('sErr').textContent='Nothing to change.';
     g.disabled=true;const{data:after,error}=await sb.rpc('adjust_stock',{p_slug:w.slug,p_change:ch,p_reason:mode,p_note:$('sNote').value.trim()||null});
     if(error){$('sErr').textContent=error.message;g.disabled=false;return}edit=null;toast(w.title+': stock is now '+after);await loadAll();render()};
+}
+
+/* ---------- sales ---------- */
+let sP='30',sV='units',sS='best',sC='all';
+const DAY=864e5,dfmt=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),dlong=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function rSales(){
+  const now=Date.now(),days=sP==='all'?null:+sP;
+  const art=data.artworks.filter(w=>sC==='all'||w.category===sC);
+  const live=data.orders.filter(o=>!['pending','cancelled'].includes(o.status));
+  const first=Math.min(now-29*DAY,...live.map(o=>new Date(o.created_at).getTime()));
+  const from=days?now-days*DAY:new Date(new Date(first).toDateString()).getTime();
+  const span=Math.max(1,Math.ceil((now-from)/DAY)),step=span<=31?1:span<=120?7:30,nb=Math.ceil(span/step);
+  const bk=t=>Math.min(nb-1,Math.floor((t-from)/(step*DAY)));
+  const st={};art.forEach(w=>st[w.slug]={w,u:0,r:0,o:new Set(),sp:Array(12).fill(0)});
+  const trend=Array(nb).fill(0);let orders=new Set();
+  live.forEach(o=>{const t=new Date(o.created_at).getTime();if(t<from)return;(o.items||[]).forEach(i=>{const s=st[i.slug];if(!s)return;const q=i.qty||1,r=q*(i.price||s.w.price),v=sV==='units'?q:r;s.u+=q;s.r+=r;s.o.add(o.id);orders.add(o.id);trend[bk(t)]+=v;s.sp[Math.min(11,Math.floor((t-from)/(now-from+1)*12))]+=v})});
+  const rows=Object.values(st),val=s=>sV==='units'?s.u:s.r,fmt=v=>sV==='units'?v+' sold':inr(v);
+  const ad=s=>new Date(s.w.created_at||0).getTime();
+  const sorts={best:(a,b)=>sV==='units'?b.u-a.u||b.r-a.r:b.r-a.r||b.u-a.u,rev:(a,b)=>b.r-a.r||b.u-a.u,new:(a,b)=>ad(b)-ad(a),old:(a,b)=>ad(a)-ad(b),az:(a,b)=>a.w.title.localeCompare(b.w.title),price:(a,b)=>b.w.price-a.w.price};
+  rows.sort(sorts[sS]);
+  const U=rows.reduce((x,s)=>x+s.u,0),R=rows.reduce((x,s)=>x+s.r,0),best=[...rows].sort(sorts.best)[0],mx=Math.max(1,...rows.map(val)),none=rows.filter(s=>!s.u);
+  const inP=o=>new Date(o.created_at).getTime()>=from;
+  const paid=live.filter(inP),canc=data.orders.filter(o=>o.status==='cancelled'&&inP(o));
+  const cat3={painting:'Paintings',sculpture:'Sculptures',print:'Prints'},bySlug=Object.fromEntries(data.artworks.map(w=>[w.slug,w]));
+  let G=0,GU=0,SH=0;const CS={};paid.forEach(o=>{SH+=o.shipping||0;(o.items||[]).forEach(i=>{const w=bySlug[i.slug]||{},q=i.qty||1,v=q*(i.price||w.price||0);G+=v;GU+=q;const c=w.category||'other';CS[c]=CS[c]||{u:0,r:0};CS[c].u+=q;CS[c].r+=v})});
+  const CX=canc.reduce((x,o)=>x+(o.amount||0),0),NET=G+SH,PO=paid.length,AOV=PO?NET/PO:0,UPO=PO?GU/PO:0,ASP=GU?G/GU:0;
+  const ln=(l,f,v,c)=>'<div class="ln'+(c?' '+c:'')+'"><span>'+l+'<small>'+f+'</small></span><b>'+v+'</b></div>';
+  const calc='<div class="card overall"><div class="ch"><h2>Overall sales: <em>how it adds up</em></h2><span class="note">'+(days?'Last '+days+' days':'All time')+' · all categories</span></div><div class="og"><div class="ledger">'+
+    ln('Items sold',PO+' paid orders',GU+' units')+
+    ln('Item sales','units × price of each piece',inr(G))+
+    ln('+ Shipping charged','added at checkout',inr(SH))+
+    ln('= Total collected','item sales + shipping',inr(NET),'tot')+
+    ln('Average order value','total collected ÷ '+PO+' orders',inr(AOV))+
+    ln('Average price per unit','item sales ÷ '+GU+' units',inr(ASP))+
+    ln('Units per order',GU+' units ÷ '+PO+' orders',UPO.toFixed(1))+
+    ln('Cancelled (not counted)',canc.length+' order'+(canc.length===1?'':'s')+', stock returned',inr(CX),'mute')+
+    '</div><div class="split"><p class="kick">Share of item sales</p>'+Object.entries(cat3).map(([k,l])=>{const c=CS[k]||{u:0,r:0},pc=G?c.r/G*100:0;return '<div class="sp"><div class="sl"><span>'+l+'</span><span>'+inr(c.r)+' · '+pc.toFixed(0)+'%</span></div><div class="sbg"><i style="width:'+pc.toFixed(1)+'%"></i></div><small>'+c.u+' unit'+(c.u===1?'':'s')+'</small></div>'}).join('')+'</div></div></div>';
+  const chip=(g,v,l,cur)=>'<button class="chip'+(cur===v?' on':'')+'" data-'+g+'="'+v+'">'+l+'</button>';
+  // trend chart
+  const W=1000,H=180,tm=Math.max(1,...trend),bw=W/nb;
+  const bars=trend.map((v,i)=>{const h=v?Math.max(4,v/tm*(H-30)):0,t0=from+i*step*DAY;return '<g><rect x="'+(i*bw+bw*.18).toFixed(1)+'" y="'+(H-h-16)+'" width="'+(bw*.64).toFixed(1)+'" height="'+h+'" rx="3" class="'+(v?'b':'z')+'"/><rect x="'+(i*bw)+'" y="0" width="'+bw+'" height="'+H+'" fill="transparent"><title>'+(step===1?dfmt(t0):dfmt(t0)+' – '+dfmt(Math.min(now,t0+(step-1)*DAY)))+': '+fmt(v)+'</title></rect></g>'}).join('');
+  const base='<line x1="0" x2="'+W+'" y1="'+(H-15)+'" y2="'+(H-15)+'" class="ax"/>';
+  const lab=[0,Math.floor((nb-1)/2),nb-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>'<span>'+dfmt(from+i*step*DAY)+'</span>').join('');
+  const spark=a=>{const m=Math.max(1,...a);return '<svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+a.map((v,i)=>(i*120/11).toFixed(1)+','+(29-v/m*26).toFixed(1)).join(' ')+'"/></svg>'};
+  $('main').innerHTML='<div class="bar"><div><p class="kick">How each piece is doing</p><h1>Sales</h1></div><span class="note">Paid orders only. Cancelled orders are left out.</span></div>'+
+  '<div class="sbar"><div class="chips">'+chip('p','7','7 days',sP)+chip('p','30','30 days',sP)+chip('p','90','90 days',sP)+chip('p','all','All time',sP)+'</div><div class="chips">'+chip('v','units','Units',sV)+chip('v','rev','Revenue',sV)+'</div>'+
+  '<select id="sCat" aria-label="Category"><option value="all">All categories</option><option value="painting">Paintings</option><option value="sculpture">Sculptures</option><option value="print">Prints</option></select>'+
+  '<select id="sSort" aria-label="Sort by"><option value="best">Sort: best selling</option><option value="rev">Sort: highest revenue</option><option value="new">Sort: newest added</option><option value="old">Sort: oldest added</option><option value="price">Sort: price, high to low</option><option value="az">Sort: name, A to Z</option></select></div>'+
+  '<div class="kpis"><div class="card kpi"><small>Units sold</small><b>'+U+'</b></div><div class="card kpi"><small>Item sales</small><b>'+inr(R)+'</b></div><div class="card kpi"><small>Orders</small><b>'+orders.size+'</b></div><div class="card kpi"><small>Best seller</small><b class="bs">'+(best&&best.u?esc(best.w.title):'—')+'</b></div></div>'+calc+
+  '<div class="card chart"><div class="ch"><h2>'+(sV==='units'?'Units sold':'Revenue')+' <em>over time</em></h2><span class="note">'+(step===1?'per day':step===7?'per week':'per month')+(U?'':' · no sales in this period yet')+'</span></div><svg viewBox="0 0 '+W+' '+(H-14)+'" class="trend" role="img" aria-label="Sales over time">'+base+bars+'</svg><div class="xl">'+lab+'</div></div>'+
+  '<div class="card plist"><div class="ph"><span></span><span>Piece</span><span>'+(sV==='units'?'Units sold':'Revenue')+'</span><span>Trend</span><span>Orders</span></div>'+
+  rows.map(s=>'<div class="pr"><img src="'+esc(s.w.image_url)+'" alt=""><div><div class="t">'+esc(s.w.title)+'</div><div class="m">Added '+dlong(s.w.created_at)+' · '+inr(s.w.price)+'</div></div><div class="track"><div class="tw"><i style="width:'+(val(s)/mx*100).toFixed(1)+'%"></i></div><span>'+(s.u?fmt(val(s)):'No sales yet')+'</span></div>'+spark(s.sp)+'<div class="oc" data-n="'+(s.o.size===1?'order':'orders')+'">'+s.o.size+'</div></div>').join('')+'</div>'+
+  (none.length&&none.length<rows.length?'<p class="note" style="margin-top:14px">Not sold in this period: '+none.map(s=>esc(s.w.title)).join(', ')+'.</p>':'');
+  $('sCat').value=sC;$('sSort').value=sS;
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sP=b.dataset.p;rSales()});
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sV=b.dataset.v;rSales()});
+  $('sCat').onchange=e=>{sC=e.target.value;rSales()};$('sSort').onchange=e=>{sS=e.target.value;rSales()};
 }
 function rLog(){const m=data.moves.filter(x=>logF==='all'||x.reason===logF);
   $('main').innerHTML='<div class="bar"><div><p class="kick">Every change, recorded</p><h1>Stock <em>log</em></h1></div><div class="ctrl" style="margin:0"><select id="lf2"><option value="all">All reasons</option>'+Object.entries(REASONS).map(([k,v])=>'<option value="'+k+'"'+(logF===k?' selected':'')+'>'+v+'</option>').join('')+'</select><button class="btn sm" id="csv">Download CSV</button></div></div>'+
