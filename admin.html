@@ -455,7 +455,7 @@ async function loadAll(){
   ['artworks','orders','commissions','messages'].forEach((k,i)=>{if(r[i].error)toast('Could not load '+k);data[k]=r[i].data||[]});
   const [mv,rv]=await Promise.all([sb.from('stock_movements').select('*,artworks(slug,title)').order('id',{ascending:false}).limit(500),sb.from('reviews').select('*,artworks(slug,title),orders(code)').order('created_at',{ascending:false})]);
   data.moves=mv.data||[];data.reviews=rv.data||[];{const [rf,rr,ob,dc,st,ad]=await Promise.all([sb.from('refunds').select('*').order('created_at',{ascending:false}),sb.from('return_requests').select('*').order('created_at',{ascending:false}),sb.from('email_outbox').select('*').order('created_at',{ascending:false}).limit(300),sb.from('discount_codes').select('*').order('created_at',{ascending:false}),sb.from('settings').select('*'),sb.from('admins').select('*')]);
-    data.refunds=rf.data||[];data.returns=rr.data||[];data.outbox=ob.data||[];data.codes=dc.data||[];data.settings=((st.data||[]).find(x=>x.id==='shop'))||{};data.staff=ad.data||[]}if(mv.error)toast('Could not load the stock log. Run the latest schema.sql.');
+    data.refunds=rf.data||[];data.commissions=data.commissions.map(c=>({...c,crefunds:c.crefunds||c.refunds||[]}));data.returns=rr.data||[];data.outbox=ob.data||[];data.codes=dc.data||[];data.settings=((st.data||[]).find(x=>x.id==='shop'))||{};data.staff=ad.data||[]}if(mv.error)toast('Could not load the stock log. Run the latest schema.sql.');
 }
 
 function renderTabs(){
