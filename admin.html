@@ -93,6 +93,60 @@ main.wrap{padding-top:26px;padding-bottom:80px}
 .spark{width:120px;height:32px}.spark polyline{fill:none;stroke:#7E1B27;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .oc{font:400 20px 'Playfair Display',serif}
 @media(max-width:760px){.ph{display:none}.pr{grid-template-columns:44px 1fr auto;gap:6px 12px}.pr .oc{grid-row:1;grid-column:3}.pr .track{grid-column:1/-1}.chart h2{font-size:20px}.pr .spark{display:none}.pr .oc::after{content:' ' attr(data-n);font:12px 'Montserrat';color:var(--tx)}}
+.refs2{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.refs2 .rh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.refs2 .rh span{color:var(--wine);font-weight:600}
+.refs2 .rl{display:grid;grid-template-columns:auto 1.4fr 1.4fr auto auto;gap:12px;font-size:13px;padding:6px 0;align-items:center}
+.refs2 .rl .code{font-size:14px}
+.rfl{display:grid;gap:8px}.rfi{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.rfi small{display:block;font-size:12px;color:var(--tx)}.rfi input.in{width:80px!important}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:12px 0 0}
+.work .pic{position:relative;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.work .pic span{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(43,8,14,.78);color:var(--on);font-size:12px;letter-spacing:.5px;border-radius:999px;padding:7px 10px;opacity:0;transform:translateY(6px);transition:.25s}
+.work .pic:hover span,.work .pic:focus-visible span{opacity:1;transform:none}
+.lnk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}.lnk:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.back{border:0;background:none;color:var(--wine);font:400 italic 17px 'Playfair Display',serif;padding:0;margin:0 0 14px;cursor:pointer}
+.phead{display:grid;grid-template-columns:220px 1fr;gap:26px;padding:18px;margin-bottom:18px;align-items:center}
+.pimg{aspect-ratio:4/5;border-radius:12px;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover;display:block}.pimg img[src=""]{visibility:hidden}
+.pinfo h1{font-size:44px;font-style:italic;line-height:1.1}.pprice{font:400 24px 'Playfair Display',serif;margin:10px 0 6px}.pprice .pill{font-family:'Montserrat'}
+.pdesc{color:var(--tx);max-width:60ch;margin:0 0 14px}
+.kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}.k6 .kpi b{font-size:26px}
+.sect{padding:18px 20px;margin-bottom:18px}.sect .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.sect h2{font-size:24px}
+.empty.sm{padding:18px;font-size:16px}
+.rv{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.rv p{margin:4px 0 0;color:var(--tx)}
+@media(max-width:980px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.phead{grid-template-columns:1fr}.pimg{max-width:240px}.pinfo h1{font-size:34px}.kpis.k6{grid-template-columns:1fr 1fr}.refs2 .rl{grid-template-columns:1fr auto}.work .pic span{opacity:1;transform:none;font-size:11px}}
+.who{font-size:12px;color:var(--tx);margin-right:4px;white-space:nowrap}
+nav button{padding:9px 12px;font-size:13.5px}
+.obar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.obar input{flex:1;min-width:240px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.fchip{border:1px solid var(--line);background:rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.fchip span{font-size:11px;color:var(--tx);margin-left:2px}.fchip.on{background:var(--velvet);color:var(--on);border-color:transparent}.fchip.on span{color:var(--on)}
+.ctbl tbody tr{cursor:pointer}.ctbl tbody tr:hover td{background:rgba(107,15,26,.05)}
+.cust{grid-template-columns:1fr auto}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}.dgrid .in,.dgrid select{width:100%}
+.dform .btn.solid,#sF .btn.solid{margin-top:6px}
+details.mail{border-bottom:1px solid var(--line)}details.mail:last-child{border-bottom:0}
+details.mail summary{display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:14px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+details.mail summary::-webkit-details-marker{display:none}
+.mto{font-size:14px}.mto small{display:block;font-size:12px;color:var(--tx)}.msub{font-size:14px;font-weight:500}
+details.mail pre{white-space:pre-wrap;font:14px/1.6 'Montserrat',sans-serif;background:rgba(255,255,255,.6);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+#pv{position:fixed;inset:0;z-index:50;background:#e9eeea;overflow:auto;padding:20px}
+.pv-bar{max-width:800px;margin:0 auto 12px;display:flex;gap:10px;justify-content:flex-end}
+.pv-page{max-width:800px;margin:0 auto;background:#fff;color:#222;padding:44px 48px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:13px}
+.pv-h{font:400 28px 'Playfair Display',serif;color:#6B0F1A;margin:0 0 18px}
+.pv-top{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ddd;padding-bottom:16px}
+.pv-logo{font:40px 'Pinyon Script',cursive;color:#6B0F1A;line-height:1}.pv-seller{text-align:right;line-height:1.5}
+.pv-mid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+.pv-to small,.pv-meta small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#777}.pv-to{line-height:1.5}
+.pv-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pv-meta b{font-weight:600}
+.pv-t{width:100%;border-collapse:collapse;margin:10px 0}.pv-t th{text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#777;border-bottom:1.5px solid #6B0F1A;padding:8px 6px}.pv-t td{padding:9px 6px;border-bottom:1px solid #eee}
+.pv-t th:nth-child(n+2),.pv-t td:nth-child(n+2){text-align:right}
+.pv-box{display:inline-block;width:14px;height:14px;border:1.5px solid #333}
+.pv-sum{margin-left:auto;width:340px;max-width:100%}.pv-sum div{display:flex;justify-content:space-between;padding:4px 0}
+.pv-tot{border-top:1.5px solid #6B0F1A;border-bottom:1.5px solid #6B0F1A;font-weight:600;font-size:15px;margin:4px 0;padding:8px 0!important}
+.pv-gst{color:#555;font-size:12px}.pv-note{color:#666;font-size:12px;margin-top:20px}.pv-sign{margin-top:40px}
+@media print{body.printing>*:not(#pv){display:none!important}#pv{position:static;padding:0;background:#fff}.pv-bar{display:none}.pv-page{box-shadow:none;padding:0;max-width:none}}
+@media(max-width:640px){.pv-page{padding:24px 18px}.pv-mid{grid-template-columns:1fr}details.mail summary{grid-template-columns:1fr}.who{display:none}}
 .live{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ok);display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:12px}
 .live::before{content:'';width:8px;height:8px;border-radius:50%;background:#3C9A52;box-shadow:0 0 0 0 rgba(60,154,82,.5);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(60,154,82,0)}100%{box-shadow:0 0 0 0 rgba(60,154,82,0)}}
@@ -194,6 +248,11 @@ function localDB(){
   const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   const signed=()=>{try{return sessionStorage.getItem('atl-admin')==='1'}catch(e){return false}};
+  const me=()=>{try{return{email:sessionStorage.getItem('atl-email')||DEMO.email,role:sessionStorage.getItem('atl-role')||'owner'}}catch(e){return{email:DEMO.email,role:'owner'}}};
+  const owner=()=>me().role==='owner';
+  const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('atl:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const mail=(to,name,subject,body,ref,kind)=>{if(!to)return;const O=get('atl-outbox',[]);O.unshift({id:'EM-'+Math.random().toString(36).slice(2,8).toUpperCase(),t:Date.now(),to,name:name||'',subject,body,ref:ref||'',kind:kind||''});if(O.length>500)O.length=500;put('atl-outbox',O)};
+  const first=n=>String(n||'').split(' ')[0]||'there';
   const iso=t=>new Date(t||Date.now()).toISOString();
   const inv=()=>{const v=get('atl-inv',{stock:{},log:[],reviews:[]});v.log=v.log||[];v.reviews=v.reviews||[];v.stock=v.stock||{};return v};
   const BUILTIN=[['red-sky','Red sky','painting','Oil on canvas',68000,'#7A1E22','red-sky.jpg'],['meadow','Meadow','painting','Oil on canvas',18000,'#C9B26A','meadow.jpg'],['peacock-courtyard','Peacock courtyard','painting','Oil on canvas',38000,'#7A4A2A','peacock-courtyard.jpg'],['ganesha','Ganesha','sculpture','Hand-carved white marble',85000,'#D9D3CA','ganesha.jpg'],['sunlit-path','Sunlit path','painting','Oil on canvas',26000,'#C98A2A','sunlit-path.jpg'],['quiet-room','Quiet room','painting','Oil on linen',56000,'#6A5A3A','quiet-room.jpg'],['great-wave','The Great Wave','print','Giclée print of Hokusai\'s 1831 woodblock',4500,'#2E4A7A','great-wave.jpg'],['rooted','Rooted','sculpture','Charred teak wall sculpture',145000,'#9A938A','rooted.jpg'],['monsoon','Monsoon evening','painting','Acrylic on canvas',29000,'#3E6E7A','monsoon-evening.jpg'],['coral-reef','Coral reef','painting','Acrylic impasto on canvas',32000,'#1D5FA8','coral-reef.jpg']].map(a=>({id:a[0],t:a[1],c:a[2],m:a[3],p:a[4],bg:a[5],img:a[6]}));
@@ -205,48 +264,111 @@ function localDB(){
   const titleOf=id=>(cat().find(a=>a.id===id)||{}).t||id;
   function rows(t){const I=inv(),R=get('atl-reqs',{});
     if(t==='artworks')return cat().map((a,i)=>({id:a.id,slug:a.id,title:a.t,category:a.c,medium:a.m,price:a.p,stock:I.stock[a.id]??0,status:(I.stock[a.id]??0)>0?'available':'sold',published:true,image_url:a.img||'',story:a.st||DESC[a.id]||'',bg_color:a.bg,sort_order:i,created_at:(ADDED[a.id]||'2026-12-15')+'T10:00:00+05:30'}));
-    if(t==='orders')return Object.values(R).filter(r=>r&&r.kind==='order').sort((a,b)=>b.at-a.at).map(o=>({id:o.id,code:o.id,customer_name:o.name||'',email:o.email||'',phone:o.phone||'',address:o.address||'',items:(o.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),amount:o.amount,shipping:o.ship||0,status:o.status,created_at:iso(o.at)}));
+    if(t==='orders')return Object.values(R).filter(r=>r&&r.kind==='order').sort((a,b)=>b.at-a.at).map(o=>({id:o.id,code:o.id,customer_name:o.name||'',email:o.email||'',phone:o.phone||'',address:o.address||'',items:(o.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),amount:o.amount,shipping:o.ship||0,subtotal:o.sub||0,discount_code:(o.disc||{}).code||null,discount_amount:(o.disc||{}).amount||0,courier:(o.shipInfo||{}).courier||null,tracking_no:(o.shipInfo||{}).tracking||null,shipped_at:(o.shipInfo||{}).at?iso(o.shipInfo.at):null,method:o.method||'',status:o.status,status_history:(o.hist||[]).map(h=>({s:h.s,t:iso(h.t)})),created_at:iso(o.at)}));
     if(t==='stock_movements')return I.log.map((l,i)=>({id:I.log.length-i,artwork_id:l.id,change:l.ch,stock_after:l.after,reason:l.r,reference:l.ref||null,note:l.note||null,created_by:l.by||'',created_at:iso(l.t),artworks:{slug:l.id,title:titleOf(l.id)}}));
-    if(t==='reviews')return I.reviews.slice().sort((a,b)=>b.t-a.t).map(v=>({id:v.rid,rating:v.rating,body:v.text,name:v.name,hidden:!!v.hidden,created_at:iso(v.t),artworks:{title:titleOf(v.id)},orders:{code:v.order}}));
-    if(t==='commissions')return Object.values(R).filter(r=>r&&r.kind!=='order'&&r.type).sort((a,b)=>b.at-a.at).map(c=>({id:c.id,code:c.id,type:c.type,style_slug:c.like||'',size:c.size,idea:c.idea||'',budget:c.budget,est_low:(c.est||[])[0],est_high:(c.est||[])[1],name:c.name||'',email:c.email||'',phone:c.phone||'',needed_by:null,reference_paths:[],stage:c.stage||0,artist_note:c.note||'',created_at:iso(c.at)}));
+    if(t==='reviews')return I.reviews.slice().sort((a,b)=>b.t-a.t).map(v=>({id:v.rid,rating:v.rating,body:v.text,name:v.name,hidden:!!v.hidden,created_at:iso(v.t),artworks:{slug:v.id,title:titleOf(v.id)},orders:{code:v.order}}));
+    if(t==='return_requests'){const out=[];Object.values(R).filter(r=>r&&r.kind==='order').forEach(o=>(o.returns||[]).forEach(q=>out.push({id:q.id,code:q.id,order_code:o.id,name:o.name||'',email:o.email||'',lines:(q.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),reason:q.reason,note:q.note||'',status:q.status,decision_note:q.dnote||'',decided_by:q.by||'',created_at:iso(q.t),decided_at:q.dt?iso(q.dt):null})));return out.sort((a,b)=>b.created_at.localeCompare(a.created_at))}
+    if(t==='email_outbox')return get('atl-outbox',[]).map(m=>({id:m.id,to_email:m.to,to_name:m.name,subject:m.subject,body:m.body,reference:m.ref,kind:m.kind,created_at:iso(m.t)}));
+    if(t==='discount_codes')return get('atl-codes',[]).map(c=>({...c,id:c.code}));
+    if(t==='settings'){const v=get('atl-settings',{});return[{id:'shop',...v}]}
+    if(t==='admins')return [{id:DEMO.email,email:DEMO.email,role:'owner',builtin:true}].concat(get('atl-staff',[]).map(x=>({id:x.email,email:x.email,role:x.role,created_at:iso(x.t)})));
+    if(t==='refunds'){const out=[];Object.values(R).filter(r=>r&&r.kind==='order').forEach(o=>(o.refunds||[]).forEach(f=>out.push({id:f.id,code:f.id,order_code:o.id,lines:(f.lines||[]).map(l=>({slug:l.id,title:l.t,qty:l.q,price:l.p})),amount:f.amount,reason:f.reason,condition:f.cond,note:f.note||'',created_by:f.by||'',created_at:iso(f.t)})));return out.sort((a,b)=>b.created_at.localeCompare(a.created_at))}
+    if(t==='commissions')return Object.values(R).filter(r=>r&&r.kind!=='order'&&r.type).sort((a,b)=>b.at-a.at).map(c=>({waitlist:!!c.waitlist,id:c.id,code:c.id,type:c.type,style_slug:c.like||'',size:c.size,idea:c.idea||'',budget:c.budget,est_low:(c.est||[])[0],est_high:(c.est||[])[1],name:c.name||'',email:c.email||'',phone:c.phone||'',needed_by:c.date||null,reference_paths:[],stage:c.stage||0,artist_note:c.note||'',created_at:iso(c.at)}));
     return []}
   function move(id,ch,r,ref,note,by){const I=inv(),before=I.stock[id]??0,after=Math.max(0,before+ch);I.stock[id]=after;I.log.unshift({t:Date.now(),id,ch:after-before,after,r,ref:ref||'',note:note||'',by:by||DEMO.email});if(I.log.length>1000)I.log.length=1000;put('atl-inv',I);return after}
   function from(t){const q={_u:null,_id:null,select(){return q},order(){return q},limit(){return q},eq(c,v){q._id=v;return q},
-    update(v){q._u=v;return q},insert(){q._bad=1;return q},delete(){q._bad=1;return q},
-    then(res,rej){let out={data:rows(t),error:null};
+    update(v){q._u=v;return q},insert(v){q._i=v;return q},delete(){q._d=1;return q},upsert(v){q._u=v;return q},
+    then(res,rej){return (async()=>{let out={data:rows(t),error:null};
       if(!signed())out={data:[],error:{message:'Sign in first'}};
-      else if(q._bad)out={data:null,error:{message:'In concept mode, artworks are edited in the site code.'}};
+      else if((q._i||q._d||q._u)&&['discount_codes','settings','admins'].includes(t)&&!owner())out={data:null,error:{message:'Only the owner can change this'}};
+      else if(q._i&&t==='discount_codes'){const C=get('atl-codes',[]),v=q._i,code=String(v.code||'').trim().toUpperCase();
+        if(!/^[A-Z0-9]{3,20}$/.test(code))out={data:null,error:{message:'Use 3 to 20 letters or numbers for the code'}};
+        else if(C.some(c=>c.code===code))out={data:null,error:{message:'That code already exists'}};
+        else if(!(+v.value>0)||(v.kind==='percent'&&+v.value>90))out={data:null,error:{message:v.kind==='percent'?'Enter a percentage from 1 to 90':'Enter an amount above zero'}};
+        else{C.unshift({code,kind:v.kind==='fixed'?'fixed':'percent',value:+v.value,min_order:+v.min_order||0,max_uses:+v.max_uses||0,uses:0,expires_on:v.expires_on||null,active:true,created_at:iso()});put('atl-codes',C);out={data:null,error:null}}}
+      else if(q._i&&t==='admins'){const S=get('atl-staff',[]),v=q._i,em=String(v.email||'').trim().toLowerCase();
+        if(!/^\S+@\S+\.\S+$/.test(em))out={data:null,error:{message:'Enter a valid email'}};else if(em===DEMO.email||S.some(x=>x.email===em))out={data:null,error:{message:'That person already has access'}};
+        else if(String(v.password||'').length<8)out={data:null,error:{message:'Use a password of at least 8 characters'}};
+        else{S.push({email:em,role:v.role==='owner'?'owner':'staff',hash:await sha(v.password),t:Date.now()});put('atl-staff',S);out={data:null,error:null}}}
+      else if(q._d&&t==='discount_codes'){put('atl-codes',get('atl-codes',[]).filter(c=>c.code!==q._id));out={data:null,error:null}}
+      else if(q._d&&t==='admins'){if(q._id===DEMO.email||q._id===me().email)out={data:null,error:{message:'You cannot remove this account'}};else{put('atl-staff',get('atl-staff',[]).filter(x=>x.email!==q._id));out={data:null,error:null}}}
+      else if(q._u&&t==='discount_codes'){const C=get('atl-codes',[]),c=C.find(x=>x.code===q._id);if(c){if('active' in q._u)c.active=!!q._u.active;put('atl-codes',C)}out={data:null,error:null}}
+      else if(q._u&&t==='settings'){const v={...get('atl-settings',{}),...q._u};delete v.id;put('atl-settings',v);out={data:null,error:null}}
+      else if(q._i||q._d)out={data:null,error:{message:'In concept mode, artworks are edited in the site code.'}};
       else if(q._u){const v=q._u,id=q._id;
         if(t==='reviews'){const I=inv(),r=I.reviews.find(x=>x.rid===id);if(r){if('hidden' in v)r.hidden=!!v.hidden;put('atl-inv',I)}}
         if(t==='commissions'){const R=get('atl-reqs',{}),c=R[id];if(c){if('stage' in v)c.stage=v.stage;if('artist_note' in v)c.note=v.artist_note;put('atl-reqs',R)}}
         out={data:null,error:null}}
-      return Promise.resolve(out).then(res,rej)}};return q}
+      return out})().then(res,rej)}};return q}
   async function rpc(fn,a){if(fn==='is_admin')return{data:signed(),error:null};
     if(!signed())return{data:null,error:{message:'Not allowed'}};
+    if(fn==='my_role')return{data:me().role,error:null};
+    if(['adjust_stock','refund_order'].includes(fn)&&!owner())return{data:null,error:{message:'Only the owner can do this. Ask the owner to sign in.'}};
     if(fn==='adjust_stock'){const I=inv(),cur=I.stock[a.p_slug];if(cur==null)return{data:null,error:{message:'Artwork not found'}};
       if(!['restock','adjust','damaged','returned'].includes(a.p_reason))return{data:null,error:{message:'Unknown reason'}};
       if(!a.p_change)return{data:null,error:{message:'Nothing to change'}};
       if(cur+a.p_change<0)return{data:null,error:{message:'Only '+cur+' in stock'}};
-      return{data:move(a.p_slug,a.p_change,a.p_reason,'',a.p_note||'',DEMO.email),error:null}}
+      return{data:move(a.p_slug,a.p_change,a.p_reason,'',a.p_note||'',me().email),error:null}}
     if(fn==='set_order_status'){const R=get('atl-reqs',{}),o=R[a.p_code];if(!o)return{data:null,error:{message:'Order not found'}};
       if(o.status==='cancelled')return{data:null,error:{message:'This order is already cancelled'}};
       if(o.status===a.p_status)return{data:o.status,error:null};
-      if(a.p_status==='cancelled')(o.lines||[]).forEach(l=>move(l.id,l.q,'cancel',o.id,'Returned to stock',DEMO.email));
-      o.status=a.p_status;(o.hist=o.hist||[]).push({s:a.p_status,t:Date.now()});put('atl-reqs',R);return{data:a.p_status,error:null}}
+      if(a.p_status==='cancelled'){const done=refundedQty(o),left=(o.lines||[]).map(l=>({...l,q:l.q-(done[l.id]||0)})).filter(l=>l.q>0);left.forEach(l=>move(l.id,l.q,'cancel',o.id,'Returned to stock',DEMO.email));
+        const owed=(o.amount||0)-(o.refunds||[]).reduce((x,f)=>x+f.amount,0);if(o.status!=='pending'&&owed>0)(o.refunds=o.refunds||[]).push({id:rfId(),t:Date.now(),lines:left,amount:owed,reason:'Order cancelled',cond:'restock',note:'Full refund on cancellation',by:DEMO.email})}
+      if(a.p_status==='shipped'&&!(o.shipInfo&&o.shipInfo.tracking))return{data:null,error:{message:'Add the courier and tracking number to mark it shipped'}};
+      o.status=a.p_status;(o.hist=o.hist||[]).push({s:a.p_status,t:Date.now()});put('atl-reqs',R);
+      if(a.p_status==='delivered')mail(o.email,o.name,'Your Atelier order '+o.id+' has been delivered','Hi '+first(o.name)+',\n\nYour order '+o.id+' was delivered. We hope it looks lovely in your space.\n\nYou can review your pieces from the Track order page with your order number. If anything is wrong, you can ask for a return there within 7 days.\n\nRavi Menon · Atelier',o.id,'delivered');
+      if(a.p_status==='cancelled')mail(o.email,o.name,'Your Atelier order '+o.id+' was cancelled','Hi '+first(o.name)+',\n\nYour order '+o.id+' has been cancelled.'+((o.refunds||[]).length?' Any payment is being refunded to your original payment method and usually shows up in 5 to 7 working days.':'')+'\n\nRavi Menon · Atelier',o.id,'cancelled');
+      if(a.p_status==='packed')mail(o.email,o.name,'Your Atelier order '+o.id+' is packed','Hi '+first(o.name)+',\n\nYour pieces are wrapped and packed. You will get the tracking number as soon as the courier collects them.\n\nRavi Menon · Atelier',o.id,'packed');
+      return{data:a.p_status,error:null}}
+    if(fn==='set_shipping'){const R=get('atl-reqs',{}),o=R[a.p_code];if(!o)return{data:null,error:{message:'Order not found'}};
+      if(['pending','cancelled','refunded'].includes(o.status))return{data:null,error:{message:'This order cannot be shipped'}};
+      const c=String(a.p_courier||'').trim(),tr=String(a.p_tracking||'').trim();if(!c)return{data:null,error:{message:'Choose the courier'}};if(tr.length<4)return{data:null,error:{message:'Enter the tracking number'}};
+      o.shipInfo={courier:c.slice(0,40),tracking:tr.slice(0,40),at:Date.now(),by:me().email};if(!['shipped','delivered'].includes(o.status)){o.status='shipped';(o.hist=o.hist||[]).push({s:'shipped',t:Date.now()})}
+      put('atl-reqs',R);mail(o.email,o.name,'Your Atelier order '+o.id+' is on its way','Hi '+first(o.name)+',\n\nYour order '+o.id+' has shipped with '+c+'.\nTracking number: '+tr+'\n\nIt is insured and needs a signature on delivery.\n\nRavi Menon · Atelier',o.id,'shipped');return{data:'shipped',error:null}}
+    if(fn==='decide_return'){const R=get('atl-reqs',{});let o=null,q=null;Object.values(R).forEach(x=>(x.returns||[]).forEach(y=>{if(y.id===a.p_id){o=x;q=y}}));
+      if(!q)return{data:null,error:{message:'Return request not found'}};if(q.status!=='requested')return{data:null,error:{message:'This request was already '+q.status}};
+      if(!['approved','declined'].includes(a.p_decision))return{data:null,error:{message:'Choose approve or decline'}};
+      if(a.p_decision==='declined'&&String(a.p_note||'').trim().length<5)return{data:null,error:{message:'Tell the customer why, in a sentence'}};
+      q.status=a.p_decision;q.dnote=String(a.p_note||'').slice(0,300);q.by=me().email;q.dt=Date.now();put('atl-reqs',R);
+      mail(o.email,o.name,a.p_decision==='approved'?'Your return for order '+o.id+' is approved':'About your return request for order '+o.id,a.p_decision==='approved'?'Hi '+first(o.name)+',\n\nYour return request '+q.id+' is approved. Please pack the piece carefully in its original packing; we will arrange the courier pickup and send the details. Your refund is issued as soon as it reaches the studio.'+(q.dnote?'\n\nNote from the studio: '+q.dnote:'')+'\n\nRavi Menon · Atelier':'Hi '+first(o.name)+',\n\nThank you for telling us. We cannot accept return request '+q.id+': '+q.dnote+'\n\nReply to this email if you would like to talk it through.\n\nRavi Menon · Atelier',o.id,'return-'+a.p_decision);
+      return{data:a.p_decision,error:null}}
+    if(fn==='refund_order'){const R=get('atl-reqs',{}),o=R[a.p_code];if(!o)return{data:null,error:{message:'Order not found'}};
+      if(['pending','cancelled'].includes(o.status))return{data:null,error:{message:'Only paid orders can be refunded'}};
+      if(!['restock','writeoff','none'].includes(a.p_condition))return{data:null,error:{message:'Choose what happens to the items'}};
+      const reason=String(a.p_reason||'').trim();if(!reason)return{data:null,error:{message:'Choose a reason'}};
+      const done=refundedQty(o),lines=[];
+      for(const x of (a.p_lines||[])){const q=parseInt(x.qty)||0;if(!q)continue;const l=(o.lines||[]).find(y=>y.id===x.slug);if(!l)return{data:null,error:{message:'That piece is not in this order'}};
+        if(q<0||q>l.q-(done[l.id]||0))return{data:null,error:{message:'Only '+(l.q-(done[l.id]||0))+' of '+l.t+' can still be refunded'}};lines.push({id:l.id,t:l.t,q,p:l.p})}
+      const paidBack=(o.refunds||[]).reduce((x,f)=>x+f.amount,0),amt=Math.round(+a.p_amount||0);
+      if(amt<=0)return{data:null,error:{message:'Enter an amount above zero'}};
+      if(amt>(o.amount||0)-paidBack)return{data:null,error:{message:'You can refund at most '+inr((o.amount||0)-paidBack)+' on this order'}};
+      const id=rfId();
+      lines.forEach(l=>{if(a.p_condition==='restock')move(l.id,l.q,'returned',o.id,'Customer return · '+reason,me().email);else if(a.p_condition==='writeoff')move(l.id,0,'writeoff',o.id,l.q+' returned damaged, written off · '+reason,me().email)});
+      (o.refunds=o.refunds||[]).push({id,t:Date.now(),lines,amount:amt,reason,cond:a.p_condition,note:String(a.p_note||'').slice(0,300),by:me().email});
+      const all=(o.lines||[]).every(l=>(refundedQty(o)[l.id]||0)>=l.q);if(all&&o.status!=='refunded'){o.status='refunded';(o.hist=o.hist||[]).push({s:'refunded',t:Date.now()})}
+      put('atl-reqs',R);mail(o.email,o.name,'Refund of '+inr(amt)+' for order '+o.id,'Hi '+first(o.name)+',\n\nWe have refunded '+inr(amt)+' for order '+o.id+' ('+reason+'). It goes back to your original payment method and usually shows up in 5 to 7 working days.\n\nRefund reference: '+id+'\n\nRavi Menon · Atelier',o.id,'refund');return{data:id,error:null}}
     return{data:null,error:{message:'Not available in concept mode'}}}
-  return{from,rpc,auth:{getSession:async()=>({data:{session:signed()?{user:{email:DEMO.email}}:null}}),
-    signInWithPassword:async({email,password})=>{if((email||'').toLowerCase()===DEMO.email&&password===DEMO.pass){try{sessionStorage.setItem('atl-admin','1')}catch(e){}return{error:null}}return{error:{message:'Those details are not right.'}}},
-    signOut:async()=>{try{sessionStorage.removeItem('atl-admin')}catch(e){}return{error:null}},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
+  function refundedQty(o){const d={};(o.refunds||[]).forEach(f=>(f.lines||[]).forEach(l=>d[l.id]=(d[l.id]||0)+l.q));return d}
+  function rfId(){return 'RF-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+  return{from,rpc,auth:{getSession:async()=>({data:{session:signed()?{user:{email:me().email}}:null}}),
+    signInWithPassword:async({email,password})=>{const em=(email||'').trim().toLowerCase(),setS=(e,r)=>{try{sessionStorage.setItem('atl-admin','1');sessionStorage.setItem('atl-email',e);sessionStorage.setItem('atl-role',r)}catch(x){}};if(em===DEMO.email&&password===DEMO.pass){setS(DEMO.email,'owner');return{error:null}}
+      const st=get('atl-staff',[]).find(x=>x.email===em);if(st&&st.hash===await sha(password||'')){setS(st.email,st.role);return{error:null}}return{error:{message:'Those details are not right.'}}},
+    signOut:async()=>{try{['atl-admin','atl-email','atl-role'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}return{error:null}},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
     storage:{from:()=>({createSignedUrls:async()=>({data:[]}),upload:async()=>({error:{message:'Not available in concept mode'}}),getPublicUrl:()=>({data:{publicUrl:''}})})}}
 }
 {
 const sb=LIVE_DB?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey||CFG.supabaseAnonKey):localDB();
 const STAGES=['Request received','Quote accepted','Sketch approved','In progress','Finishing','Shipped'];
 const OSTAT=['pending','paid','packed','shipped','delivered','cancelled'];
+const RCOND={restock:'Back in stock',writeoff:'Damaged, written off',none:'Not returned, refund only'};
+const RREASONS=['Changed their mind','Damaged in transit','Not as described','Wrong item sent','Arrived late','Other'];
+const refOf=code=>data.refunds.filter(r=>r.order_code===code);
+const refQty=code=>{const d={};refOf(code).forEach(r=>(r.lines||[]).forEach(l=>d[l.slug]=(d[l.slug]||0)+(l.qty||0)));return d};
 const TYPES={painting:'Painting',portrait:'Portrait',sculpture:'Sculpture',mural:'Wall mural'};
 const SIZES={s:'Small, 30 × 40 cm',m:'Medium, 60 × 75 cm',l:'Large, 90 × 120 cm',xl:'Statement, 120 × 150 cm+'};
-let tab='inventory',data={artworks:[],orders:[],commissions:[],messages:[],moves:[],reviews:[]};
-const REASONS={init:'Opening stock',sale:'Sale',restock:'Restock',adjust:'Adjustment',cancel:'Order cancelled',damaged:'Damaged',returned:'Returned'};
+let tab='inventory',piece=null,ROLE='owner',ME='',cust=null,data={artworks:[],orders:[],commissions:[],messages:[],moves:[],reviews:[],refunds:[],returns:[],outbox:[],codes:[],settings:{},staff:[]};
+const can=k=>ROLE==='owner'||['orders','ship','returns','customers','inventory','log','reviews','commissions','emails','messages'].includes(k);
+const REASONS={init:'Opening stock',sale:'Sale',restock:'Restock',adjust:'Adjustment',cancel:'Order cancelled',damaged:'Damaged',returned:'Customer return',writeoff:'Return written off'};
 let LOW=5,edit=null,logF='all';
 
 function showLogin(msg){
@@ -261,7 +383,9 @@ async function start(){
   if(!session)return showLogin();
   const{data:ok}=await sb.rpc('is_admin');
   if(!ok){await sb.auth.signOut();return showLogin('This account is not an admin. Add its email to the admins table (README step 3).')}
-  app.innerHTML='<header><div class="wrap"><a class="logo" href="/" target="_blank" rel="noopener">Atelier<small>STUDIO ADMIN</small></a><nav id="tabs"></nav><span class="live" title="New orders and stock changes appear here on their own">Live</span><button class="btn sm" id="out">Sign out</button></div></header><main class="wrap" id="main"></main>';
+  {const r=await sb.rpc('my_role');ROLE=(r&&r.data)||'owner';ME=(session.user&&session.user.email)||''}
+  if(!can(tab))tab='orders';
+  app.innerHTML='<header><div class="wrap"><a class="logo" href="/" target="_blank" rel="noopener">Atelier<small>STUDIO ADMIN</small></a><nav id="tabs"></nav><span class="live" title="New orders and stock changes appear here on their own">Live</span><span class="who" title="Signed in">'+esc(ME)+' · '+(ROLE==='owner'?'Owner':'Staff')+'</span><button class="btn sm" id="out">Sign out</button></div></header><main class="wrap" id="main"></main>';
   $('out').onclick=async()=>{await sb.auth.signOut();showLogin()};
   await loadAll();render();
 }
@@ -284,17 +408,18 @@ async function loadAll(){
   const q=t=>sb.from(t).select('*').order(t==='artworks'?'sort_order':'created_at',{ascending:t==='artworks'});
   const r=await Promise.all(['artworks','orders','commissions','messages'].map(q));
   ['artworks','orders','commissions','messages'].forEach((k,i)=>{if(r[i].error)toast('Could not load '+k);data[k]=r[i].data||[]});
-  const [mv,rv]=await Promise.all([sb.from('stock_movements').select('*,artworks(slug,title)').order('id',{ascending:false}).limit(500),sb.from('reviews').select('*,artworks(title),orders(code)').order('created_at',{ascending:false})]);
-  data.moves=mv.data||[];data.reviews=rv.data||[];if(mv.error)toast('Could not load the stock log. Run the latest schema.sql.');
+  const [mv,rv]=await Promise.all([sb.from('stock_movements').select('*,artworks(slug,title)').order('id',{ascending:false}).limit(500),sb.from('reviews').select('*,artworks(slug,title),orders(code)').order('created_at',{ascending:false})]);
+  data.moves=mv.data||[];data.reviews=rv.data||[];{const [rf,rr,ob,dc,st,ad]=await Promise.all([sb.from('refunds').select('*').order('created_at',{ascending:false}),sb.from('return_requests').select('*').order('created_at',{ascending:false}),sb.from('email_outbox').select('*').order('created_at',{ascending:false}).limit(300),sb.from('discount_codes').select('*').order('created_at',{ascending:false}),sb.from('settings').select('*'),sb.from('admins').select('*')]);
+    data.refunds=rf.data||[];data.returns=rr.data||[];data.outbox=ob.data||[];data.codes=dc.data||[];data.settings=((st.data||[]).find(x=>x.id==='shop'))||{};data.staff=ad.data||[]}if(mv.error)toast('Could not load the stock log. Run the latest schema.sql.');
 }
 
 function renderTabs(){
-  const n={inventory:data.artworks.filter(w=>(w.stock??0)<=LOW).length,orders:data.orders.filter(o=>o.status==='paid').length,commissions:data.commissions.filter(c=>c.stage===0).length,messages:data.messages.filter(m=>!m.read).length};
-  $('tabs').innerHTML=[['inventory','Inventory'],['sales','Sales'],['orders','Orders'],['log','Stock log'],['reviews','Reviews'],['artworks','Artworks'],['commissions','Commissions'],['messages','Messages']].filter(t=>LIVE_DB||!['artworks','messages'].includes(t[0])).map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+l+(n[k]?'<b>'+n[k]+'</b>':'')+'</button>').join('');
-  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
+  const n={inventory:data.artworks.filter(w=>(w.stock??0)<=LOW).length,orders:data.orders.filter(o=>o.status==='paid').length,returns:data.returns.filter(r=>r.status==='requested').length,commissions:data.commissions.filter(c=>c.stage===0).length,messages:data.messages.filter(m=>!m.read).length};
+  $('tabs').innerHTML=[['inventory','Inventory'],['sales','Sales'],['orders','Orders'],['returns','Returns'],['customers','Customers'],['log','Stock log'],['reviews','Reviews'],['artworks','Artworks'],['commissions','Commissions'],['messages','Messages'],['emails','Emails'],['discounts','Discounts'],['settings','Settings']].filter(t=>(LIVE_DB||!['artworks','messages'].includes(t[0]))&&can(t[0])).map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+l+(n[k]?'<b>'+n[k]+'</b>':'')+'</button>').join('');
+  $('tabs').querySelectorAll('button').forEach(b=>{if(tab==='piece'&&b.dataset.t==='inventory'||tab==='customer'&&b.dataset.t==='customers')b.classList.add('on');b.onclick=()=>{tab=b.dataset.t;piece=null;render();scrollTo(0,0)}});
 }
 
-function render(){renderTabs();({inventory:rInventory,sales:rSales,log:rLog,reviews:rReviews,artworks:rArtworks,orders:rOrders,commissions:rCommissions,messages:rMessages})[tab]()}
+function render(){renderTabs();({returns:rReturns,customers:rCustomers,customer:rCustomer,emails:rEmails,discounts:rDiscounts,settings:rSettings,piece:rPiece,inventory:rInventory,sales:rSales,log:rLog,reviews:rReviews,artworks:rArtworks,orders:rOrders,commissions:rCommissions,messages:rMessages})[tab]()}
 
 /* ---------- inventory ---------- */
 const soldOf=id=>data.moves.filter(m=>m.artwork_id===id&&(m.reason==='sale'||m.reason==='cancel')).reduce((s,m)=>s-m.change,0);
@@ -302,8 +427,9 @@ const stockPill=w=>(w.stock??0)<=0?'<span class="pill mute">Sold out</span>':(w.
 function rInventory(){const a=data.artworks;const units=a.reduce((s,w)=>s+(w.stock||0),0),val=a.reduce((s,w)=>s+(w.stock||0)*w.price,0),act=data.orders.filter(o=>o.status!=='cancelled');
   $('main').innerHTML='<div class="bar"><div><p class="kick">Studio</p><h1>Inventory <em>&amp; stock</em></h1></div><span class="note">Every change is written to the stock log with your email.</span></div>'+
   '<div class="kpis"><div class="card kpi"><small>Units in stock</small><b>'+units+'</b></div><div class="card kpi"><small>Stock value</small><b>'+inr(val)+'</b></div><div class="card kpi"><small>Revenue</small><b>'+inr(act.reduce((s,o)=>s+o.amount,0))+'</b></div><div class="card kpi"><small>Low or sold out</small><b>'+a.filter(w=>(w.stock||0)<=LOW).length+'</b></div></div>'+
-  '<div class="works">'+a.map(w=>'<div class="card work'+(edit===w.slug?' open':'')+(freshArt.has(w.id)?' fresh':'')+'"><div class="pic" style="background:'+esc(w.bg_color||'#cfd9d2')+'"><img src="'+esc(w.image_url)+'" alt=""></div>'+'<div class="wb"><h3>'+esc(w.title)+'</h3><div class="wm">'+esc((w.medium||'').split(',')[0])+' · <b>'+inr(w.price)+'</b></div>'+'<div class="ws">'+stockPill(w).replace('margin-left','x')+'<span>sold '+soldOf(w.id)+'</span><span>value '+inr((w.stock||0)*w.price)+'</span></div>'+'<button class="btn sm" data-st="'+w.slug+'">'+(edit===w.slug?'Close':'Update stock')+'</button>'+(edit===w.slug?'<div class="ctrl"><select id="sMode"><option value="restock">Restock (add)</option><option value="returned">Customer return (add)</option><option value="damaged">Damaged (remove)</option><option value="adjust">Count correction (set to)</option></select><input class="in" id="sN" type="number" min="0" value="10"><input class="in" id="sNote" placeholder="Note, e.g. batch or invoice"><button class="btn sm solid" id="sGo">Save</button><span class="err" id="sErr"></span></div>':'')+'</div></div>').join('')+'</div>';
+  '<div class="works">'+a.map(w=>'<div class="card work'+(edit===w.slug?' open':'')+(freshArt.has(w.id)?' fresh':'')+'"><button class="pic" data-pc="'+w.slug+'" aria-label="Open '+esc(w.title)+'" style="background:'+esc(w.bg_color||'#cfd9d2')+'"><img src="'+esc(w.image_url)+'" alt=""><span>View sales, returns &amp; history</span></button>'+'<div class="wb"><h3><button class="lnk" data-pc="'+w.slug+'">'+esc(w.title)+'</button></h3><div class="wm">'+esc((w.medium||'').split(',')[0])+' · <b>'+inr(w.price)+'</b></div>'+'<div class="ws">'+stockPill(w).replace('margin-left','x')+'<span>sold '+soldOf(w.id)+'</span><span>value '+inr((w.stock||0)*w.price)+'</span></div>'+(can('stock')?'<button class="btn sm" data-st="'+w.slug+'">'+(edit===w.slug?'Close':'Update stock')+'</button>':'')+(edit===w.slug?'<div class="ctrl"><select id="sMode"><option value="restock">Restock (add)</option><option value="returned">Customer return (add)</option><option value="damaged">Damaged (remove)</option><option value="adjust">Count correction (set to)</option></select><input class="in" id="sN" type="number" min="0" value="10"><input class="in" id="sNote" placeholder="Note, e.g. batch or invoice"><button class="btn sm solid" id="sGo">Save</button><span class="err" id="sErr"></span></div>':'')+'</div></div>').join('')+'</div>';
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{edit=edit===b.dataset.st?null:b.dataset.st;rInventory()});
+  document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{piece=b.dataset.pc;tab='piece';edit=null;render();scrollTo(0,0)});
   const g=$('sGo');if(g)g.onclick=async()=>{const w=a.find(x=>x.slug===edit),mode=$('sMode').value,n=parseInt($('sN').value);
     if(!Number.isFinite(n)||n<0)return $('sErr').textContent='Enter 0 or more.';
     const ch=mode==='adjust'?n-(w.stock||0):mode==='damaged'?-n:n;if(!ch)return $('sErr').textContent='Nothing to change.';
@@ -334,16 +460,20 @@ function rSales(){
   const paid=live.filter(inP),canc=data.orders.filter(o=>o.status==='cancelled'&&inP(o));
   const cat3={painting:'Paintings',sculpture:'Sculptures',print:'Prints'},bySlug=Object.fromEntries(data.artworks.map(w=>[w.slug,w]));
   let G=0,GU=0,SH=0;const CS={};paid.forEach(o=>{SH+=o.shipping||0;(o.items||[]).forEach(i=>{const w=bySlug[i.slug]||{},q=i.qty||1,v=q*(i.price||w.price||0);G+=v;GU+=q;const c=w.category||'other';CS[c]=CS[c]||{u:0,r:0};CS[c].u+=q;CS[c].r+=v})});
-  const CX=canc.reduce((x,o)=>x+(o.amount||0),0),NET=G+SH,PO=paid.length,AOV=PO?NET/PO:0,UPO=PO?GU/PO:0,ASP=GU?G/GU:0;
+  const RF=data.refunds.filter(r=>new Date(r.created_at).getTime()>=from&&live.some(o=>o.code===r.order_code)).reduce((x,r)=>x+(r.amount||0),0);
+  const CX=canc.reduce((x,o)=>x+(o.amount||0),0),NET=G+SH-RF,PO=paid.length,AOV=PO?NET/PO:0,UPO=PO?GU/PO:0,ASP=GU?G/GU:0;
+  const pl=(n,w)=>n+' '+w+(n===1?'':'s');
   const ln=(l,f,v,c)=>'<div class="ln'+(c?' '+c:'')+'"><span>'+l+'<small>'+f+'</small></span><b>'+v+'</b></div>';
   const calc='<div class="card overall"><div class="ch"><h2>Overall sales: <em>how it adds up</em></h2><span class="note">'+(days?'Last '+days+' days':'All time')+' · all categories</span></div><div class="og"><div class="ledger">'+
-    ln('Items sold',PO+' paid orders',GU+' units')+
+    ln('Items sold',pl(PO,'paid order'),pl(GU,'unit'))+
     ln('Item sales','units × price of each piece',inr(G))+
     ln('+ Shipping charged','added at checkout',inr(SH))+
-    ln('= Total collected','item sales + shipping',inr(NET),'tot')+
-    ln('Average order value','total collected ÷ '+PO+' orders',inr(AOV))+
-    ln('Average price per unit','item sales ÷ '+GU+' units',inr(ASP))+
-    ln('Units per order',GU+' units ÷ '+PO+' orders',UPO.toFixed(1))+
+    ln('= Total collected','item sales + shipping',inr(G+SH))+
+    ln('− Refunds','returns and goodwill refunds issued',inr(RF))+
+    ln('= Net sales','total collected − refunds',inr(NET),'tot')+
+    ln('Average order value','net sales ÷ '+pl(PO,'order'),inr(AOV))+
+    ln('Average price per unit','item sales ÷ '+pl(GU,'unit'),inr(ASP))+
+    ln('Units per order',pl(GU,'unit')+' ÷ '+pl(PO,'order'),UPO.toFixed(1))+
     ln('Cancelled (not counted)',canc.length+' order'+(canc.length===1?'':'s')+', stock returned',inr(CX),'mute')+
     '</div><div class="split"><p class="kick">Share of item sales</p>'+Object.entries(cat3).map(([k,l])=>{const c=CS[k]||{u:0,r:0},pc=G?c.r/G*100:0;return '<div class="sp"><div class="sl"><span>'+l+'</span><span>'+inr(c.r)+' · '+pc.toFixed(0)+'%</span></div><div class="sbg"><i style="width:'+pc.toFixed(1)+'%"></i></div><small>'+c.u+' unit'+(c.u===1?'':'s')+'</small></div>'}).join('')+'</div></div></div>';
   const chip=(g,v,l,cur)=>'<button class="chip'+(cur===v?' on':'')+'" data-'+g+'="'+v+'">'+l+'</button>';
@@ -438,20 +568,218 @@ let pending=null;function confirmDel(msg){if(pending===msg){pending=null;return 
 async function upd(table,id,v){const{error}=await sb.from(table).update(v).eq('id',id);if(error){toast(error.message);return}toast('Updated');await loadAll();render()}
 
 /* ---------- orders ---------- */
+let oq='',of='all',os='new';
+const OFILT=[['all','All'],['paid','To pack'],['packed','Packed'],['shipped','Shipped'],['delivered','Delivered'],['ret','Return requested'],['ref','Refunds'],['cancelled','Cancelled']];
+const csv=(name,rows)=>{const t=rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));l.download=name;document.body.appendChild(l);l.click();l.remove()};
+const dday=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function orderMatch(x){const q=oq.trim().toLowerCase();if(q&&!(x.code+' '+x.customer_name+' '+x.email+' '+x.phone+' '+(x.items||[]).map(i=>i.title).join(' ')).toLowerCase().includes(q))return false;
+  if(of==='all')return true;if(of==='ret')return data.returns.some(r=>r.order_code===x.code&&r.status==='requested');if(of==='ref')return refOf(x.code).length>0;return x.status===of}
 function rOrders(){
-  const o=data.orders;const cls={pending:'warn',paid:'ok',packed:'',shipped:'',delivered:'ok',cancelled:'mute'};
-  $('main').innerHTML='<div class="bar"><div><p class="kick">Shop</p><h1>Orders</h1></div><span class="note">Paid orders are waiting for you to pack.</span></div>'+
-  (o.length?'<div class="list">'+o.map(x=>'<div class="card item"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+cls[x.status]+'">'+esc(x.status)+'</span></div><span class="note">'+when(x.created_at)+'</span></div>'+
-  '<dl><div><dt>Customer</dt><dd>'+esc(x.customer_name)+'</dd></div><div><dt>Phone</dt><dd>'+esc(x.phone)+'</dd></div><div><dt>Email</dt><dd>'+esc(x.email)+'</dd></div><div><dt>Total</dt><dd>'+inr(x.amount)+'</dd></div><div style="grid-column:1/-1"><dt>Items</dt><dd>'+(x.items||[]).map(i=>esc(i.title)+' × '+(i.qty||1)+' ('+inr(i.price)+' each)').join(', ')+'</dd></div><div style="grid-column:1/-1"><dt>Deliver to</dt><dd>'+esc(x.address)+'</dd></div>'+(x.razorpay_payment_id?'<div><dt>Payment ID (test)</dt><dd>'+esc(x.razorpay_payment_id)+'</dd></div>':'')+'</dl>'+
-  '<div class="ctrl"><label class="note" for="os'+x.id+'">Status</label>'+(x.status==='cancelled'?'<span class="note">Cancelled, items returned to stock</span>':'<select id="os'+x.id+'" data-os="'+esc(x.code)+'">'+OSTAT.map(s=>'<option'+(x.status===s?' selected':'')+'>'+s+'</option>').join('')+'</select>')+'</div></div>').join('')+'</div>':'<div class="card empty">No orders yet. When someone checks out, it appears here.</div>');
-  document.querySelectorAll('[data-os]').forEach(s=>s.onchange=async()=>{if(s.value==='cancelled'&&!confirmDel('Cancel '+s.dataset.os+'? Items go back into stock.')){render();return}const{error}=await sb.rpc('set_order_status',{p_code:s.dataset.os,p_status:s.value});if(error){toast(error.message);render();return}toast(s.dataset.os+' is now '+s.value);await loadAll();render()});
+  const cls={pending:'warn',paid:'ok',packed:'',shipped:'',delivered:'ok',cancelled:'mute',refunded:'mute'};
+  const all=data.orders,o=all.filter(orderMatch).sort(os==='old'?(a,b)=>a.created_at.localeCompare(b.created_at):os==='high'?(a,b)=>b.amount-a.amount:(a,b)=>b.created_at.localeCompare(a.created_at));
+  const cnt=k=>k==='all'?all.length:all.filter(x=>{const s=of;of=k;const r=orderMatch(x);of=s;return r}).length;
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Shop</p><h1>Orders</h1></div><div class="ctrl" style="margin:0;border:0;padding:0"><button class="btn sm" id="oCsv">Export CSV</button></div></div>'+
+  '<div class="obar"><input class="in" id="oQ" type="search" placeholder="Search order number, name, email, phone or piece" value="'+esc(oq)+'"><select id="oS" aria-label="Sort orders"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest total</option></select></div>'+
+  '<div class="fchips">'+OFILT.map(([k,l])=>'<button class="fchip'+(of===k?' on':'')+'" data-of="'+k+'">'+l+' <span>'+cnt(k)+'</span></button>').join('')+'</div>'+
+  (o.length?'<div class="list">'+o.map(x=>{const rr=data.returns.filter(r=>r.order_code===x.code);return '<div class="card item" id="o-'+esc(x.code)+'"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+(cls[x.status]||'')+'">'+esc(x.status)+'</span>'+(rr.some(r=>r.status==='requested')?'<span class="pill warn">Return requested</span>':'')+'</div><span class="note">'+when(x.created_at)+'</span></div>'+
+  '<dl><div><dt>Customer</dt><dd><button class="lnk" data-cu="'+esc((x.email||'').toLowerCase())+'">'+esc(x.customer_name)+'</button></dd></div><div><dt>Phone</dt><dd>'+esc(x.phone)+'</dd></div><div><dt>Email</dt><dd>'+esc(x.email)+'</dd></div><div><dt>Total</dt><dd>'+inr(x.amount)+(x.discount_amount?' <span class="note">after '+esc(x.discount_code)+' −'+inr(x.discount_amount)+'</span>':'')+'</dd></div><div style="grid-column:1/-1"><dt>Items</dt><dd>'+(x.items||[]).map(i=>esc(i.title)+' × '+(i.qty||1)+' ('+inr(i.price)+' each)').join(', ')+'</dd></div><div style="grid-column:1/-1"><dt>Deliver to</dt><dd>'+esc(x.address)+'</dd></div>'+(x.tracking_no?'<div><dt>Courier</dt><dd>'+esc(x.courier)+'</dd></div><div><dt>Tracking</dt><dd>'+esc(x.tracking_no)+'</dd></div>':'')+(x.razorpay_payment_id?'<div><dt>Payment ID (test)</dt><dd>'+esc(x.razorpay_payment_id)+'</dd></div>':'')+'</dl>'+
+  refBlock(x)+
+  '<div class="ctrl"><label class="note" for="os'+x.id+'">Status</label>'+(x.status==='cancelled'?'<span class="note">Cancelled</span>':x.status==='refunded'?'<span class="note">Fully refunded</span>':'<select id="os'+x.id+'" data-os="'+esc(x.code)+'">'+OSTAT.map(s=>'<option'+(x.status===s?' selected':'')+'>'+s+'</option>').join('')+'</select>')+
+  (['paid','packed','shipped'].includes(x.status)?'<button type="button" class="btn sm" data-sh="'+esc(x.code)+'">'+(x.tracking_no?'Edit tracking':'Add tracking')+'</button>':'')+
+  '<button type="button" class="btn sm" data-slip="'+esc(x.code)+'">Packing slip</button><button type="button" class="btn sm" data-inv="'+esc(x.code)+'">Invoice</button>'+
+  (canRefund(x)?'<button type="button" class="btn sm" data-rf="'+esc(x.code)+'">Refund or return</button>':'')+'</div></div>'}).join('')+'</div>':'<div class="card empty">'+(all.length?'No orders match. Try another search or filter.':'No orders yet. When someone checks out, it appears here.')+'</div>');
+  $('oS').value=os;
+  let tmr;$('oQ').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{oq=e.target.value;const p=e.target.selectionStart;rOrders();const i=$('oQ');i.focus();i.setSelectionRange(p,p)},200)};
+  $('oS').onchange=e=>{os=e.target.value;rOrders()};
+  document.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{of=b.dataset.of;rOrders()});
+  $('oCsv').onclick=()=>csv('atelier-orders.csv',[['Order','Date','Status','Customer','Email','Phone','Address','Items','Units','Subtotal','Discount code','Discount','Shipping','Total','Refunded','Courier','Tracking']].concat(o.map(x=>[x.code,x.created_at,x.status,x.customer_name,x.email,x.phone,x.address,(x.items||[]).map(i=>i.title+' x'+(i.qty||1)).join('; '),(x.items||[]).reduce((a,i)=>a+(i.qty||1),0),(x.items||[]).reduce((a,i)=>a+(i.qty||1)*(i.price||0),0),x.discount_code||'',x.discount_amount||0,x.shipping||0,x.amount,refunded(x),x.courier||'',x.tracking_no||''])));
+  bindOrderActions();
+}
+function bindOrderActions(){
+  document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refundDialog(data.orders.find(x=>x.code===b.dataset.rf)));
+  document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shipDialog(data.orders.find(x=>x.code===b.dataset.sh)));
+  document.querySelectorAll('[data-slip]').forEach(b=>b.onclick=()=>printDoc('slip',data.orders.find(x=>x.code===b.dataset.slip)));
+  document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>printDoc('invoice',data.orders.find(x=>x.code===b.dataset.inv)));
+  document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cust=b.dataset.cu;tab='customer';render();scrollTo(0,0)});
+  document.querySelectorAll('[data-os]').forEach(s=>s.onchange=async()=>{const x=data.orders.find(o=>o.code===s.dataset.os);
+    if(s.value==='shipped'&&!x.tracking_no){render();return shipDialog(x)}
+    if(s.value==='cancelled'&&!confirmDel('Cancel '+s.dataset.os+'? Items not yet refunded go back into stock and the rest of the payment is refunded.')){render();return}
+    const{error}=await sb.rpc('set_order_status',{p_code:s.dataset.os,p_status:s.value});if(error){toast(error.message);render();return}toast(s.dataset.os+' is now '+s.value);await loadAll();render()});
+}
+const COURIERS=['India Post (Speed Post)','Blue Dart','DTDC','Delhivery','Ekart','Professional Couriers','Other'];
+function shipDialog(x){if(!x)return;const f=$('dlg');
+  f.innerHTML='<h2 style="font-size:28px;margin-bottom:4px">Ship <em>'+esc(x.code)+'</em></h2><p class="note" style="margin:0 0 6px">'+esc(x.customer_name)+' · '+esc(x.address)+'</p>'+
+  '<div class="grid2"><div><label class="f" for="shC">Courier</label><select id="shC">'+COURIERS.map(c=>'<option'+(x.courier===c?' selected':'')+'>'+c+'</option>').join('')+'</select></div><div><label class="f" for="shT">Tracking number</label><input class="in" id="shT" value="'+esc(x.tracking_no||'')+'" placeholder="e.g. EK123456789IN"></div></div>'+
+  '<p class="note" style="margin-top:12px">Saving marks the order shipped and emails the customer the tracking number.</p><p class="err" id="shErr"></p><div class="foot"><button type="button" class="btn" id="shX">Close</button><button class="btn solid" id="shGo">Save and mark shipped</button></div>';
+  $('scrim').classList.add('on');$('shX').onclick=()=>$('scrim').classList.remove('on');setTimeout(()=>$('shT').focus(),50);
+  f.onsubmit=async e=>{e.preventDefault();const b=$('shGo');b.disabled=true;const{error}=await sb.rpc('set_shipping',{p_code:x.code,p_courier:$('shC').value,p_tracking:$('shT').value});
+    if(error){$('shErr').textContent=error.message;b.disabled=false;return}$('scrim').classList.remove('on');toast(x.code+' shipped with '+$('shC').value);await loadAll();render()}}
+
+/* ---------- packing slips and invoices ---------- */
+function printDoc(kind,x){if(!x)return;const S=data.settings||{},rate=+S.gst_rate||12,home=(S.state||'Kerala').toLowerCase();
+  const items=x.items||[],sub=items.reduce((a,i)=>a+(i.qty||1)*(i.price||0),0),disc=x.discount_amount||0,ship=x.shipping||0,total=x.amount||sub-disc+ship;
+  const intra=(x.address||'').toLowerCase().includes(home)||(home==='kerala'&&/\b6[789]\d{4}\b/.test(x.address||''));
+  const taxable=Math.round(total/(1+rate/100)*100)/100,tax=Math.round((total-taxable)*100)/100,r2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const seller='<div class="pv-seller"><b>'+esc(S.business||'Atelier · Ravi Menon')+'</b><br>'+esc(S.address||'Add the studio address in Settings').replace(/\n/g,'<br>')+(kind==='invoice'?'<br>GSTIN: '+(S.gstin?esc(S.gstin):'<i>not set, add it in Settings</i>'):'')+'</div>';
+  const head='<div class="pv-top"><div class="pv-logo">Atelier</div>'+seller+'</div>';
+  const to='<div class="pv-to"><small>'+(kind==='invoice'?'Bill and ship to':'Ship to')+'</small><b>'+esc(x.customer_name)+'</b><br>'+esc(x.address)+'<br>'+esc(x.phone)+(kind==='invoice'?'<br>'+esc(x.email):'')+'</div>';
+  const meta='<div class="pv-meta"><div><small>'+(kind==='invoice'?'Invoice':'Order')+'</small><b>'+(kind==='invoice'?esc((S.invoice_prefix||'INV-')+x.code.replace(/^ORD-/,'')):esc(x.code))+'</b></div><div><small>Order date</small><b>'+dday(x.created_at)+'</b></div>'+(kind==='invoice'?'<div><small>Order</small><b>'+esc(x.code)+'</b></div><div><small>Paid by</small><b>'+esc(x.method||'Online payment')+'</b></div>':'<div><small>Courier</small><b>'+esc(x.courier||'—')+'</b></div><div><small>Tracking</small><b>'+esc(x.tracking_no||'—')+'</b></div>')+'</div>';
+  let body;
+  if(kind==='slip'){body='<table class="pv-t"><thead><tr><th>Piece</th><th>Qty</th><th>Packed</th></tr></thead><tbody>'+items.map(i=>'<tr><td>'+esc(i.title)+'</td><td>'+(i.qty||1)+'</td><td><span class="pv-box"></span></td></tr>').join('')+'</tbody></table><p class="pv-note">Wrap each piece in acid-free tissue and bubble wrap, corners protected. Insured parcel, signature on delivery.</p><p class="pv-sign">Packed by ____________________ &nbsp; Date ____________</p>'}
+  else{body='<table class="pv-t"><thead><tr><th>Piece</th><th>HSN</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+items.map(i=>{const w=data.artworks.find(a=>a.slug===i.slug)||{};return '<tr><td>'+esc(i.title)+'</td><td>'+(w.category==='print'?'4911':'9701')+'</td><td>'+(i.qty||1)+'</td><td>'+inr(i.price)+'</td><td>'+inr((i.qty||1)*i.price)+'</td></tr>'}).join('')+'</tbody></table>'+
+    '<div class="pv-sum"><div><span>Subtotal</span><span>'+inr(sub)+'</span></div>'+(disc?'<div><span>Discount ('+esc(x.discount_code)+')</span><span>−'+inr(disc)+'</span></div>':'')+'<div><span>Insured shipping</span><span>'+(ship?inr(ship):'Free')+'</span></div><div class="pv-tot"><span>Total paid</span><span>'+inr(total)+'</span></div>'+
+    '<div class="pv-gst"><span>Taxable value</span><span>'+r2(taxable)+'</span></div>'+(intra?'<div class="pv-gst"><span>CGST '+rate/2+'%</span><span>'+r2(tax/2)+'</span></div><div class="pv-gst"><span>SGST '+rate/2+'%</span><span>'+r2(tax/2)+'</span></div>':'<div class="pv-gst"><span>IGST '+rate+'%</span><span>'+r2(tax)+'</span></div>')+
+    (refunded(x)?'<div class="pv-gst"><span>Refunded (credit notes '+refOf(x.code).map(r=>esc(r.code)).join(', ')+')</span><span>−'+inr(refunded(x))+'</span></div>':'')+'</div><p class="pv-note">Prices include GST. '+(intra?'Supply within '+esc(S.state||'Kerala')+'.':'Inter-state supply.')+' This is a computer-generated invoice.</p>'}
+  const pv=document.createElement('div');pv.id='pv';pv.innerHTML='<div class="pv-bar"><button class="btn solid" id="pvP">Print</button><button class="btn" id="pvX">Close</button></div><div class="pv-page"><h1 class="pv-h">'+(kind==='invoice'?'Tax invoice':'Packing slip')+'</h1>'+head+'<div class="pv-mid">'+to+meta+'</div>'+body+'</div>';
+  document.body.appendChild(pv);document.body.classList.add('printing');$('pvP').onclick=()=>print();$('pvX').onclick=()=>{pv.remove();document.body.classList.remove('printing')}}
+
+/* ---------- returns requested by customers ---------- */
+let rf2='requested';
+function rReturns(){const all=data.returns,r=all.filter(x=>rf2==='all'||x.status===rf2);const cls={requested:'warn',approved:'ok',declined:'mute'};
+  $('main').innerHTML='<div class="bar"><div><p class="kick">From customers</p><h1>Return <em>requests</em></h1></div><span class="note">Customers can ask within 7 days of delivery, from the Track order page.</span></div>'+
+  '<div class="fchips">'+[['requested','Waiting'],['approved','Approved'],['declined','Declined'],['all','All']].map(([k,l])=>'<button class="fchip'+(rf2===k?' on':'')+'" data-rq="'+k+'">'+l+' <span>'+(k==='all'?all.length:all.filter(x=>x.status===k).length)+'</span></button>').join('')+'</div>'+
+  (r.length?'<div class="list">'+r.map(x=>{const o=data.orders.find(y=>y.code===x.order_code);return '<div class="card item"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+cls[x.status]+'">'+esc(x.status)+'</span></div><span class="note">'+when(x.created_at)+'</span></div>'+
+  '<dl><div><dt>Order</dt><dd>'+esc(x.order_code)+'</dd></div><div><dt>Customer</dt><dd><button class="lnk" data-cu="'+esc((x.email||'').toLowerCase())+'">'+esc(x.name)+'</button></dd></div><div><dt>Reason</dt><dd>'+esc(x.reason)+'</dd></div><div><dt>Wants to return</dt><dd>'+(x.lines||[]).map(l=>esc(l.title)+' × '+l.qty).join(', ')+'</dd></div>'+(x.note?'<div style="grid-column:1/-1"><dt>Customer says</dt><dd>'+esc(x.note)+'</dd></div>':'')+(x.decision_note?'<div style="grid-column:1/-1"><dt>Your reply</dt><dd>'+esc(x.decision_note)+' <span class="note">· '+esc(x.decided_by)+'</span></dd></div>':'')+'</dl>'+
+  '<div class="ctrl">'+(x.status==='requested'?'<input class="in" data-rn="'+esc(x.id)+'" placeholder="Reply to the customer (needed to decline)" style="flex:1;min-width:220px"><button class="btn sm solid" data-ra="'+esc(x.id)+'">Approve</button><button class="btn sm danger" data-rd2="'+esc(x.id)+'">Decline</button>':'')+
+  (x.status==='approved'&&o&&canRefund(o)?'<button class="btn sm solid" data-rfr="'+esc(x.id)+'">Item received, issue refund</button>':'')+(x.status==='approved'&&o&&!can('refund')&&canRefundRaw(o)?'<span class="note">The owner issues the refund once the piece arrives.</span>':'')+'</div></div>'}).join('')+'</div>':'<div class="card empty">'+(all.length?'Nothing here.':'No return requests yet.')+'</div>');
+  document.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{rf2=b.dataset.rq;rReturns()});
+  document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cust=b.dataset.cu;tab='customer';render();scrollTo(0,0)});
+  const decide=async(id,d)=>{const n=(document.querySelector('[data-rn="'+id+'"]')||{}).value||'';const{error}=await sb.rpc('decide_return',{p_id:id,p_decision:d,p_note:n});if(error)return toast(error.message);toast('Return '+d+'. The customer has been emailed.');await loadAll();render()};
+  document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>decide(b.dataset.ra,'approved'));
+  document.querySelectorAll('[data-rd2]').forEach(b=>b.onclick=()=>decide(b.dataset.rd2,'declined'));
+  document.querySelectorAll('[data-rfr]').forEach(b=>b.onclick=()=>{const x=data.returns.find(r=>r.id===b.dataset.rfr),o=data.orders.find(y=>y.code===x.order_code);refundDialog(o,x)});
+}
+const canRefundRaw=x=>!['pending','cancelled','refunded'].includes(x.status)&&refunded(x)<(x.amount||0);
+
+/* ---------- customers ---------- */
+let cq='',cs='spent';
+function customers(){const m={};data.orders.forEach(o=>{const k=(o.email||'').toLowerCase()||o.customer_name;const c=m[k]=m[k]||{key:k,name:o.customer_name,email:o.email,phone:o.phone,orders:[],spent:0,refunds:0,units:0,last:''};
+  c.orders.push(o);if(o.created_at>c.last){c.last=o.created_at;c.name=o.customer_name;c.phone=o.phone}
+  if(!['pending','cancelled'].includes(o.status)){c.spent+=o.amount||0;c.units+=(o.items||[]).reduce((a,i)=>a+(i.qty||1),0);c.refunds+=refunded(o)}});
+  data.commissions.forEach(x=>{const k=(x.email||'').toLowerCase();if(k&&m[k])(m[k].comms=m[k].comms||[]).push(x)});return Object.values(m)}
+function rCustomers(){let c=customers();const q=cq.trim().toLowerCase();if(q)c=c.filter(x=>(x.name+' '+x.email+' '+x.phone).toLowerCase().includes(q));
+  c.sort(cs==='recent'?(a,b)=>b.last.localeCompare(a.last):cs==='orders'?(a,b)=>b.orders.length-a.orders.length:cs==='az'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.spent-b.refunds)-(a.spent-a.refunds));
+  $('main').innerHTML='<div class="bar"><div><p class="kick">People who bought</p><h1>Customers</h1></div><div class="ctrl" style="margin:0;border:0;padding:0"><button class="btn sm" id="cCsv">Export CSV</button></div></div>'+
+  '<div class="obar"><input class="in" id="cQ" type="search" placeholder="Search name, email or phone" value="'+esc(cq)+'"><select id="cS" aria-label="Sort customers"><option value="spent">Most spent</option><option value="recent">Most recent</option><option value="orders">Most orders</option><option value="az">Name, A to Z</option></select></div>'+
+  (c.length?'<div class="card" style="overflow-x:auto"><table class="tbl ctbl"><thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Orders</th><th>Units</th><th>Spent</th><th>Refunded</th><th>Last order</th></tr></thead><tbody>'+c.map(x=>'<tr data-cu="'+esc(x.key)+'"><td><button class="lnk">'+esc(x.name)+'</button></td><td>'+esc(x.email)+'</td><td>'+esc(x.phone)+'</td><td>'+x.orders.length+'</td><td>'+x.units+'</td><td>'+inr(x.spent)+'</td><td>'+(x.refunds?inr(x.refunds):'—')+'</td><td>'+dday(x.last)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="card empty">'+(cq?'No customers match.':'Customers appear after their first order.')+'</div>');
+  $('cS').value=cs;let t;$('cQ').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{cq=e.target.value;const p=e.target.selectionStart;rCustomers();$('cQ').focus();$('cQ').setSelectionRange(p,p)},200)};$('cS').onchange=e=>{cs=e.target.value;rCustomers()};
+  document.querySelectorAll('[data-cu]').forEach(r=>r.onclick=()=>{cust=r.dataset.cu;tab='customer';render();scrollTo(0,0)});
+  $('cCsv').onclick=()=>csv('atelier-customers.csv',[['Name','Email','Phone','Orders','Units','Spent','Refunded','Net','Last order']].concat(c.map(x=>[x.name,x.email,x.phone,x.orders.length,x.units,x.spent,x.refunds,x.spent-x.refunds,x.last])));
+}
+function rCustomer(){const x=customers().find(c=>c.key===cust);if(!x){tab='customers';return rCustomers()}
+  const rets=data.returns.filter(r=>x.orders.some(o=>o.code===r.order_code)),refs=data.refunds.filter(r=>x.orders.some(o=>o.code===r.order_code)),mails=data.outbox.filter(m=>(m.to_email||'').toLowerCase()===x.key);
+  const st={paid:'ok',delivered:'ok',cancelled:'mute',refunded:'mute'};
+  $('main').innerHTML='<button class="back" id="cBack">← All customers</button><div class="card phead cust"><div><p class="kick">Customer since '+dday(x.orders[x.orders.length-1].created_at)+'</p><h1>'+esc(x.name)+'</h1><p class="note">'+esc(x.email)+' · '+esc(x.phone)+'</p><p class="note">'+esc(x.orders[0].address||'')+'</p></div><div class="acts"><a class="btn sm" href="mailto:'+esc(x.email)+'" style="display:inline-flex;align-items:center;text-decoration:none">Email</a></div></div>'+
+  '<div class="kpis"><div class="card kpi"><small>Orders</small><b>'+x.orders.length+'</b></div><div class="card kpi"><small>Spent</small><b>'+inr(x.spent)+'</b></div><div class="card kpi"><small>Refunded</small><b>'+inr(x.refunds)+'</b></div><div class="card kpi"><small>Net</small><b>'+inr(x.spent-x.refunds)+'</b></div></div>'+
+  '<div class="card sect"><div class="ch"><h2>Orders</h2></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Date</th><th>Order</th><th>Items</th><th>Total</th><th>Status</th><th>Refunded</th></tr></thead><tbody>'+x.orders.map(o=>'<tr><td>'+when(o.created_at)+'</td><td><button class="lnk" data-go="'+esc(o.code)+'">'+esc(o.code)+'</button></td><td>'+(o.items||[]).map(i=>esc(i.title)+' × '+(i.qty||1)).join(', ')+'</td><td>'+inr(o.amount)+'</td><td><span class="pill '+(st[o.status]||'')+'">'+esc(o.status)+'</span></td><td>'+(refunded(o)?inr(refunded(o)):'—')+'</td></tr>').join('')+'</tbody></table></div></div>'+
+  '<div class="card sect"><div class="ch"><h2>Returns <em>&amp; refunds</em></h2></div>'+(rets.length||refs.length?(rets.map(r=>'<div class="rv"><b>'+esc(r.code)+'</b> · return '+esc(r.status)+' · '+(r.lines||[]).map(l=>esc(l.title)+' × '+l.qty).join(', ')+' · '+esc(r.reason)+'</div>').join('')+refs.map(r=>'<div class="rv"><b>'+esc(r.code)+'</b> · refund '+inr(r.amount)+' on '+esc(r.order_code)+' · '+esc(r.reason)+' · '+dday(r.created_at)+'</div>').join('')):'<p class="empty sm">None.</p>')+'</div>'+
+  ((x.comms||[]).length?'<div class="card sect"><div class="ch"><h2>Commissions</h2></div>'+x.comms.map(c=>'<div class="rv"><b>'+esc(c.code)+'</b> · '+esc(TYPES[c.type]||c.type)+' · '+esc(STAGES[c.stage])+'</div>').join('')+'</div>':'')+
+  '<div class="card sect"><div class="ch"><h2>Emails <em>sent</em></h2></div>'+(mails.length?mails.map(m=>'<div class="rv"><b>'+esc(m.subject)+'</b> <span class="note">· '+when(m.created_at)+'</span></div>').join(''):'<p class="empty sm">No emails yet.</p>')+'</div>';
+  $('cBack').onclick=()=>{tab='customers';cust=null;render();scrollTo(0,0)};
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{oq=b.dataset.go;of='all';tab='orders';render();scrollTo(0,0)});
+}
+
+/* ---------- emails ---------- */
+let eq='';
+function rEmails(){const q=eq.trim().toLowerCase(),m=data.outbox.filter(x=>!q||(x.to_email+' '+x.to_name+' '+x.subject+' '+x.reference).toLowerCase().includes(q));
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Sent to customers</p><h1>Emails</h1></div><span class="note">Concept mode: these are written for every order event but not actually sent. Sending needs an email service connected.</span></div>'+
+  '<div class="obar"><input class="in" id="eQ" type="search" placeholder="Search by email, name, subject or order" value="'+esc(eq)+'"></div>'+
+  (m.length?'<div class="card plist">'+m.map(x=>'<details class="mail"><summary><span class="mto">'+esc(x.to_name||x.to_email)+'<small>'+esc(x.to_email)+'</small></span><span class="msub">'+esc(x.subject)+'</span><span class="note">'+when(x.created_at)+'</span></summary><pre>'+esc(x.body)+'</pre></details>').join('')+'</div>':'<div class="card empty">No emails yet. They are written when orders are placed, packed, shipped, delivered, refunded or returned.</div>');
+  let t;$('eQ').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{eq=e.target.value;const p=e.target.selectionStart;rEmails();$('eQ').focus();$('eQ').setSelectionRange(p,p)},200)};
+}
+
+/* ---------- discount codes ---------- */
+function rDiscounts(){const c=data.codes,today=new Date().toISOString().slice(0,10);
+  const state=x=>!x.active?['Off','mute']:x.expires_on&&x.expires_on<today?['Expired','mute']:x.max_uses&&x.uses>=x.max_uses?['Used up','mute']:['Active','ok'];
+  const used=code=>data.orders.filter(o=>o.discount_code===code&&!['pending','cancelled'].includes(o.status));
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Offers</p><h1>Discount <em>codes</em></h1></div><span class="note">Customers type the code in the cart. Each code works once per order.</span></div>'+
+  '<form class="card sect dform" id="dF" novalidate><div class="ch"><h2>New code</h2></div><div class="dgrid"><div><label class="f" for="dC">Code</label><input class="in" id="dC" placeholder="DIWALI10" maxlength="20"></div><div><label class="f" for="dK">Type</label><select id="dK"><option value="percent">Percent off</option><option value="fixed">Amount off (₹)</option></select></div><div><label class="f" for="dV">Value</label><input class="in" id="dV" type="number" min="1" placeholder="10"></div><div><label class="f" for="dM">Minimum order (₹)</label><input class="in" id="dM" type="number" min="0" placeholder="0"></div><div><label class="f" for="dU">Max uses</label><input class="in" id="dU" type="number" min="0" placeholder="Unlimited"></div><div><label class="f" for="dE">Ends on</label><input class="in" id="dE" type="date"></div></div><p class="err" id="dErr"></p><button class="btn solid">Create code</button></form>'+
+  (c.length?'<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Code</th><th>Offer</th><th>Min order</th><th>Used</th><th>Discount given</th><th>Ends</th><th>Status</th><th></th></tr></thead><tbody>'+c.map(x=>{const st=state(x),u=used(x.code);return '<tr><td><b>'+esc(x.code)+'</b></td><td>'+(x.kind==='percent'?x.value+'% off':inr(x.value)+' off')+'</td><td>'+(x.min_order?inr(x.min_order):'—')+'</td><td>'+(x.uses||0)+(x.max_uses?' / '+x.max_uses:'')+'</td><td>'+inr(u.reduce((a,o)=>a+(o.discount_amount||0),0))+'</td><td>'+(x.expires_on?dday(x.expires_on):'—')+'</td><td><span class="pill '+st[1]+'">'+st[0]+'</span></td><td style="white-space:nowrap"><button class="btn sm" data-dt="'+esc(x.code)+'">'+(x.active?'Turn off':'Turn on')+'</button> <button class="btn sm danger" data-dd="'+esc(x.code)+'">Delete</button></td></tr>'}).join('')+'</tbody></table></div>':'<div class="card empty">No codes yet.</div>');
+  $('dF').onsubmit=async e=>{e.preventDefault();const{error}=await sb.from('discount_codes').insert({code:$('dC').value.trim().toUpperCase(),kind:$('dK').value,value:+$('dV').value,min_order:+$('dM').value||0,max_uses:+$('dU').value||0,expires_on:$('dE').value||null});if(error)return $('dErr').textContent=error.message;toast('Code '+$('dC').value.trim().toUpperCase()+' created');await loadAll();render()};
+  document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=async()=>{const x=c.find(k=>k.code===b.dataset.dt);const{error}=await sb.from('discount_codes').update({active:!x.active}).eq('code',x.code);if(error)return toast(error.message);await loadAll();render()});
+  document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=async()=>{if(!confirmDel('dd'+b.dataset.dd))return;const{error}=await sb.from('discount_codes').delete().eq('code',b.dataset.dd);if(error)return toast(error.message);toast('Deleted');await loadAll();render()});
+}
+
+/* ---------- settings and staff ---------- */
+function rSettings(){const S=data.settings||{};
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Owner only</p><h1>Settings</h1></div></div>'+
+  '<form class="card sect" id="sF" novalidate><div class="ch"><h2>Business <em>&amp; tax</em></h2><span class="note">Shown on invoices and packing slips</span></div><div class="dgrid"><div><label class="f" for="sB">Business name</label><input class="in" id="sB" value="'+esc(S.business||'Atelier · Ravi Menon')+'"></div><div><label class="f" for="sG">GSTIN</label><input class="in" id="sG" value="'+esc(S.gstin||'')+'" placeholder="15 characters" maxlength="15"></div><div><label class="f" for="sR">GST rate on art (%)</label><input class="in" id="sR" type="number" min="0" max="28" value="'+esc(S.gst_rate||12)+'"></div><div><label class="f" for="sSt">Studio state</label><input class="in" id="sSt" value="'+esc(S.state||'Kerala')+'"></div><div><label class="f" for="sP">Invoice prefix</label><input class="in" id="sP" value="'+esc(S.invoice_prefix||'INV-')+'"></div><div><label class="f" for="sCs">Commission slots per month</label><input class="in" id="sCs" type="number" min="0" max="50" value="'+esc(S.comm_slots??5)+'"></div><div style="grid-column:1/-1"><label class="f" for="sA">Studio address</label><textarea class="in" id="sA" rows="3">'+esc(S.address||'')+'</textarea></div></div><p class="note">Prices on the shop include GST. Invoices split it into CGST and SGST for buyers in your state and IGST for everyone else. Check the rate that applies to you with your accountant.</p><p class="err" id="sErr"></p><button class="btn solid">Save settings</button></form>'+
+  '<div class="card sect"><div class="ch"><h2>Team <em>access</em></h2><span class="note">Staff can pack, ship, answer returns and see customers. Only owners can refund, change stock, see sales, and manage codes, settings and the team.</span></div>'+
+  '<table class="tbl"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>'+data.staff.map(x=>'<tr><td>'+esc(x.email)+(x.email===ME?' <span class="note">(you)</span>':'')+'</td><td>'+(x.role==='owner'?'Owner':'Staff')+'</td><td>'+(x.builtin||x.email===ME?'':'<button class="btn sm danger" data-rm2="'+esc(x.email)+'">Remove</button>')+'</td></tr>').join('')+'</tbody></table>'+
+  '<form id="tF" novalidate class="dgrid" style="margin-top:14px"><div><label class="f" for="tE">Email</label><input class="in" id="tE" type="email" placeholder="helper@example.com"></div><div><label class="f" for="tR">Role</label><select id="tR"><option value="staff">Staff</option><option value="owner">Owner</option></select></div>'+(LIVE_DB?'':'<div><label class="f" for="tP">Password</label><input class="in" id="tP" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>')+'<div style="align-self:end"><button class="btn solid">Add person</button></div></form><p class="err" id="tErr"></p>'+(LIVE_DB?'<p class="note">They sign in with their own Supabase account using this email.</p>':'<p class="note">Concept mode: these logins only work in this browser and are a lock for show, not real security.</p>')+'</div>';
+  $('sF').onsubmit=async e=>{e.preventDefault();const g=$('sG').value.trim().toUpperCase();if(g&&!/^\d{2}[A-Z0-9]{13}$/.test(g))return $('sErr').textContent='A GSTIN has 15 characters and starts with the 2-digit state code.';
+    const{error}=await sb.from('settings').upsert({id:'shop',business:$('sB').value.trim(),gstin:g,gst_rate:+$('sR').value||0,state:$('sSt').value.trim(),invoice_prefix:$('sP').value.trim()||'INV-',comm_slots:Math.max(0,parseInt($('sCs').value)||0),address:$('sA').value.trim()});if(error)return $('sErr').textContent=error.message;toast('Settings saved');await loadAll();render()};
+  $('tF').onsubmit=async e=>{e.preventDefault();const v={email:$('tE').value.trim().toLowerCase(),role:$('tR').value};if(!LIVE_DB)v.password=$('tP').value;const{error}=await sb.from('admins').insert(v);if(error)return $('tErr').textContent=error.message;toast(v.email+' added as '+v.role);await loadAll();render()};
+  document.querySelectorAll('[data-rm2]').forEach(b=>b.onclick=async()=>{if(!confirmDel('rm'+b.dataset.rm2))return;const{error}=await sb.from('admins').delete().eq('email',b.dataset.rm2);if(error)return toast(error.message);toast('Removed');await loadAll();render()});
+}
+
+const refunded=x=>refOf(x.code).reduce((a,r)=>a+(r.amount||0),0);
+const canRefund=x=>can('refund')&&!['pending','cancelled','refunded'].includes(x.status)&&refunded(x)<(x.amount||0);
+function refBlock(x){const r=refOf(x.code);if(!r.length)return '';const t=refunded(x);
+  return '<div class="refs2"><div class="rh"><b>Refunds</b><span>'+inr(t)+' of '+inr(x.amount)+' refunded</span></div>'+r.map(f=>'<div class="rl"><span class="code">'+esc(f.code)+'</span><span>'+(f.lines||[]).map(l=>esc(l.title)+' × '+l.qty).join(', ')+'</span><span>'+esc(f.reason)+' · '+esc(RCOND[f.condition]||f.condition)+'</span><span class="note">'+when(f.created_at)+'</span><b>'+inr(f.amount)+'</b></div>').join('')+'</div>'}
+function refundDialog(x,req){if(!x)return;const done=refQty(x.code),items=(x.items||[]).map(i=>({...i,left:(i.qty||1)-(done[i.slug]||0)})).filter(i=>i.left>0);const want=slug=>{if(!req)return null;const l=(req.lines||[]).find(k=>k.slug===slug);return l?l.qty:0};
+  const maxAmt=(x.amount||0)-refunded(x),ship=x.shipping||0,f=$('dlg');
+  f.innerHTML='<h2 style="font-size:28px;margin-bottom:4px">Refund <em>'+esc(x.code)+'</em></h2><p class="note" style="margin:0 0 8px">'+esc(x.customer_name)+' · paid '+inr(x.amount)+(maxAmt<x.amount?' · '+inr(x.amount-maxAmt)+' already refunded':'')+'</p>'+
+  '<label class="f">What is being refunded</label><div class="rfl">'+items.map(i=>'<div class="rfi"><span>'+esc(i.title)+'<small>'+inr(i.price)+' each · '+i.left+' can be refunded</small></span><input class="in" type="number" min="0" max="'+i.left+'" value="'+(want(i.slug)==null?i.left:Math.min(i.left,want(i.slug)))+'" data-q="'+esc(i.slug)+'" data-p="'+i.price+'" aria-label="Quantity of '+esc(i.title)+'"></div>').join('')+'</div>'+
+  (ship&&maxAmt===x.amount?'<label class="chk"><input type="checkbox" id="rfShip" checked> Also refund shipping ('+inr(ship)+')</label>':'')+
+  '<div class="grid2"><div><label class="f" for="rfReason">Reason</label><select id="rfReason">'+RREASONS.map(r=>'<option'+(req&&req.reason===r?' selected':'')+'>'+r+'</option>').join('')+'</select></div>'+
+  '<div><label class="f" for="rfCond">The items</label><select id="rfCond"><option value="restock">Came back, can be sold again</option><option value="writeoff">Came back damaged, write off</option><option value="none">Not coming back, refund only</option></select></div>'+
+  '<div><label class="f" for="rfAmt">Refund amount (₹)</label><input class="in" id="rfAmt" type="number" min="1" max="'+maxAmt+'"></div><div><label class="f">Refund to</label><p style="margin:10px 0 0">Original payment method</p></div>'+
+  '<div class="full"><label class="f" for="rfNote">Note (optional)</label><input class="in" id="rfNote" maxlength="300" placeholder="e.g. Corner chipped, photos received"></div></div>'+
+  '<p class="note" id="rfSum" style="margin-top:12px"></p><p class="err" id="rfErr"></p><div class="foot"><button type="button" class="btn" id="rfX">Close</button><button class="btn solid" id="rfGo">Issue refund</button></div>';
+  $('scrim').classList.add('on');let touched=false;
+  const calc=()=>{let a=0,u=0;f.querySelectorAll('[data-q]').forEach(e=>{const q=Math.max(0,Math.min(+e.max,parseInt(e.value)||0));a+=q*(+e.dataset.p);u+=q});const all=[...f.querySelectorAll('[data-q]')].every(e=>(parseInt(e.value)||0)>=+e.max);
+    const sh=$('rfShip');if(sh)sh.disabled=!all;if(sh&&all&&sh.checked)a+=ship;a=Math.min(a,maxAmt);if(!touched)$('rfAmt').value=a;
+    const c=$('rfCond').value;$('rfSum').textContent=u?u+' unit'+(u>1?'s':'')+(c==='restock'?(u>1?' go':' goes')+' back into stock.':c==='writeoff'?(u>1?' are':' is')+' written off. Stock does not change; the log records it.':(u>1?' stay':' stays')+' with the customer. Stock does not change.'):'Choose at least one unit, or set an amount for a goodwill refund.'};
+  f.querySelectorAll('[data-q],#rfShip,#rfCond').forEach(e=>e.addEventListener('input',calc));if($('rfShip'))$('rfShip').onchange=calc;$('rfAmt').oninput=()=>touched=true;calc();
+  $('rfX').onclick=()=>$('scrim').classList.remove('on');
+  f.onsubmit=async e=>{e.preventDefault();const lines=[...f.querySelectorAll('[data-q]')].map(e=>({slug:e.dataset.q,qty:parseInt(e.value)||0})).filter(l=>l.qty>0);
+    const b=$('rfGo');b.disabled=true;b.textContent='Refunding…';
+    const{data:id,error}=await sb.rpc('refund_order',{p_code:x.code,p_lines:lines,p_amount:parseInt($('rfAmt').value)||0,p_reason:$('rfReason').value,p_condition:lines.length?$('rfCond').value:'none',p_note:$('rfNote').value.trim()||null});
+    if(error){$('rfErr').textContent=error.message;b.disabled=false;b.textContent='Issue refund';return}
+    $('scrim').classList.remove('on');toast('Refund '+id+' issued: '+inr(parseInt($('rfAmt').value)));await loadAll();render()}}
+
+/* ---------- one piece: everything about it ---------- */
+function rPiece(){const w=data.artworks.find(a=>a.slug===piece);if(!w){tab='inventory';return rInventory()}
+  const orders=data.orders.filter(o=>(o.items||[]).some(i=>i.slug===w.slug));
+  const lineOf=o=>(o.items||[]).find(i=>i.slug===w.slug)||{};
+  const live=orders.filter(o=>!['pending','cancelled'].includes(o.status));
+  const units=live.reduce((a,o)=>a+(lineOf(o).qty||1),0),gross=live.reduce((a,o)=>a+(lineOf(o).qty||1)*(lineOf(o).price||w.price),0);
+  const refs=data.refunds.filter(r=>(r.lines||[]).some(l=>l.slug===w.slug)&&live.some(o=>o.code===r.order_code));
+  const rl=r=>(r.lines||[]).find(l=>l.slug===w.slug)||{qty:0,price:0};
+  const ru=refs.reduce((a,r)=>a+rl(r).qty,0);
+  const ramt=refs.reduce((a,r)=>{const tot=(r.lines||[]).reduce((x,l)=>x+l.qty*l.price,0);const mine=rl(r).qty*rl(r).price;return a+(tot?r.amount*mine/tot:0)},0);
+  const restocked=refs.filter(r=>r.condition==='restock').reduce((a,r)=>a+rl(r).qty,0),wo=refs.filter(r=>r.condition==='writeoff').reduce((a,r)=>a+rl(r).qty,0);
+  const canc=orders.filter(o=>o.status==='cancelled'),moves=data.moves.filter(m=>m.artwork_id===w.id||(m.artworks&&m.artworks.slug===w.slug));
+  const revs=data.reviews.filter(r=>r.artworks&&r.artworks.slug===w.slug),avg=revs.length?revs.reduce((a,r)=>a+r.rating,0)/revs.length:0;
+  // 30-day sales chart, units per day
+  const now=Date.now(),from=new Date(new Date(now-29*DAY).toDateString()).getTime(),bins=Array(30).fill(0);
+  live.forEach(o=>{const t=new Date(o.created_at).getTime();if(t>=from)bins[Math.min(29,Math.floor((t-from)/DAY))]+=lineOf(o).qty||1});
+  const bm=Math.max(1,...bins),bw=1000/30;
+  const chart='<svg viewBox="0 0 1000 140" class="trend" role="img" aria-label="Units sold per day, last 30 days"><line x1="0" x2="1000" y1="125" y2="125" class="ax"/>'+bins.map((v,i)=>{const h=v?Math.max(4,v/bm*110):0;return '<g><rect x="'+(i*bw+bw*.2).toFixed(1)+'" y="'+(125-h)+'" width="'+(bw*.6).toFixed(1)+'" height="'+h+'" rx="3" class="'+(v?'b':'z')+'"/><rect x="'+(i*bw)+'" y="0" width="'+bw+'" height="140" fill="transparent"><title>'+dfmt(from+i*DAY)+': '+v+' sold</title></rect></g>'}).join('')+'</svg><div class="xl"><span>'+dfmt(from)+'</span><span>'+dfmt(from+15*DAY)+'</span><span>Today</span></div>';
+  const st={pending:'warn',paid:'ok',delivered:'ok',cancelled:'mute',refunded:'mute'};
+  const tbl=(head,rows,empty)=>rows.length?'<div style="overflow-x:auto"><table class="tbl"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<p class="empty sm">'+empty+'</p>';
+  $('main').innerHTML='<button class="back" id="pBack">← All pieces</button>'+
+  '<div class="card phead"><div class="pimg" style="background:'+esc(w.bg_color||'#ccc')+'"><img src="'+esc(w.image_url)+'" alt=""></div><div class="pinfo"><p class="kick">'+esc(w.category)+' · added '+dlong(w.created_at)+'</p><h1>'+esc(w.title)+'</h1><p class="note">'+esc(w.medium||'')+'</p><p class="pprice">'+inr(w.price)+' '+stockPill(w)+'</p><p class="pdesc">'+esc(w.story||'')+'</p><div class="acts">'+(can('stock')?'<button class="btn sm solid" id="pStock">Update stock</button>':'')+'</div></div></div>'+
+  '<div class="kpis k6"><div class="card kpi"><small>Units sold</small><b>'+units+'</b></div><div class="card kpi"><small>Gross sales</small><b>'+inr(gross)+'</b></div><div class="card kpi"><small>Refunded</small><b>'+inr(ramt)+'</b></div><div class="card kpi"><small>Net sales</small><b>'+inr(gross-ramt)+'</b></div><div class="card kpi"><small>Returned units</small><b>'+ru+'</b></div><div class="card kpi"><small>Return rate</small><b>'+(units?Math.round(ru/units*100):0)+'%</b></div></div>'+
+  '<div class="card chart"><div class="ch"><h2>Sales <em>in the last 30 days</em></h2><span class="note">units per day</span></div>'+chart+'</div>'+
+  '<div class="card sect"><div class="ch"><h2>Orders</h2><span class="note">'+orders.length+' order'+(orders.length===1?'':'s')+(canc.length?' · '+canc.length+' cancelled':'')+'</span></div>'+
+  tbl(['Date','Order','Customer','Qty','Amount','Status','Refunded',''],orders.map(o=>{const l=lineOf(o),rq=(refQty(o.code)[w.slug]||0);return '<tr><td>'+when(o.created_at)+'</td><td>'+esc(o.code)+'</td><td>'+esc(o.customer_name)+'</td><td>'+(l.qty||1)+'</td><td>'+inr((l.qty||1)*(l.price||w.price))+'</td><td><span class="pill '+(st[o.status]||'')+'">'+esc(o.status)+'</span></td><td>'+(rq?rq+' unit'+(rq>1?'s':''):'—')+'</td><td>'+(canRefund(o)?'<button class="btn sm" data-rf="'+esc(o.code)+'">Refund</button>':'')+'</td></tr>'}),'No orders for this piece yet.')+'</div>'+
+  '<div class="card sect"><div class="ch"><h2>Returns <em>&amp; refunds</em></h2><span class="note">'+ru+' unit'+(ru===1?'':'s')+' returned · '+restocked+' back in stock · '+wo+' written off</span></div>'+
+  tbl(['Date','Refund','Order','Qty','Amount','Reason','Items','By'],refs.map(r=>'<tr><td>'+when(r.created_at)+'</td><td>'+esc(r.code)+'</td><td>'+esc(r.order_code)+'</td><td>'+rl(r).qty+'</td><td>'+inr(r.amount)+((r.lines||[]).length>1?' <span class="note">(whole refund)</span>':'')+'</td><td>'+esc(r.reason)+'</td><td>'+esc(RCOND[r.condition]||r.condition)+'</td><td>'+esc(r.created_by)+'</td></tr>'),'No returns or refunds for this piece.')+'</div>'+
+  '<div class="card sect"><div class="ch"><h2>Stock <em>history</em></h2><span class="note">every change to this piece</span></div>'+
+  tbl(['When','Change','After','Reason','Reference','Note','By'],moves.map(x=>'<tr><td>'+when(x.created_at)+'</td><td class="'+(x.change>0?'up':x.change<0?'down':'')+'">'+(x.change>0?'+':'')+x.change+'</td><td>'+x.stock_after+'</td><td>'+esc(REASONS[x.reason]||x.reason)+'</td><td>'+esc(x.reference||'—')+'</td><td>'+esc(x.note||'')+'</td><td>'+esc(x.created_by)+'</td></tr>'),'No stock changes yet.')+'</div>'+
+  '<div class="card sect"><div class="ch"><h2>Reviews</h2><span class="note">'+(revs.length?avg.toFixed(1)+' ★ from '+revs.length:'none yet')+'</span></div>'+(revs.length?revs.map(r=>'<div class="rv"><b>'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</b> '+esc(r.name)+(r.hidden?' <span class="pill mute">Hidden</span>':'')+'<p>'+esc(r.body)+'</p></div>').join(''):'<p class="empty sm">Reviews appear after customers receive their order.</p>')+'</div>';
+  $('pBack').onclick=()=>{piece=null;tab='inventory';render();scrollTo(0,0)};
+  if($('pStock'))$('pStock').onclick=()=>{edit=w.slug;piece=null;tab='inventory';render();const c=document.querySelector('.work.open');if(c)c.scrollIntoView({block:'center'})};
+  document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refundDialog(data.orders.find(x=>x.code===b.dataset.rf)));
 }
 
 /* ---------- commissions ---------- */
 function rCommissions(){
   const c=data.commissions;
-  $('main').innerHTML='<div class="bar"><div><p class="kick">Made to order</p><h1>Commissions</h1></div><span class="note">Moving a stage updates what the customer sees on Track order.</span></div>'+
-  (c.length?'<div class="list">'+c.map(x=>'<div class="card item"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+(x.stage===0?'warn':x.stage===5?'ok':'')+'">'+esc(STAGES[x.stage])+'</span></div><span class="note">'+when(x.created_at)+'</span></div>'+
+  $('main').innerHTML='<div class="bar"><div><p class="kick">Made to order</p><h1>Commissions</h1></div><span class="note">'+(()=>{const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).toISOString(),per=+((data.settings||{}).comm_slots??5),used=c.filter(x=>x.created_at>=m0&&!x.waitlist).length,wl=c.filter(x=>x.waitlist&&x.stage===0).length;return 'This month: '+used+' of '+per+' slots taken'+(used>=per?' · shop shows fully booked':'')+(wl?' · '+wl+' on the waiting list':'')})()+'<br>Moving a stage updates what the customer sees on Track order.</span></div>'+
+  (c.length?'<div class="list">'+c.map(x=>'<div class="card item"><div class="head"><div><span class="code">'+esc(x.code)+'</span><span class="pill '+(x.stage===0?'warn':x.stage===5?'ok':'')+'">'+esc(STAGES[x.stage])+'</span>'+(x.waitlist?'<span class="pill">Waiting list</span>':'')+'</div><span class="note">'+when(x.created_at)+'</span></div>'+
   '<dl><div><dt>From</dt><dd>'+esc(x.name)+'</dd></div><div><dt>Email</dt><dd>'+esc(x.email)+'</dd></div><div><dt>Phone</dt><dd>'+esc(x.phone)+'</dd></div><div><dt>Type</dt><dd>'+esc(TYPES[x.type]||x.type)+'</dd></div><div><dt>Size</dt><dd>'+esc(SIZES[x.size]||x.size)+'</dd></div><div><dt>Style like</dt><dd>'+esc(x.style_slug||'—')+'</dd></div><div><dt>Budget</dt><dd>'+inr(x.budget)+'</dd></div><div><dt>Estimate shown</dt><dd>'+inr(x.est_low)+' – '+inr(x.est_high)+'</dd></div><div><dt>Needed by</dt><dd>'+esc(x.needed_by||'Flexible')+'</dd></div><div style="grid-column:1/-1"><dt>Idea</dt><dd>'+esc(x.idea)+'</dd></div>'+((x.reference_paths||[]).length?'<div style="grid-column:1/-1"><dt>Reference photos</dt><dd class="refs" data-refs="'+x.id+'">Loading…</dd></div>':'')+'</dl>'+
   '<div class="ctrl"><label class="note" for="cs'+x.id+'">Stage</label><select id="cs'+x.id+'" data-cs="'+x.id+'">'+STAGES.map((s,i)=>'<option value="'+i+'"'+(x.stage===i?' selected':'')+'>'+s+'</option>').join('')+'</select><input class="in" style="flex:1;min-width:200px" id="cn'+x.id+'" value="'+esc(x.artist_note)+'" placeholder="Note the customer will see, e.g. Sketch is ready for your approval"><button class="btn sm" data-cn="'+x.id+'">Save note</button></div></div>').join('')+'</div>':'<div class="card empty">No commission requests yet.</div>');
   document.querySelectorAll('[data-cs]').forEach(s=>s.onchange=()=>upd('commissions',s.dataset.cs,{stage:+s.value}));
