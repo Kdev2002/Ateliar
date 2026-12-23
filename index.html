@@ -943,7 +943,7 @@ const p=$('items').querySelector('p');if(p)p.insertAdjacentHTML('afterend','<p s
 pb.disabled=true;pb.textContent='Placing order…';
 try{const{data,error}=await sb.rpc('create_order',{p_items:cart.map(x=>({slug:x.id,qty:x.q})),p_name:n,p_email:em,p_phone:p,p_address:ad,p_discount:promo?promo.code:null});if(error)throw error;
 const code=data.code;
-if(!CFG.payments){done(code,false);return}
+if(!CFG.payments){promo=null;promoMsg='';openPay(data.amount,code,em,async(method)=>{const r=await sb.rpc('confirm_test_payment',{p_code:code,p_email:em,p_method:method||'Test checkout'});if(r.error){$('coErr').textContent=r.error.message+' Your order '+code+' is saved as unpaid.';pb.disabled=false;pb.textContent='Place order';return}done(code,true)},p);return}
 pb.textContent='Opening payment…';
 const r=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const o=await r.json();if(!r.ok)throw new Error(o.error||'Could not start payment');
 if(!window.Razorpay)throw new Error('Payment window did not load. Check your connection and try again.');
