@@ -260,6 +260,14 @@ header .wrap{padding-top:0;padding-bottom:6px;row-gap:0}
 header .wrap{max-width:1240px}
 .logo{font-size:44px;line-height:1}
 .logo small{margin:2px 0 0 2px}
+
+/* tabs: one centred line, a little bigger, no line under the header */
+header{border-bottom:0!important}
+nav#tabs{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start}
+nav#tabs>button:first-child{margin-left:auto}
+nav#tabs>button:last-child{margin-right:auto}
+nav#tabs button{white-space:nowrap!important;flex:none!important}
+@media(min-width:1100px){nav#tabs button{font-size:15px;padding:11px 12px}nav#tabs button::before{top:calc(50% - 16px);height:32px}}
 </style>
 </head>
 <body>
