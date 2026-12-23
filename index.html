@@ -769,7 +769,7 @@ let SLOTS=null;
 const monthName=d=>d.toLocaleDateString('en-IN',{month:'long'});
 function slotInfo(){const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime();
  if(LIVE)return SLOTS;let per=5;try{const v=JSON.parse(localStorage.getItem('atl-settings')||'{}');if(v.comm_slots!=null&&v.comm_slots!=='')per=+v.comm_slots}catch(e){}
- const used=Object.values(reqs).filter(r=>r&&r.type&&r.kind!=='order'&&r.at>=m0&&!r.waitlist).length;return{per,used,left:Math.max(0,per-used)}}
+ const used=Object.values(reqs).filter(r=>r&&r.type&&r.kind!=='order'&&r.at>=m0&&!r.waitlist&&!['declined','cancelled'].includes(r.status)).length;return{per,used,left:Math.max(0,per-used)}}
 function availText(){const s=slotInfo(),nx=new Date();nx.setMonth(nx.getMonth()+1,1);if(!s)return 'Checking availability…';
  return s.left>0?'Accepting '+s.left+' more commission'+(s.left>1?'s':'')+' this month':'Fully booked this month. New requests join the waiting list for '+monthName(nx)+'.'}
 async function loadSlots(){if(!LIVE)return;try{const{data}=await sb.rpc('commission_slots');if(data){SLOTS=data;const n=$('availNote');if(n)n.textContent=availText()}}catch(e){}}
