@@ -848,7 +848,7 @@ async function photoUrl(file,code){if(!file)throw new Error('Add a photo');if(!L
 function rCommissions(){
   const all=data.commissions.map(x=>({...x,status:x.status||CM.status(x)})),q=cq2.trim().toLowerCase();
   const c=all.filter(x=>(cf==='all'||(cf==='open'?!['declined','cancelled','delivered'].includes(x.status):cGroup(x.status)===cf))&&(!q||(x.code+' '+x.name+' '+x.email+' '+x.idea).toLowerCase().includes(q)));
-  const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).toISOString(),per=+((data.settings||{}).comm_slots??5),used=all.filter(x=>x.created_at>=m0&&!x.waitlist).length,wl=all.filter(x=>x.waitlist&&x.status==='new').length;
+  const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth(),1).toISOString(),per=+((data.settings||{}).comm_slots??5),used=all.filter(x=>x.created_at>=m0&&!x.waitlist&&!['declined','cancelled'].includes(x.status)).length,wl=all.filter(x=>x.waitlist&&x.status==='new').length;
   const cls={new:'warn',quoted:'',declined:'mute',cancelled:'mute',delivered:'ok',shipped:'ok',balance_paid:'ok'};
   const cnt=k=>k==='all'?all.length:k==='open'?all.filter(x=>!['declined','cancelled','delivered'].includes(x.status)).length:all.filter(x=>cGroup(x.status)===k).length;
   $('main').innerHTML='<div class="bar"><div><p class="kick">Made to order</p><h1>Commissions</h1></div><span class="note">This month: '+used+' of '+per+' slots taken'+(used>=per?' · shop shows fully booked':'')+(wl?' · '+wl+' on the waiting list':'')+'</span></div>'+
