@@ -1180,7 +1180,8 @@ function bindComm(r){if(r.live)return bindCommLive(r);const E=(sub,body,kind)=>s
  const cc=$('cmCancel');if(cc)cc.onclick=()=>{if(!cc.dataset.sure){cc.dataset.sure=1;cc.textContent='Yes, cancel it';return}
    upd(c=>{const tm=CM.terms(c);if(tm.refund>0)(c.refunds=c.refunds||[]).push({id:'RF-'+Math.random().toString(36).slice(2,8).toUpperCase(),amount:tm.refund,reason:'Cancelled by the customer',t:Date.now(),by:'customer'});c.cancelReason='You cancelled this commission.';go(c,'cancelled');
    E('Your commission '+c.id+' is cancelled','Your commission is cancelled. '+tm.text,'commission-cancelled')},'Commission cancelled')}}
-function bindCommLive(r){const em=()=>($('cmEm')||{}).value||'';
+const CMEM={};/* remembers the email typed for a commission while the page stays open, so it is not asked again after each step */
+function bindCommLive(r){const box=$('cmEm');if(box){if(CMEM[r.id])box.value=CMEM[r.id];box.addEventListener('input',()=>{CMEM[r.id]=box.value.trim()})}const em=()=>($('cmEm')||{}).value||'';
  const call=async(action,extra,msg)=>{if(!/^\S+@\S+\.\S+$/.test(em().trim())){toast('Enter the email you used for this request');return}const{error}=await sb.rpc('commission_customer',{p_code:r.id,p_email:em().trim(),p_action:action,p_feedback:(extra||'')});if(error){toast(error.message);return}toast(msg);showTrack()};
  const pd=$('cmPayDep');if(pd)pd.onclick=()=>{if(!/^\S+@\S+\.\S+$/.test(em().trim()))return toast('Enter the email you used for this request');openPay(r.quote.deposit,r.id,em().trim(),()=>call('pay_deposit','','Deposit paid. Your slot is booked.'))};
  const pb=$('cmPayBal');if(pb)pb.onclick=()=>{if(!/^\S+@\S+\.\S+$/.test(em().trim()))return toast('Enter the email you used for this request');openPay(r.quote.balance,r.id,em().trim(),()=>call('pay_balance','','Paid in full. It ships soon.'))};
