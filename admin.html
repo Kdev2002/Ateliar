@@ -250,9 +250,11 @@ label.f{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase
 .btn.solid:hover::before{transform:scaleX(1.05) rotate(-1deg)}
 .btn[disabled]::before,.btn[disabled]::after{transform:none!important}
 
-/* give the script logo room at the top of the admin header */
-header .wrap{padding-top:16px;padding-bottom:10px}
-.logo{line-height:1.2;padding-top:4px}
+/* header in two bands: the logo line (like the shop's header) with its own full-width rule, then the tabs below */
+header .wrap{padding-top:0;padding-bottom:6px;row-gap:0}
+.topline{position:relative;min-height:76px;padding:10px 0 8px;margin-bottom:6px}
+.topline::after{content:'';position:absolute;left:50%;bottom:0;width:100vw;height:1px;background:var(--line);transform:translateX(-50%)}
+.logo{line-height:1.25;justify-content:center}
 .logo small{margin-top:0}
 </style>
 </head>
