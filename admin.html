@@ -435,16 +435,19 @@ async function start(){
   await loadAll();render();
 }
 
-let fresh=new Set(),freshArt=new Set(),busy=false;
+let fresh=new Set(),freshArt=new Set(),busy=false,pendingRender=false;
+/* don't redraw while the owner is half-way through something: a dialog, a focused field, a typed value or a chosen photo */
+function unsavedWork(){if(document.querySelector('.scrim.on'))return true;const a=document.activeElement;if(a&&a.closest&&a.closest('main')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
+ return [...document.querySelectorAll('main .card input, main .card textarea, main .card select')].some(i=>i.type==='file'?i.files&&i.files.length:i.tagName==='SELECT'?i.selectedIndex!==Math.max(0,[...i.options].findIndex(o=>o.defaultSelected)):(i.type==='checkbox'||i.type==='radio')?i.checked!==i.defaultChecked:i.value!==i.defaultValue)}
 async function refresh(){if(busy||!$('main'))return;busy=true;try{
-  const om=new Set(data.moves.map(m=>m.id)),oo=new Set(data.orders.map(o=>o.id)),or=new Set(data.reviews.map(r=>r.id));await loadAll();
+  const before=JSON.stringify(data);const om=new Set(data.moves.map(m=>m.id)),oo=new Set(data.orders.map(o=>o.id)),or=new Set(data.reviews.map(r=>r.id));await loadAll();
+  const changed=JSON.stringify(data)!==before;if(!changed&&!pendingRender)return;
   const nm=data.moves.filter(m=>!om.has(m.id)),no=data.orders.filter(o=>!oo.has(o.id)),nr=data.reviews.filter(r=>!or.has(r.id));
   fresh=new Set(nm.map(m=>m.id));freshArt=new Set(nm.map(m=>m.artwork_id));
   if(no.length){const o=no[0];toast('New order '+o.code+' · '+(o.items||[]).map(i=>(i.title||i.slug)+' ×'+(i.qty||1)).join(', '))}
   else if(nr.length)toast('New review for '+(nr[0].artworks?nr[0].artworks.title:'a piece'));
   else if(nm.length)toast('Stock log updated');
-  const typing=document.querySelector('.scrim.on')||(document.activeElement&&document.activeElement.closest('.ctrl,.dlg'));
-  if(!typing)render();setTimeout(()=>{fresh=new Set();freshArt=new Set()},4500);
+  if(unsavedWork()){if(!pendingRender)toast('New updates are waiting. They will show once you finish what you are doing.');pendingRender=true}else{pendingRender=false;render()}setTimeout(()=>{fresh=new Set();freshArt=new Set()},4500);
 }finally{busy=false}}
 addEventListener('storage',e=>{if(!LIVE_DB&&['atl-inv','atl-reqs'].includes(e.key))refresh()});
 setInterval(()=>{if(LIVE_DB&&!document.hidden)refresh()},15000);
@@ -691,7 +694,7 @@ function rReturns(){const all=data.returns,r=all.filter(x=>rf2==='all'||x.status
   (x.status==='approved'&&o&&canRefund(o)?'<button class="btn sm solid" data-rfr="'+esc(x.id)+'">Item received, issue refund</button>':'')+(x.status==='approved'&&o&&!can('refund')&&canRefundRaw(o)?'<span class="note">The owner issues the refund once the piece arrives.</span>':'')+'</div></div>'}).join('')+'</div>':'<div class="card empty">'+(all.length?'Nothing here.':'No return requests yet.')+'</div>');
   document.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{rf2=b.dataset.rq;rReturns()});
   document.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>{cust=b.dataset.cu;tab='customer';render();scrollTo(0,0)});
-  const decide=async(id,d)=>{const n=(document.querySelector('[data-rn="'+id+'"]')||{}).value||'';const{error}=await sb.rpc('decide_return',{p_id:id,p_decision:d,p_note:n});if(error)return toast(error.message);toast('Return '+d+'. The customer has been emailed.');await loadAll();render()};
+  const decide=async(id,d)=>{const n=(document.querySelector('[data-rn="'+id+'"]')||{}).value||'';const{error}=await sb.rpc('decide_return',{p_id:id,p_decision:d,p_note:n});if(error)return toast(error.message);toast('Return '+d+'. The customer has been emailed.');await loadAll();render();if(d==='approved'){const x=data.returns.find(r=>r.id===id),o=x&&data.orders.find(y=>y.code===x.order_code);if(x&&o&&canRefundRaw(o))refundDialog(o,x)}};
   document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>decide(b.dataset.ra,'approved'));
   document.querySelectorAll('[data-rd2]').forEach(b=>b.onclick=()=>decide(b.dataset.rd2,'declined'));
   document.querySelectorAll('[data-rfr]').forEach(b=>b.onclick=()=>{const x=data.returns.find(r=>r.id===b.dataset.rfr),o=data.orders.find(y=>y.code===x.order_code);refundDialog(o,x)});
