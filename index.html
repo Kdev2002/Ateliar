@@ -702,6 +702,13 @@ html[data-mode=dark] .bank,html[data-mode=dark] .otp input{background:rgba(255,2
 html[data-mode=dark] .pbox{background:#1E2A25}
 html[data-mode=dark] .pstroke i{filter:brightness(1.6)}
 @media(max-width:420px){.pupi{flex-direction:column;text-align:center}}
+
+/* occasion choices: brush style like the other filters */
+.occb{position:relative;isolation:isolate;border:0!important;background:none!important;border-radius:0!important;color:var(--ink,#2B1C20)}
+.occb::before{content:'';position:absolute;left:-4px;right:-8px;top:calc(50% - calc(13px*var(--s)));height:calc(26px*var(--s));background:var(--st1) center/100% 100% no-repeat;z-index:-1;opacity:0;transform:scaleX(.2);transform-origin:left center;transition:transform .45s cubic-bezier(.6,.05,.3,1),opacity .3s}
+.occb:hover:not(.on){color:var(--wine)}
+.occb.on{color:var(--on)!important}
+.occb.on::before{opacity:1;transform:none}
 </style>
 <div class="psheet" id="paySheet" role="dialog" aria-modal="true" aria-label="Payment"><div class="pbox" id="payBox"></div></div>
 <div class="scrim" id="scrim"></div>
